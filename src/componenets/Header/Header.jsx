@@ -12,7 +12,7 @@ function Header() {
   }
 
   return (
-    <header className="h-32 w-full px-4 py-8 sticky top-0 z-10 flex flex-row gap-2 justify-between items-center bg-header-background text-header-foreground font-light">
+    <header className="sticky top-0 z-10 flex h-32 w-full shrink-0 flex-row items-center justify-between gap-2 bg-header-background p-8 font-light text-header-foreground">
       <Logo />
       <button
         type="button"

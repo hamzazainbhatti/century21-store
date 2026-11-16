@@ -1,5 +1,7 @@
-import useScrollbar from "./hooks/useScrollbar";
+import useScrollbar from "@/hooks/useScrollbar";
 import Header from "@/componenets/Header/Header.jsx";
+import AnnouncementBar from "@/componenets/AnnouncementBar";
+import Footer from "@/componenets/Footer";
 import { useEffect } from "react";
 import { useSelector } from "react-redux";
 import { Outlet } from "react-router";
@@ -16,13 +18,15 @@ function App() {
   }, [isDark]);
 
   return (
-    <div className="flex h-dvh flex-col">
+    <div className="flex h-dvh min-w-0 flex-col">
+      <AnnouncementBar />
       <Header />
       <main
-        className="scrollbar min-h-0 flex-1 overflow-y-auto"
+        className="scrollbar min-h-0 min-w-0 flex-1 overflow-y-auto"
         {...scrollbarProps}
       >
         <Outlet />
+        <Footer scrollbarProps={scrollbarProps} />
       </main>
     </div>
   );
