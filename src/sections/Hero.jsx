@@ -1,3 +1,8 @@
+import Card from "@/componenets/ui/Card";
+import ItemsScrollerReel from "@/componenets/ItemsScrollerReel";
+
+const reelCards = Array.from({ length: 10 }, (_, index) => index + 1); // TEMP
+
 export default function Hero() {
   return (
     <section className="relative flex h-[calc(100dvh-112px)] flex-row">
@@ -27,12 +32,27 @@ export default function Hero() {
         </button>
       </div>
       <div
-        className="@container min-w-0 h-full flex-1 bg-cover ml-[30vw] bg-bottom bg-no-repeat"
+        className="@container relative min-w-0 h-full flex-1 bg-cover ml-[30vw] bg-bottom bg-no-repeat"
         style={{
           backgroundImage:
             'url("/assets/backdrops/heidi-fin-2TLREZi7BUg-unsplash.jpg")',
         }}
-      ></div>
+      >
+        <ItemsScrollerReel
+          aria-label="Numbered cards"
+          className="absolute right-4 top-1/2 w-[30cqw] -translate-y-1/2"
+          direction="vertical"
+        >
+          {reelCards.map((number) => (
+            <Card
+              key={number}
+              className="flex aspect-[1.5/1] min-h-0 min-w-0 w-full items-center justify-center text-[min(10cqw,64px)] font-light"
+            >
+              {number}
+            </Card>
+          ))}
+        </ItemsScrollerReel>
+      </div>
     </section>
   );
 }

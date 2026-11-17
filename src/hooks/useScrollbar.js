@@ -11,16 +11,40 @@ function useScrollbar() {
     if (!scrollContainer) return;
 
     let idleTimer;
+    let lastActivity = 0;
+    let isIdle = false;
+
+    function hideScrollbarWhenIdle() {
+      const remaining =
+        HIDE_SCROLLBAR_AFTER_SECONDS * 1000 -
+        (performance.now() - lastActivity);
+
+      if (remaining > 0) {
+        idleTimer = window.setTimeout(hideScrollbarWhenIdle, remaining);
+        return;
+      }
+
+      idleTimer = undefined;
+      isIdle = true;
+      setIdle(true);
+    }
 
     function showScrollbar(event) {
       if (event.type === "pointermove" && event.pointerType !== "mouse") return;
 
-      setIdle(false);
-      window.clearTimeout(idleTimer);
-      idleTimer = window.setTimeout(
-        () => setIdle(true),
-        HIDE_SCROLLBAR_AFTER_SECONDS * 1000,
-      );
+      lastActivity = performance.now();
+
+      if (isIdle) {
+        isIdle = false;
+        setIdle(false);
+      }
+
+      if (idleTimer === undefined) {
+        idleTimer = window.setTimeout(
+          hideScrollbarWhenIdle,
+          HIDE_SCROLLBAR_AFTER_SECONDS * 1000,
+        );
+      }
     }
 
     scrollContainer.addEventListener("scroll", showScrollbar, {

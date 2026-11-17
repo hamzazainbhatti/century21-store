@@ -51,6 +51,9 @@
   --color-foreground: var(--foreground);
   --color-foreground-supporting: var(--foreground-supporting);
 
+  --color-card-background: var(--card-background);
+  --color-card-foreground: var(--card-foreground);
+
   --color-header-background: var(--header-background);
   --color-header-foreground: var(--header-foreground);
 
@@ -97,6 +100,9 @@ body {
   --foreground: #000000;
   --foreground-supporting: #3e3e3e;
 
+  --card-background: #e3e3e3;
+  --card-foreground: #070707;
+
   --header-background: #ffffff;
   --header-foreground: #000000;
 
@@ -115,11 +121,52 @@ body {
   --foreground: #ffffff;
   --foreground-supporting: #e3e3e3;
 
+  --card-background: #070707;
+  --card-foreground: #e3e3e3;
+
   --header-background: #000000;
   --header-foreground: #ffffff;
 
   --footer-background: #111111;
   --footer-foreground: #e3e3e3;
+}
+
+.items-scroller-reel-track[data-direction="vertical"] {
+  animation: items-scroller-reel-vertical 30s linear infinite;
+}
+
+.items-scroller-reel-track[data-direction="horizontal"] {
+  animation: items-scroller-reel-horizontal 30s linear infinite;
+}
+
+.category-icon {
+  filter: brightness(0);
+}
+
+.dark .category-icon {
+  filter: brightness(0) invert(1);
+}
+
+@keyframes items-scroller-reel-vertical {
+  to {
+    transform: translateY(-50%);
+  }
+}
+
+@keyframes items-scroller-reel-horizontal {
+  from {
+    transform: translateX(-50%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .items-scroller-reel-track {
+    animation: none;
+  }
 }
 
 /* --------------- SCROLLBAR CONTROLLER [START] --------------- */

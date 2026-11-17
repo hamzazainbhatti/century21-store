@@ -1,18 +1,40 @@
+import { useEffect, useState } from "react";
 import Logo from "@/componenets/Logo";
 import { Moon, Sun } from "lucide-react";
 import { useDispatch, useSelector } from "react-redux";
 import { switchTheme } from "@/state/theme/themeSlice";
 
-function Header() {
+function Header({ ref: scrollContainerRef }) {
+  const [darkHeader, setDarkHeader] = useState(false);
   const isDark = useSelector((state) => state.theme.isDark);
   const dispatch = useDispatch();
+
+  useEffect(() => {
+    const scrollContainer = scrollContainerRef.current;
+    if (!scrollContainer) return;
+
+    function updateDarkHeader() {
+      setDarkHeader(scrollContainer.scrollTop > 0);
+    }
+
+    updateDarkHeader();
+    scrollContainer.addEventListener("scroll", updateDarkHeader, {
+      passive: true,
+    });
+
+    return () => {
+      scrollContainer.removeEventListener("scroll", updateDarkHeader);
+    };
+  }, [scrollContainerRef]);
 
   function onToggleTheme() {
     dispatch(switchTheme());
   }
 
   return (
-    <header className="sticky top-0 z-10 flex h-32 w-full shrink-0 flex-row items-center justify-between gap-2 bg-header-background p-8 font-[470] text-header-foreground">
+    <header
+      className={`sticky top-0 z-10 flex h-32 w-full shrink-0 flex-row items-center justify-between gap-2 p-8 font-[470] transition-colors duration-300 ${darkHeader ? "bg-header-foreground text-header-background" : "bg-header-background text-header-foreground"}`}
+    >
       <Logo />
       <button
         type="button"
@@ -22,17 +44,9 @@ function Header() {
         className="flex h-16 w-16 items-center justify-center"
       >
         {isDark ? (
-          <Sun
-            size={24}
-            className="text-header-foreground stroke-[1.5]"
-            aria-hidden="true"
-          />
+          <Sun size={24} className="stroke-[1.5]" aria-hidden="true" />
         ) : (
-          <Moon
-            size={24}
-            className="text-header-foreground stroke-[1.5]"
-            aria-hidden="true"
-          />
+          <Moon size={24} className="stroke-[1.5]" aria-hidden="true" />
         )}
       </button>
     </header>

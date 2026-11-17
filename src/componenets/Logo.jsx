@@ -5,7 +5,7 @@ function Logo() {
         viewBox="0 0 24 24"
         fill="none"
         aria-hidden="true"
-        className="block h-full w-auto bg-header-background text-header-foreground"
+        className="block h-full w-auto text-current"
       >
         <path
           d="M5 9C5 7.89543 5.89543 7 7 7H17C18.1046 7 19 7.89543 19 9V18C19 19.6569 17.6569 21 16 21H8C6.34315 21 5 19.6569 5 18V9Z"
@@ -29,7 +29,7 @@ function Logo() {
           strokeLinejoin="round"
         />
       </svg>
-      <span className="flex h-full flex-col justify-center leading-tight text-sm text-header-foreground">
+      <span className="flex h-full flex-col justify-center leading-tight text-sm text-current">
         ACME
         <br />
         STORE
