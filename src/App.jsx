@@ -19,12 +19,12 @@ function App() {
 
   return (
     <div className="flex h-dvh min-w-0 flex-col">
-      <AnnouncementBar />
       <Header {...scrollbarProps} />
       <main
         className="scrollbar min-h-0 min-w-0 flex-1 overflow-y-auto"
         {...scrollbarProps}
       >
+        <AnnouncementBar />
         <Outlet />
         <Footer scrollbarProps={scrollbarProps} />
       </main>

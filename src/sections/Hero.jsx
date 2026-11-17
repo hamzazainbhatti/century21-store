@@ -5,7 +5,8 @@ const reelCards = Array.from({ length: 10 }, (_, index) => index + 1); // TEMP
 
 export default function Hero() {
   return (
-    <section className="relative flex h-[calc(100dvh-112px)] flex-row">
+    <section className="relative flex h-[calc(100dvh-(3vw+72px))] flex-row">
+      {" "}
       <div className="absolute left-0 flex h-full w-[30vw] flex-col justify-between pr-4 text-center">
         <div className="flex flex-col gap-8">
           <div className="flex flex-col items-start gap-8 pl-[2vw] pt-[3vw] pb-8">
@@ -32,15 +33,24 @@ export default function Hero() {
         </button>
       </div>
       <div
-        className="@container relative min-w-0 h-full flex-1 bg-cover ml-[30vw] bg-bottom bg-no-repeat"
+        className="@container flex flex-row justify-end min-w-0 h-full flex-1 bg-cover ml-[30vw] bg-bottom bg-no-repeat"
         style={{
           backgroundImage:
             'url("/assets/backdrops/heidi-fin-2TLREZi7BUg-unsplash.jpg")',
         }}
       >
+        <div className="flex flex-col gap-[1vw] py-4 justify-end text-right items-end">
+          <div className="flex flex-col leading-[0.9] tracking-[-0.07em] text-[#ffffff] drop-shadow-[0_0_4px_#00000066] font-[350] text-[4vw] mr-4">
+            <h1 className="">Made to stand out,</h1>
+            <h1 className="">built to last.</h1>
+          </div>
+          <button className="w-[80%] border-[0.125em] border-[#111111ee] py-[min(1vw,6px)] text-[1vw] text-[#111111ee] font-[600] bg-[#e3e3e3] transition-colors hover:bg-primary hover:text-secondary">
+            SHOW ALL FEATURED
+          </button>
+        </div>
         <ItemsScrollerReel
           aria-label="Numbered cards"
-          className="absolute right-4 top-1/2 w-[30cqw] -translate-y-1/2"
+          className="w-[30cqw] px-4"
           direction="vertical"
         >
           {reelCards.map((number) => (
