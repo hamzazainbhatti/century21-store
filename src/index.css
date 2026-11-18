@@ -131,42 +131,12 @@ body {
   --footer-foreground: #e3e3e3;
 }
 
-.items-scroller-reel-track[data-direction="vertical"] {
-  animation: items-scroller-reel-vertical 30s linear infinite;
-}
-
-.items-scroller-reel-track[data-direction="horizontal"] {
-  animation: items-scroller-reel-horizontal 30s linear infinite;
-}
-
 .category-icon {
   filter: brightness(0);
 }
 
 .dark .category-icon {
   filter: brightness(0) invert(1);
-}
-
-@keyframes items-scroller-reel-vertical {
-  to {
-    transform: translateY(-50%);
-  }
-}
-
-@keyframes items-scroller-reel-horizontal {
-  from {
-    transform: translateX(-50%);
-  }
-
-  to {
-    transform: translateX(0);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .items-scroller-reel-track {
-    animation: none;
-  }
 }
 
 /* --------------- SCROLLBAR CONTROLLER [START] --------------- */
