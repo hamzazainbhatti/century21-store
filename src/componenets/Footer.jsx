@@ -1,17 +1,12 @@
 import { Link } from "react-router";
 import { FaGithub, FaInstagram, FaLinkedin, FaXTwitter } from "react-icons/fa6";
 import { ArrowUp } from "lucide-react";
+import categories from "@/data/categories";
 
-const shopLinks = [
-  { name: "Shirts", to: "/" },
-  { name: "Fruits", to: "/" },
-  { name: "Plushies", to: "/" },
-  { name: "Vegetables", to: "/" },
-  { name: "Keychains", to: "/" },
-  { name: "Dairy", to: "/" },
-  { name: "Jewelry", to: "/" },
-  { name: "Tools", to: "/" },
-];
+const shopLinks = categories.map(({ name, slug }) => ({
+  name,
+  to: `/${slug}`,
+}));
 
 const discoveryLinks = [
   { name: "Best Selling", to: "/" },
