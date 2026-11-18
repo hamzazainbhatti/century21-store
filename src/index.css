@@ -59,6 +59,9 @@
 
   --color-footer-background: var(--footer-background);
   --color-footer-foreground: var(--footer-foreground);
+
+  --color-stars-filled: var(--stars-filled);
+  --color-stars-empty: var(--stars-empty);
 }
 
 body {
@@ -108,6 +111,9 @@ body {
 
   --footer-background: #e3e3e3;
   --footer-foreground: #111111;
+
+  --stars-filled: #d2a802;
+  --stars-empty: #3e3e3e;
 }
 
 .dark {
@@ -129,6 +135,9 @@ body {
 
   --footer-background: #111111;
   --footer-foreground: #e3e3e3;
+
+  --stars-filled: #facc15;
+  --stars-empty: #3e3e3e;
 }
 
 .category-icon {

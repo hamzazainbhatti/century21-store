@@ -1,7 +1,5 @@
-import Card from "@/componenets/ui/Card";
 import ItemsScrollerReel from "@/componenets/ItemsScrollerReel";
-
-const reelCards = Array.from({ length: 10 }, (_, index) => index + 1); // TEMP
+import ProductCard from "@/componenets/ProductCard/ProductCard";
 
 export default function Hero() {
   return (
@@ -50,17 +48,20 @@ export default function Hero() {
         </div>
         <ItemsScrollerReel
           aria-label="Numbered cards"
-          className="w-[30cqw] px-4"
+          className="w-[32cqw] px-4"
           direction="vertical"
         >
-          {reelCards.map((number) => (
-            <Card
-              key={number}
-              className="flex aspect-[1.5/1] min-h-0 min-w-0 w-full items-center justify-center text-[min(10cqw,64px)] font-light"
-            >
-              {number}
-            </Card>
-          ))}
+          <ProductCard category="headphones" productID={"beats-on-ear"} />
+          <ProductCard category="headphones" productID={"jbl-over-ear"} />
+          {/* <ProductCard category="jewelry" productID={"twisted-gold-bracelet"} />
+          <ProductCard
+            category="keychains"
+            productID={"gold-teddy-bear-keychain"}
+          />
+          <ProductCard
+            category="keychains"
+            productID={"purple-haired-kimono-anime-keychain"}
+          /> */}
         </ItemsScrollerReel>
       </div>
     </section>
