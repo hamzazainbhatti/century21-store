@@ -175,24 +175,23 @@ export default function Product() {
              */}
             {hasPrice ? (
               <div className="flex flex-wrap items-baseline justify-start gap-x-4 gap-y-2">
-                <span className="text-4xl font-light tracking-tight">
+                <span className="font-light tracking-tight text-[max(2.5vw,13rem)]">
                   {discountedPrice.toFixed(2)}
+                  <span className="text-[max(1.5vw,9.75rem)]">$</span>
                 </span>
                 {hasDiscount && (
                   <>
                     <del className="text-lg text-foreground-supporting">
-                      {product.price.toFixed(2)}
+                      {product.price.toFixed(2) + "$"}
                     </del>
-                    <span className="text-sm font-medium tracking-wide text-foreground-supporting">
+                    <span className="text-lg font-medium tracking-wide text-foreground-supporting">
                       {Math.round(product.discountRate * 100)}% OFF
                     </span>
                   </>
                 )}
               </div>
             ) : (
-              <p className="text-[max(2.5vw,13rem)] underline decoration-[0.1vw] decoration-current/80 underline-offset-[0.3vw] font-light">
-                Price Unavailable
-              </p>
+              <p className="text-[max(2.5vw,13rem)]">Price Unavailable</p>
             )}
           </div>
           {/* TODO: HANDLE ADD TO CART */}
