@@ -7,6 +7,8 @@ const colors = {
   brown: "#A52A2A",
   forest: "#228B22",
   gray: "#808080",
+  gold: "#D4AF37",
+  green: "#008000",
   lightgray: "#D3D3D3",
   lime: "#00FF00",
   maroon: "#800000",
@@ -21,6 +23,7 @@ const colors = {
   silver: "#C0C0C0",
   violet: "#EE82EE",
   white: "#FFFFFF",
+  yellow: "#FFFF00",
 };
 
 export default colors;

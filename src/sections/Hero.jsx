@@ -53,7 +53,7 @@ export default function Hero() {
         >
           <ProductCard category="headphones" productID={"beats-on-ear"} />
           <ProductCard category="headphones" productID={"jbl-over-ear"} />
-          {/* <ProductCard category="jewelry" productID={"twisted-gold-bracelet"} />
+          <ProductCard category="jewelry" productID={"twisted-gold-bracelet"} />
           <ProductCard
             category="keychains"
             productID={"gold-teddy-bear-keychain"}
@@ -61,7 +61,7 @@ export default function Hero() {
           <ProductCard
             category="keychains"
             productID={"purple-haired-kimono-anime-keychain"}
-          /> */}
+          />
         </ItemsScrollerReel>
       </div>
     </section>
