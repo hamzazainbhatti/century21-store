@@ -17,7 +17,7 @@ export default function CategoriesSlider() {
       </div>
       <ItemsScrollerReel className=" h-[50%] w-full" direction="horizontal">
         {categories.map((category) => (
-          <Link to={`/category/${category.id}`} key={category.id}>
+          <Link to={`/products/${category.id}`} key={category.id}>
             <Card
               key={category.id}
               className="pt-[0.5vw] group/category flex flex-col justify-between shrink border-0 h-full w-auto aspect-[1/1.2] min-w-0 min-h-0 hover:bg-card-background/50"
@@ -27,7 +27,7 @@ export default function CategoriesSlider() {
               </p>
               <img
                 src={category.image}
-                className="w-full h-auto aspect-square transition-transform duration-300 group-hover/category:scale-[1.1]"
+                className="w-full h-auto aspect-square brightness-0 transition-all duration-300 group-hover/category:scale-[1.1] dark:invert"
               />
             </Card>
           </Link>

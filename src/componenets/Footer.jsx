@@ -5,7 +5,7 @@ import categories from "@/data/categories";
 
 const shopLinks = categories.map(({ name, slug }) => ({
   name,
-  to: `/${slug}`,
+  to: `products/${slug}`,
 }));
 
 const discoveryLinks = [

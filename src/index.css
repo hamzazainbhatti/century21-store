@@ -62,6 +62,9 @@
 
   --color-stars-filled: var(--stars-filled);
   --color-stars-empty: var(--stars-empty);
+
+  --color-alert-foreground: var(--alert-foreground);
+  --color-alert-background: var(--alert-background);
 }
 
 body {
@@ -104,7 +107,7 @@ body {
   --foreground-supporting: #3e3e3e;
 
   --card-background: #e3e3e3;
-  --card-foreground: #070707;
+  --card-foreground: #111111;
 
   --header-background: #ffffff;
   --header-foreground: #000000;
@@ -114,6 +117,9 @@ body {
 
   --stars-filled: #d2a802;
   --stars-empty: #3e3e3e;
+
+  --alert-foreground: #ba3535;
+  --alert-background: #650b0b;
 }
 
 .dark {
@@ -127,7 +133,7 @@ body {
   --foreground: #ffffff;
   --foreground-supporting: #e3e3e3;
 
-  --card-background: #070707;
+  --card-background: #111111;
   --card-foreground: #e3e3e3;
 
   --header-background: #000000;
@@ -140,13 +146,6 @@ body {
   --stars-empty: #3e3e3e;
 }
 
-.category-icon {
-  filter: brightness(0);
-}
-
-.dark .category-icon {
-  filter: brightness(0) invert(1);
-}
 
 /* --------------- SCROLLBAR CONTROLLER [START] --------------- */
 

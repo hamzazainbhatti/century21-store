@@ -3,7 +3,7 @@ import ProductCard from "@/componenets/ProductCard/ProductCard";
 
 export default function Hero() {
   return (
-    <section className="relative flex h-[calc(100dvh-(3vw+72px))] flex-row">
+    <section className="relative flex h-[calc(100dvh-(2vw+80px))] flex-row">
       {" "}
       <div className="absolute left-0 flex h-full w-[30vw] flex-col justify-between pr-4 text-center">
         <div className="flex flex-col gap-8">
@@ -48,7 +48,7 @@ export default function Hero() {
         </div>
         <ItemsScrollerReel
           aria-label="Numbered cards"
-          className="w-[32cqw] px-4"
+          className="w-[20cqw] px-4"
           direction="vertical"
         >
           <ProductCard category="headphones" productID={"beats-on-ear"} />

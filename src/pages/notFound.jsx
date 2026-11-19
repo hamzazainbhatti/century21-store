@@ -1,4 +1,4 @@
-export default function PageNotFound() {
+export default function notFound() {
   return (
     <div className="h-full w-full">
       <div className="flex flex-col w-full h-full justify-center items-center bg-background text-foreground">

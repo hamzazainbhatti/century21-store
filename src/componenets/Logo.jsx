@@ -1,6 +1,8 @@
+import { Link } from "react-router";
+
 function Logo() {
   return (
-    <div className="flex h-full flex-row items-center gap-1">
+    <Link to="/" className="flex h-full flex-row items-center gap-1 mr-6">
       <svg
         viewBox="0 0 24 24"
         fill="none"
@@ -34,7 +36,7 @@ function Logo() {
         <br />
         STORE
       </span>
-    </div>
+    </Link>
   );
 }
 

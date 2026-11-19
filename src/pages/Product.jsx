@@ -134,7 +134,7 @@ export default function Product() {
             <span className="text-foreground-supporting">/</span>
             {/* TODO: Make catagories page. */}
             <Link
-              to={`/category/${category}`}
+              to={`/products/${category}`}
               className="underline underline-offset-4 hover:text-foreground-supporting"
             >
               {category.replaceAll("-", " ").toUpperCase()}

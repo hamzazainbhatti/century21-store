@@ -4,7 +4,7 @@ export default function AnnouncementBar({
   return (
     <div
       aria-label="Store announcement"
-      className="flex h-[3vw] shrink-0 items-center justify-center bg-primary p-[1.2vw] text-center text-[min(1.3vw,14px)] font-medium tracking-[0.12em] text-secondary"
+      className="flex h-[2vw] shrink-0 items-center justify-center bg-alert-background text-center text-[min(0.8vw,10px)] font-medium tracking-[0.12em] text-alert-foreground"
     >
       <p className="max-w-full break-words">{message}</p>
     </div>
