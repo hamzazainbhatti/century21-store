@@ -11,10 +11,12 @@ const router = createBrowserRouter([
     children: [
       { index: true, Component: Home },
 
-      { path: "*", Component: PageNotFound },
       { path: "/:category/:productId", Component: Product },
+
       // TODO: Add the Category page component.
-      { path: "/:categoryName" },
+      // { path: "/:categoryName" },
+
+      { path: "*", Component: PageNotFound },
     ],
   },
 ]);

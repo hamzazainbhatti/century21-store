@@ -4,7 +4,7 @@ import AnnouncementBar from "@/componenets/AnnouncementBar";
 import Footer from "@/componenets/Footer";
 import { useEffect, useRef } from "react";
 import { useSelector } from "react-redux";
-import { Outlet } from "react-router";
+import { Outlet, useLocation } from "react-router";
 
 function updateAnnouncementCollapse(
   scrollTop,
@@ -26,6 +26,7 @@ function updateAnnouncementCollapse(
 function App() {
   const scrollbarProps = useScrollbar();
   const isDark = useSelector((state) => state.theme.isDark);
+  const location = useLocation();
   const announcementWrapperRef = useRef(null);
   const announcementRef = useRef(null);
   const scrollCompensationRef = useRef(null);
@@ -36,6 +37,22 @@ function App() {
       ? "#000000"
       : "#ffffff";
   }, [isDark]);
+
+  useEffect(() => {
+    const announcement = announcementRef.current;
+    const wrapper = announcementWrapperRef.current;
+    const compensation = scrollCompensationRef.current;
+    const scrollContainer = scrollbarProps.ref.current;
+    if (!announcement || !wrapper || !compensation || !scrollContainer) return;
+
+    scrollContainer.scrollTo({ top: 0, behavior: "auto" });
+    updateAnnouncementCollapse(
+      0,
+      announcement,
+      wrapper,
+      compensation,
+    );
+  }, [location.pathname, location.search, scrollbarProps.ref]);
 
   useEffect(() => {
     const announcement = announcementRef.current;
