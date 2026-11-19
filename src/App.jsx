@@ -2,13 +2,33 @@ import useScrollbar from "@/hooks/useScrollbar";
 import Header from "@/componenets/Header/Header.jsx";
 import AnnouncementBar from "@/componenets/AnnouncementBar";
 import Footer from "@/componenets/Footer";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { useSelector } from "react-redux";
 import { Outlet } from "react-router";
+
+function updateAnnouncementCollapse(
+  scrollTop,
+  announcement,
+  wrapper,
+  compensation,
+) {
+  const announcementHeight = announcement.getBoundingClientRect().height;
+  const collapsedHeight = Math.min(
+    Math.max(0, scrollTop),
+    announcementHeight,
+  );
+
+  wrapper.style.height = `${announcementHeight - collapsedHeight}px`;
+  announcement.style.transform = `translateY(-${collapsedHeight}px)`;
+  compensation.style.height = `${collapsedHeight}px`;
+}
 
 function App() {
   const scrollbarProps = useScrollbar();
   const isDark = useSelector((state) => state.theme.isDark);
+  const announcementWrapperRef = useRef(null);
+  const announcementRef = useRef(null);
+  const scrollCompensationRef = useRef(null);
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", isDark);
@@ -17,14 +37,60 @@ function App() {
       : "#ffffff";
   }, [isDark]);
 
+  useEffect(() => {
+    const announcement = announcementRef.current;
+    const wrapper = announcementWrapperRef.current;
+    const compensation = scrollCompensationRef.current;
+    const scrollContainer = scrollbarProps.ref.current;
+    if (!announcement || !wrapper || !compensation || !scrollContainer) return;
+
+    const resizeObserver = new ResizeObserver(() =>
+      updateAnnouncementCollapse(
+        scrollContainer.scrollTop,
+        announcement,
+        wrapper,
+        compensation,
+      ),
+    );
+    resizeObserver.observe(announcement);
+    return () => resizeObserver.disconnect();
+  }, [scrollbarProps.ref]);
+
+  function handleMainScroll(event) {
+    const announcement = announcementRef.current;
+    const wrapper = announcementWrapperRef.current;
+    const compensation = scrollCompensationRef.current;
+    if (!announcement || !wrapper || !compensation) return;
+
+    updateAnnouncementCollapse(
+      event.currentTarget.scrollTop,
+      announcement,
+      wrapper,
+      compensation,
+    );
+  }
+
   return (
     <div className="flex h-dvh min-w-0 flex-col">
+      <div
+        ref={announcementWrapperRef}
+        className="shrink-0 overflow-hidden"
+      >
+        <div ref={announcementRef} className="shrink-0">
+          <AnnouncementBar />
+        </div>
+      </div>
       <Header {...scrollbarProps} />
       <main
-        className="scrollbar min-h-0 min-w-0 flex-1 overflow-y-auto"
+        className="scrollbar [overflow-anchor:none] min-h-0 min-w-0 flex-1 overflow-y-auto"
         {...scrollbarProps}
+        onScroll={handleMainScroll}
       >
-        <AnnouncementBar />
+        <div
+          ref={scrollCompensationRef}
+          aria-hidden="true"
+          className="shrink-0"
+        />
         <Outlet />
         <Footer scrollbarProps={scrollbarProps} />
       </main>

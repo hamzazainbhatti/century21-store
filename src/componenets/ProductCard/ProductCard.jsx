@@ -3,6 +3,7 @@ import products from "@/data/products";
 import RatingStars from "@/componenets/ui/RatingStars";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useState } from "react";
+import { Link } from "react-router";
 import colors from "@/data/colors";
 
 export default function ProductCard({ category, productID }) {
@@ -54,51 +55,55 @@ export default function ProductCard({ category, productID }) {
   }
 
   return (
-    <Card className="flex flex-col h-auto">
-      <div
-        className="group relative w-full aspect-square bg-contain bg-center bg-no-repeat"
-        style={{ backgroundImage: `url("${selectedImage.thumbnailAddress}")` }}
-      >
-        <div className="pointer-events-none absolute inset-0 flex flex-row items-center justify-between p-[0.5em] opacity-0 transition-opacity duration-300 group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:opacity-100">
-          <button
-            disabled={selectedImage.index === 0}
-            className="size-[3em] rounded-[999px] bg-primary/10 text-secondary disabled:opacity-0"
-            onClick={goLeft}
-          >
-            <ArrowLeft className="size-full" aria-hidden="true" />
-          </button>
-          <button
-            disabled={
-              selectedImage.index === selectedColorGroup.images.length - 1
-            }
-            className="size-[3em] rounded-[999px] bg-primary/10 text-secondary disabled:opacity-0"
-            onClick={goRight}
-          >
-            <ArrowRight className="size-full" aria-hidden="true" />
-          </button>
-        </div>
+    <Card className="flex flex-col h-auto cursor-pointer">
+      <Link to={`/${category}/${product.id}`}>
+        <div
+          className="group relative w-full aspect-square bg-contain bg-center bg-no-repeat"
+          style={{
+            backgroundImage: `url("${selectedImage.thumbnailAddress}")`,
+          }}
+        >
+          <div className="pointer-events-none absolute inset-0 flex flex-row items-center justify-between p-[0.5em] opacity-0 transition-opacity duration-300 group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:opacity-100">
+            <button
+              disabled={selectedImage.index === 0}
+              className="size-[3em] rounded-[999px] bg-primary/10 text-secondary disabled:opacity-0"
+              onClick={goLeft}
+            >
+              <ArrowLeft className="size-full" aria-hidden="true" />
+            </button>
+            <button
+              disabled={
+                selectedImage.index === selectedColorGroup.images.length - 1
+              }
+              className="size-[3em] rounded-[999px] bg-primary/10 text-secondary disabled:opacity-0"
+              onClick={goRight}
+            >
+              <ArrowRight className="size-full" aria-hidden="true" />
+            </button>
+          </div>
 
-        <div className="absolute top-0 left-0">
-          <div className="flex flex-col w-20 h-60 gap-2 p-4">
-            {product.colors.map((color) => (
-              <button
-                key={color}
-                className="w-full h-auto aspect-square rounded-full border-2 border-primary/30 cursor-pointer"
-                style={{ backgroundColor: colors[color] }}
-                onClick={() => {
-                  const nextColorGroup = getSelectedColorGroup(color);
-                  setSelectedColorGroup(nextColorGroup);
-                  setSelectedImage(getSelectedImage(nextColorGroup, 0));
-                }}
-              />
-            ))}
+          <div className="absolute top-0 left-0">
+            <div className="flex flex-col w-20 h-60 gap-2 p-4">
+              {product.colors.map((color) => (
+                <button
+                  key={color}
+                  className="w-full h-auto aspect-square rounded-full border-2 border-primary/30 cursor-pointer"
+                  style={{ backgroundColor: colors[color] }}
+                  onClick={() => {
+                    const nextColorGroup = getSelectedColorGroup(color);
+                    setSelectedColorGroup(nextColorGroup);
+                    setSelectedImage(getSelectedImage(nextColorGroup, 0));
+                  }}
+                />
+              ))}
+            </div>
           </div>
         </div>
-      </div>
-      <div className="flex flex-col p-3">
-        <h1 className="text-lg">{product.name}</h1>
-        <RatingStars rating={4} />
-      </div>
+        <div className="flex flex-col p-3">
+          <h1 className="text-lg">{product.name}</h1>
+          <RatingStars rating={4} />
+        </div>
+      </Link>
     </Card>
   );
 }
