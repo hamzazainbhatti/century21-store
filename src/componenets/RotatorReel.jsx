@@ -63,7 +63,7 @@ export default function RotatorReel() {
             }}
           >
             <ProductCard
-              className="w-[12vw] text-[200px] m-4"
+              className="w-[15vw] text-[200px] m-4"
               productID={item.product}
               category={item.category}
             />

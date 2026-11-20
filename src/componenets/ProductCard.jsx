@@ -68,7 +68,7 @@ export default function ProductCard({ className, category, productID }) {
   return (
     <Card
       className={twMerge(
-        "@container relative group flex flex-col h-auto cursor-pointer]",
+        "@container relative group flex flex-col h-auto cursor-pointer",
         className,
       )}
     >
