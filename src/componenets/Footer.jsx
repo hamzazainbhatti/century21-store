@@ -127,7 +127,7 @@ export default function Footer({ scrollbarProps }) {
               />
             </label>
             <button
-              className="w-full border border-footer-foreground px-[1vw] py-[1vw] text-[min(3vw,16px)] transition-colors hover:bg-primary hover:text-secondary"
+              className="w-full border border-footer-foreground px-[1vw] py-[1vw] text-[min(3vw,16px)] transition-colors hover:bg-foreground hover:text-background"
               type="submit"
             >
               SUBSCRIBE

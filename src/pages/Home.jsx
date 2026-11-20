@@ -3,7 +3,7 @@ import Hero from "@/sections/Hero";
 
 export default function Home() {
   return (
-    <div className="grid w-full grid-rows-[auto_20vw_700px] text-primary gap-[4vw]">
+    <div className="grid w-full grid-rows-[auto_20vw_700px] bg-background text-foreground gap-[4vw]">
       <Hero />
       <Categories />
       <section className="flex items-center justify-center">

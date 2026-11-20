@@ -120,7 +120,7 @@ export default function ProductCard({ className, category, productID }) {
         <div className="absolute inset-0 flex flex-row items-center justify-between p-[0.5em] opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100">
           <button
             disabled={selectedImage.index === 0}
-            className="pointer-events-none size-[3em] rounded-[999px] bg-primary/10 text-secondary group-hover:pointer-events-auto group-focus-within:pointer-events-auto disabled:opacity-0"
+            className="pointer-events-none size-[3em] rounded-[999px] bg-foreground/10 text-background group-hover:pointer-events-auto group-focus-within:pointer-events-auto disabled:opacity-0"
             onClick={goLeft}
           >
             <ArrowLeft className="size-full" aria-hidden="true" />
@@ -129,7 +129,7 @@ export default function ProductCard({ className, category, productID }) {
             disabled={
               selectedImage.index === selectedColorGroup.images.length - 1
             }
-            className="pointer-events-none size-[3em] rounded-[999px] bg-primary/10 text-secondary group-hover:pointer-events-auto group-focus-within:pointer-events-auto disabled:opacity-0"
+            className="pointer-events-none size-[3em] rounded-[999px] bg-foreground/10 text-background group-hover:pointer-events-auto group-focus-within:pointer-events-auto disabled:opacity-0"
             onClick={goRight}
           >
             <ArrowRight className="size-full" aria-hidden="true" />
@@ -141,7 +141,7 @@ export default function ProductCard({ className, category, productID }) {
             {product.colors.map((color) => (
               <button
                 key={color}
-                className="pointer-events-auto w-full h-auto aspect-square rounded-full border-2 border-primary/30 cursor-pointer"
+                className="pointer-events-auto w-full h-auto aspect-square rounded-full border-2 border-foreground/30 cursor-pointer"
                 style={{ backgroundColor: colors[color] }}
                 onClick={() => {
                   const nextColorGroup = getSelectedColorGroup(color);

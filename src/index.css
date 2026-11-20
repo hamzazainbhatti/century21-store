@@ -51,10 +51,6 @@
   --text-9xl: 64rem;
   --text-9xl--line-height: 1;
 
-  --color-blood-red: var(--blood-red);
-  --color-cream-white: var(--cream-white);
-  --color-charcoal-black: var(--charcoal-black);
-
   --color-primary: var(--primary);
   --color-secondary: var(--secondary);
 
@@ -112,13 +108,11 @@ body {
 
   --blood-red: #330101;
   --cream-white: #fffffe;
+
   --charcoal-black: #171515;
 
-  --scrollbar-track: #ffffff;
-  --scrollbar-thumb: #000000;
-
-  --primary: #000000;
-  --secondary: #ffffff;
+  --primary: var(--blood-red);
+  --secondary: var(--cream-white);
 
   --background: #ffffff;
   --foreground: #000000;
@@ -127,8 +121,8 @@ body {
   --card-background: #e3e3e3;
   --card-foreground: #111111;
 
-  --header-background: var(--blood-red);
-  --header-foreground: var(--cream-white);
+  --header-background: var(--primary);
+  --header-foreground: var(--secondary);
 
   --footer-background: #e3e3e3;
   --footer-foreground: #111111;
@@ -141,15 +135,12 @@ body {
 
   --announcement-foreground: #191919;
   --announcement-background: #e3e3e3;
+
+  --scrollbar-track: var(--background);
+  --scrollbar-thumb: var(--blood-red);
 }
 
 .dark {
-  --scrollbar-track: #000000;
-  --scrollbar-thumb: #ffffff;
-
-  --primary: #ffffff;
-  --secondary: #000000;
-
   --background: #000000;
   --foreground: #ffffff;
   --foreground-supporting: #e3e3e3;
@@ -162,6 +153,9 @@ body {
 
   --stars-filled: #facc15;
   --stars-empty: #3e3e3e;
+
+  --scrollbar-track: var(--background);
+  --scrollbar-thumb: color-mix(in srgb, var(--blood-red), white 20%);
 }
 
 /* --------------- SCROLLBAR CONTROLLER [START] --------------- */

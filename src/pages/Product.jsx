@@ -78,7 +78,7 @@ export default function Product() {
             <button
               type="button"
               disabled={selectedImage.index === 0}
-              className="flex size-24 items-center justify-center rounded-full border border-foreground/30 text-background/85 bg-foreground transition-colors hover:text-primary hover:bg-secondary disabled:opacity-0"
+              className="flex size-24 items-center justify-center rounded-full border border-foreground/30 text-background/85 bg-foreground transition-colors hover:text-foreground hover:bg-background disabled:opacity-0"
               onClick={goLeft}
             >
               <ArrowLeft className="size-10" aria-hidden="true" />
@@ -88,7 +88,7 @@ export default function Product() {
               disabled={
                 selectedImage.index === selectedColorGroup.images.length - 1
               }
-              className="flex size-24 items-center justify-center rounded-full border border-foreground/30 text-background/85 bg-foreground transition-colors hover:text-primary hover:bg-secondary disabled:opacity-0"
+              className="flex size-24 items-center justify-center rounded-full border border-foreground/30 text-background/85 bg-foreground transition-colors hover:text-foreground hover:bg-background disabled:opacity-0"
               onClick={goRight}
             >
               <ArrowRight className="size-10" aria-hidden="true" />
@@ -105,7 +105,7 @@ export default function Product() {
                   aria-pressed={selectedColorGroup.color === color}
                   className={`size-9 rounded-full border border-foreground/30 transition-transform hover:scale-110 ${
                     selectedColorGroup.color === color
-                      ? "ring-2 ring-primary ring-offset-2 ring-offset-background"
+                      ? "ring-2 ring-foreground ring-offset-2 ring-offset-background"
                       : ""
                   }`}
                   style={{ backgroundColor: colors[color] }}
@@ -197,7 +197,7 @@ export default function Product() {
           {/* TODO: HANDLE ADD TO CART */}
           <button
             type="button"
-            className="mt-6 h-[clamp(48px,6vw,72px)] w-full border border-primary bg-primary font-medium tracking-[0.12em] text-secondary transition-colors hover:bg-background hover:text-foreground cursor-pointer"
+            className="mt-6 h-[clamp(48px,6vw,72px)] w-full border border-foreground bg-foreground font-medium tracking-[0.12em] text-background transition-colors hover:bg-background hover:text-foreground cursor-pointer"
           >
             ADD TO CART
           </button>

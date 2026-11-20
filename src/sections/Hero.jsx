@@ -36,14 +36,14 @@ export default function Hero() {
               </p>
             </div>
           </div>
-          <button className="group relative flex flex-row justify-end w-full h-[50px] border-2 border-blood-red py-[min(1vw,6px)] text-[min(4.5vw,24px)] font-[350] text-cream-white bg-blood-red transition-all duration-300 hover:bg-transparent rounded-0 hover:text-blood-red hover:border-blood-red/90 hover:rounded-[30px] overflow-hidden">
+          <button className="group relative flex flex-row justify-end w-full h-[50px] border-2 border-primary py-[min(1vw,6px)] text-white text-[min(4.5vw,24px)] font-[350] text-cream-white bg-primary transition-all duration-300 hover:bg-transparent rounded-0 hover:text-primary hover:border-primary/90 hover:rounded-[30px] overflow-hidden">
             <h1 className="absolute inset-x-0 transition-all duration-300 group-hover:-translate-y-20">
               SHOP NOW
             </h1>
             <h1 className="absolute inset-x-0 translate-y-20 transition-all duration-300 group-hover:translate-y-0 ">
               SHOP NOW
             </h1>
-            <div className="flex flex-col justify-center items-center translate-x-22 mr-8 px-2 rotate-45 group-hover:rotate-0 group-hover:translate-x-4 transition-all duration-300 border-2 border-blood-red rounded-full group-hover:bg-blood-red group-hover:text-cream-white">
+            <div className="flex flex-col justify-center items-center translate-x-22 mr-8 px-2 rotate-45 group-hover:rotate-0 group-hover:translate-x-4 transition-all duration-300 border-2 border-primary rounded-full group-hover:bg-primary group-hover:text-secondary">
               <ArrowUpRight />
             </div>
           </button>
