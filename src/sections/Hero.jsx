@@ -1,68 +1,53 @@
-import ItemsScrollerReel from "@/componenets/ItemsScrollerReel";
-import ProductCard from "@/componenets/ProductCard/ProductCard";
+import RotatorReel from "@/componenets/RotatorReel";
+import { ArrowUpRight } from "lucide-react";
 
 export default function Hero() {
   return (
-    <section className="relative flex h-[calc(100dvh-(2vw+80px))] flex-row">
-      {" "}
-      <div className="absolute left-0 flex h-full w-[30vw] flex-col justify-between pr-4 text-center">
-        <div className="flex flex-col gap-8">
-          <div className="flex flex-col items-start gap-8 pl-[2vw] pt-[3vw] pb-8">
-            <p className="border-b-[0.75rem] border-primary/30 text-[min(2.5vw,12px)] font-medium tracking-[0.16em] text-primary/70">
-              THE ACME EDIT
-            </p>
-            <h1 className="text-left text-[min(5vw,64px)] font-light leading-[0.9] tracking-[-0.04em] text-primary">
-              Good things,
-              <br />
-              found here.
+    <section
+      className="relative flex h-[calc(100dvh-(2vw+80px))] flex-row justify-end bg-cover bg-bottom bg-no-repeat"
+      style={{
+        backgroundImage:
+          'url("/assets/backdrops/freestocks-_3Q3tsJ01nc-unsplash.jpg")',
+      }}
+    >
+      <RotatorReel />
+      <div className="h-full w-[30vw] shrink-0 p-4 font-Poppins">
+        <div className="flex h-full flex-col justify-between bg-white/80 p-[2vw] text-center text-black backdrop-blur-md">
+          <div className="flex flex-col gap-8">
+            <div className="flex flex-col items-start gap-8 pt-[3vw] pb-8">
+              <p className="underline decoration-black/30 underline-offset-2 decoration-[1px] border-black/30 text-[min(2.5vw,12px)] font-light tracking-[0.09em] text-black/70">
+                THE CENTURY 21<sup>ST</sup> STORE
+              </p>
+              <h1 className="text-left text-[min(5vw,64px)] font-extralight italic leading-[0.9] tracking-[-0.06em]">
+                Good things,
+                <br />
+                found{" "}
+                <span className="itelic-0 font-Poppins font-[300]">here</span>.
+              </h1>
+            </div>
+            <div className="flex flex-col gap-[1.5vw] border-y border-black/30 py-[1.5vw]">
+              <p className="text-left text-[min(3vw,20px)] font-extralight italic leading-tight text-black/80">
+                Everyday essentials, thoughtful gifts, and small surprises. From
+                anywhere in the world to your door in a few taps. That’s the
+                <span className="font-normal"> 21st century.</span>
+              </p>
+              <p className="text-left text-[min(3.5vw,12px)] font-medium font-Poppins tracking-[0.12em] text-black/70">
+                WEAR / PANTRY / CHARMS / MORE..
+              </p>
+            </div>
+          </div>
+          <button className="group relative flex flex-row justify-end w-full h-[50px] border-2 border-blood-red py-[min(1vw,6px)] text-[min(4.5vw,24px)] font-[350] text-cream-white bg-blood-red transition-all duration-300 hover:bg-transparent rounded-0 hover:text-blood-red hover:border-blood-red/90 hover:rounded-[30px] overflow-hidden">
+            <h1 className="absolute inset-x-0 transition-all duration-300 group-hover:-translate-y-20">
+              SHOP NOW
             </h1>
-          </div>
-          <div className="flex flex-col gap-[1.5vw] border-y border-primary/30 py-[1.5vw] pl-[2vw]">
-            <p className="text-left text-[min(3vw,16px)] font-light leading-tight text-primary/70">
-              Everyday essentials, thoughtful gifts, and small surprises.
-            </p>
-            <p className="text-left text-[min(2.5vw,12px)] font-medium tracking-[0.12em] text-primary/70">
-              STYLE / HOME / PANTRY / MORE
-            </p>
-          </div>
-        </div>
-        <button className="w-full border-2 border-footer-foreground py-[min(1vw,6px)] text-[min(4.5vw,24px)] text-primary transition-colors hover:bg-primary hover:text-secondary font-[350]">
-          SHOP NOW
-        </button>
-      </div>
-      <div
-        className="@container flex flex-row justify-end min-w-0 h-full flex-1 bg-cover ml-[30vw] bg-bottom bg-no-repeat"
-        style={{
-          backgroundImage:
-            'url("/assets/backdrops/heidi-fin-2TLREZi7BUg-unsplash.jpg")',
-        }}
-      >
-        <div className="flex flex-col gap-[1vw] py-4 justify-end text-right items-end">
-          <div className="flex flex-col leading-[0.9] tracking-[-0.07em] text-[#ffffff] drop-shadow-[0_0_4px_#00000066] font-[350] text-[4vw] mr-4">
-            <h1 className="">Made to stand out,</h1>
-            <h1 className="">built to last.</h1>
-          </div>
-          <button className="w-[80%] border-[0.125em] border-[#111111ee] py-[min(1vw,6px)] text-[1vw] text-[#111111ee] font-[600] bg-[#e3e3e3] transition-colors hover:bg-primary hover:text-secondary">
-            SHOW ALL FEATURED
+            <h1 className="absolute inset-x-0 translate-y-20 transition-all duration-300 group-hover:translate-y-0 ">
+              SHOP NOW
+            </h1>
+            <div className="flex flex-col justify-center items-center translate-x-22 mr-8 px-2 rotate-45 group-hover:rotate-0 group-hover:translate-x-4 transition-all duration-300 border-2 border-blood-red rounded-full group-hover:bg-blood-red group-hover:text-cream-white">
+              <ArrowUpRight />
+            </div>
           </button>
         </div>
-        <ItemsScrollerReel
-          aria-label="Numbered cards"
-          className="w-[20cqw] px-4"
-          direction="vertical"
-        >
-          <ProductCard category="headphones" productID={"beats-on-ear"} />
-          <ProductCard category="headphones" productID={"jbl-over-ear"} />
-          <ProductCard category="jewelry" productID={"twisted-gold-bracelet"} />
-          <ProductCard
-            category="keychains"
-            productID={"gold-teddy-bear-keychain"}
-          />
-          <ProductCard
-            category="keychains"
-            productID={"purple-haired-kimono-anime-keychain"}
-          />
-        </ItemsScrollerReel>
       </div>
     </section>
   );

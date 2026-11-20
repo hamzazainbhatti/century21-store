@@ -1,6 +1,8 @@
-export default function RatingStars({ rating = 0 }) {
+import { twMerge } from "cn";
+
+export default function RatingStars({ rating = 0, className }) {
   return (
-    <div className="flex text-2xl">
+    <div className={twMerge("flex text-2xl", className)}>
       {[1, 2, 3, 4, 5].map((n) => (
         <span
           key={n}

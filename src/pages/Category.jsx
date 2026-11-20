@@ -1,6 +1,6 @@
 import { useParams } from "react-router";
 import products from "@/data/products";
-import ProductCard from "@/componenets/ProductCard/ProductCard";
+import ProductCard from "@/componenets/ProductCard";
 
 export default function Category() {
   const params = useParams();

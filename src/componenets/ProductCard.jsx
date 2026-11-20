@@ -35,6 +35,16 @@ export default function ProductCard({ className, category, productID }) {
     getSelectedImage(selectedColorGroup, 0),
   );
 
+  const hasPrice = typeof product.price === "number";
+  const hasDiscount =
+    hasPrice &&
+    typeof product.discountRate === "number" &&
+    product.discountRate > 0 &&
+    product.discountRate < 1;
+  const discountedPrice = hasDiscount
+    ? product.price * (1 - product.discountRate)
+    : product.price;
+
   function goLeft() {
     setSelectedImage((prev) =>
       getSelectedImage(
@@ -58,7 +68,7 @@ export default function ProductCard({ className, category, productID }) {
   return (
     <Card
       className={twMerge(
-        "relative group flex flex-col h-auto cursor-pointer]",
+        "@container relative group flex flex-col h-auto cursor-pointer]",
         className,
       )}
     >
@@ -70,8 +80,40 @@ export default function ProductCard({ className, category, productID }) {
           }}
         ></div>
         <div className="flex flex-col p-3">
-          <h1 className="text-lg">{product.name}</h1>
-          <RatingStars rating={4} />
+          <h1 className="text-[2cqh] font-[550]">
+            {product.name.toUpperCase()}
+          </h1>
+          <RatingStars
+            rating={4}
+            className="text-[clamp(0.75rem,9cqw,12rem)]"
+          />
+
+          <div className="pl-1 text-left">
+            {/* 
+                Temporary fallback until price data is added.
+                TODO: ADD PRICES
+             */}
+            {hasPrice ? (
+              <div className="flex flex-wrap items-baseline justify-start gap-x-[3cqw]">
+                <span className="font-light tracking-tight text-[15cqw]">
+                  {discountedPrice.toFixed(2)}
+                  <span className="text-[7.5cqw]">$</span>
+                </span>
+                {hasDiscount && (
+                  <>
+                    <del className="text-[7.5cqw] text-foreground-supporting">
+                      {product.price.toFixed(2) + "$"}
+                    </del>
+                    <span className="text-[7.5cqw] font-medium tracking-wide text-foreground-supporting">
+                      {Math.round(product.discountRate * 100)}%OFF
+                    </span>
+                  </>
+                )}
+              </div>
+            ) : (
+              <p className="text-[9cqw]">Price Unavailable</p>
+            )}
+          </div>
         </div>
       </Link>
       <div className="pointer-events-none absolute inset-x-0 top-0 z-10 aspect-square">
@@ -95,7 +137,7 @@ export default function ProductCard({ className, category, productID }) {
         </div>
 
         <div className="absolute top-0 left-0">
-          <div className="flex flex-col w-20 h-60 gap-2 p-4">
+          <div className="flex flex-col w-auto aspect-1/3 h-[clamp(50rem,30cqw,90rem)] gap-2 p-4">
             {product.colors.map((color) => (
               <button
                 key={color}

@@ -77,8 +77,16 @@ export default function Footer({ scrollbarProps }) {
   return (
     <footer className="min-w-0 border-[1rem_1rem_0_1rem] border-footer-foreground bg-footer-background text-footer-foreground">
       <div className="relative flex flex-row justify-center min-w-0 border-b-1 border-footer-foreground p-[2vw]">
-        <h2 className="max-w-full break-words text-[min(10vw,128px)] font-light leading-none tracking-[0.08em]">
-          ACME STORE
+        <h2 className="max-w-full break-words text-[min(10vw,128px)] font-light leading-none">
+          <Link
+            to="/"
+            className=" h-full flex flex-row items-center justify-center font-thin font-Poppins"
+          >
+            CENTURY21.
+            <span className="text-[0.4em] -translate-y-[0.9em] -translate-x-[0.35em] font-extralight">
+              st
+            </span>
+          </Link>
         </h2>
         <button
           className="group/goUpBtn flex justify-center items-center absolute right-[2vw] h-[calc(100%-4vw)] w-auto aspect-square rounded-[9999px] bg-foreground text-background transition-colors hover:bg-background hover:text-foreground"

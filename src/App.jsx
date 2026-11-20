@@ -1,5 +1,5 @@
 import useScrollbar from "@/hooks/useScrollbar";
-import Header from "@/componenets/Header/Header.jsx";
+import Header from "@/componenets/Header.jsx";
 import AnnouncementBar from "@/componenets/AnnouncementBar";
 import Footer from "@/componenets/Footer";
 import { useEffect, useRef } from "react";
@@ -13,10 +13,7 @@ function updateAnnouncementCollapse(
   compensation,
 ) {
   const announcementHeight = announcement.getBoundingClientRect().height;
-  const collapsedHeight = Math.min(
-    Math.max(0, scrollTop),
-    announcementHeight,
-  );
+  const collapsedHeight = Math.min(Math.max(0, scrollTop), announcementHeight);
 
   wrapper.style.height = `${announcementHeight - collapsedHeight}px`;
   announcement.style.transform = `translateY(-${collapsedHeight}px)`;
@@ -46,12 +43,7 @@ function App() {
     if (!announcement || !wrapper || !compensation || !scrollContainer) return;
 
     scrollContainer.scrollTo({ top: 0, behavior: "auto" });
-    updateAnnouncementCollapse(
-      0,
-      announcement,
-      wrapper,
-      compensation,
-    );
+    updateAnnouncementCollapse(0, announcement, wrapper, compensation);
   }, [location.pathname, location.search, scrollbarProps.ref]);
 
   useEffect(() => {
@@ -89,10 +81,7 @@ function App() {
 
   return (
     <div className="flex h-dvh min-w-0 flex-col">
-      <div
-        ref={announcementWrapperRef}
-        className="shrink-0 overflow-hidden"
-      >
+      <div ref={announcementWrapperRef} className="shrink-0 overflow-hidden">
         <div ref={announcementRef} className="shrink-0">
           <AnnouncementBar />
         </div>
