@@ -6,8 +6,8 @@ export default function Hero() {
     <section
       className="relative flex h-[calc(100dvh-(2vw+80px))] flex-row justify-end bg-cover bg-bottom bg-no-repeat"
       style={{
-        backgroundImage:
-          'url("/assets/backdrops/freestocks-_3Q3tsJ01nc-unsplash.jpg")',
+        backgroundImage: 'url("/assets/backdrops/pexels-shvetsa-3962292.jpg")',
+        backgroundPosition: "bottom",
       }}
     >
       <RotatorReel />
@@ -36,7 +36,7 @@ export default function Hero() {
               </p>
             </div>
           </div>
-          <button className="group relative flex flex-row justify-end w-full h-[50px] border-2 border-primary py-[min(1vw,6px)] text-white text-[min(4.5vw,24px)] font-[350] text-cream-white bg-primary transition-all duration-300 hover:bg-transparent rounded-0 hover:text-primary hover:border-primary/90 hover:rounded-[30px] overflow-hidden">
+          <button className="group relative flex flex-row justify-end w-full h-[50px] border-2 border-primary py-[min(1vw,6px)] text-secondary text-[min(4.5vw,24px)] font-[350] text-cream-white bg-primary transition-all duration-300 rounded-0 hover:text-primary hover:bg-secondary hover:rounded-[30px] overflow-hidden">
             <h1 className="absolute inset-x-0 transition-all duration-300 group-hover:-translate-y-20">
               SHOP NOW
             </h1>

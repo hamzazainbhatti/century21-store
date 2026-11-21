@@ -53,6 +53,7 @@
 
   --color-primary: var(--primary);
   --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -106,13 +107,22 @@ body {
 
   font-size: var(--font-sizes);
 
+  --charcoal-black: #171515;
   --blood-red: #330101;
   --cream-white: #fffffe;
+  --tan: #25160c;
+  --highlighter-yellow: #bfff00;
+  --starlite-yellow: #eeff00;
+  --banana-yellow: #ffd335;
 
-  --charcoal-black: #171515;
+  /*  
+      If Primery is Bright, Accent = Secondry
+      If Primary is Dark, Accent = Primary
+  */
 
-  --primary: var(--blood-red);
-  --secondary: var(--cream-white);
+  --primary: var(--banana-yellow);
+  --secondary: var(--charcoal-black);
+  --accent: var(--charcoal-black);
 
   --background: #ffffff;
   --foreground: #000000;
