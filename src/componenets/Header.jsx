@@ -3,6 +3,7 @@ import { Link } from "react-router";
 
 import { useEffect, useState } from "react";
 import HeaderDropdownButton from "./HeaderDropdownButton";
+import HeaderDropdown from "./HeaderDropdown";
 
 const navItemClass =
   "relative inline-flex items-center gap-[0.2em] text-[0.7em] font-medium tracking-[0.08em] transition-colors duration-200 hover:text-current/70";
@@ -61,7 +62,7 @@ export default function Header({ ref: scrollContainerRef }) {
 
   return (
     <header
-      className={`@container-size ${headerBackground} ${headerForeground} h-36 w-full grid grid-cols-[auto_1fr_auto] sm:grid-cols-[auto_auto_1fr_auto_auto_auto] font-Poppins text-xl transition-colors duration-300`}
+      className={`relative z-30 @container-size ${headerBackground} ${headerForeground} h-36 w-full grid grid-cols-[auto_1fr_auto] sm:grid-cols-[auto_auto_1fr_auto_auto_auto] font-Poppins text-xl transition-colors duration-300`}
     >
       <div className="flex flex-col justify-center xl:hidden pl-[1em] max-sm:pl-[0.5em] mr-[0.5em] sm:mr-0">
         <Menu className=" size-[1em] md:size-[1.5em]" />
@@ -73,9 +74,9 @@ export default function Header({ ref: scrollContainerRef }) {
         </button>
       </div>
 
-      <nav className="p-[0.5em] gap-[0.8em] hidden xl:flex flex-row items-center">
+      <nav className="px-[0.5em] gap-[0.8em] hidden xl:flex flex-row items-center">
         <div
-          className="flex items-center gap-[0.8em]"
+          className="flex self-stretch gap-[0.8em]"
           onKeyDown={handleDropdownKeyDown}
         >
           {dropdownMenus.map(({ id, label }) => (
@@ -92,7 +93,15 @@ export default function Header({ ref: scrollContainerRef }) {
                 setActiveMenuId(id);
                 setIsDropdownOpen(true);
               }}
-            />
+            >
+              <HeaderDropdown
+                id={id}
+                hoveredMenuId={hoveredMenuId}
+                activeMenuId={activeMenuId}
+                isDropdownOpen={isDropdownOpen}
+                className={`${headerBackground} ${headerForeground}`}
+              />
+            </HeaderDropdownButton>
           ))}
         </div>
 
