@@ -61,9 +61,9 @@ export default function Header({ ref: scrollContainerRef }) {
 
   return (
     <header
-      className={`@container-size font-Poppins text-xl ${headerBackground} ${headerForeground} transition-colors duration-300 h-36 w-full grid grid-cols-[auto_1fr_auto] sm:grid-cols-[auto_auto_1fr_auto_auto_auto]`}
+      className={`@container-size ${headerBackground} ${headerForeground} h-36 w-full grid grid-cols-[auto_1fr_auto] sm:grid-cols-[auto_auto_1fr_auto_auto_auto] font-Poppins text-xl transition-colors duration-300`}
     >
-      <div className="flex pl-[1em] max-sm:pl-[0.5em] mr-[0.5em] sm:mr-0 flex-col justify-center xl:hidden">
+      <div className="flex flex-col justify-center xl:hidden pl-[1em] max-sm:pl-[0.5em] mr-[0.5em] sm:mr-0">
         <Menu className=" size-[1em] md:size-[1.5em]" />
       </div>
 
@@ -95,9 +95,11 @@ export default function Header({ ref: scrollContainerRef }) {
             />
           ))}
         </div>
+
         <Link to="/products" className={`${navItemClass} ${underlineClass}`}>
           STORE
         </Link>
+
         <Link to="/offers" className={`${navItemClass} ${underlineClass}`}>
           OFFERS
         </Link>
@@ -105,10 +107,10 @@ export default function Header({ ref: scrollContainerRef }) {
 
       <div className="px-[0.8em] py-[0.8em] max-sm:pl-0">
         <div
-          className={`w-full h-full bg-[color-mix(in_srgb,var(--bg)_30%,transparent)] flex flex-row gap-[0.2em] px-[0.2em] rounded-[0.3em]`}
+          className={`w-full h-full flex flex-row gap-[0.2em] px-[0.2em] rounded-[0.3em] bg-[color-mix(in_srgb,var(--bg)_30%,transparent)]`}
           style={{ "--bg": `var(--${inverseControlBackground.slice(3)})` }}
         >
-          <Search className="h-full w-auto aspect-square py-[0.4em]" />
+          <Search className="w-auto h-full aspect-square py-[0.4em]" />
           <input
             type="text"
             placeholder="Search.."
@@ -116,7 +118,7 @@ export default function Header({ ref: scrollContainerRef }) {
           />
         </div>
       </div>
-      <div className="flex flex-row justify-center h-full px-[0.8em] py-[1em] gap-[0.4em] font-medium max-sm:hidden">
+      <div className="h-full flex flex-row max-sm:hidden justify-center px-[0.8em] py-[1em] gap-[0.4em] font-medium">
         <button className="flex flex-col justify-center pr-[0.4em] rounded-[0.5em]">
           <p className="text-[0.7em]">LOGIN</p>
         </button>
@@ -131,9 +133,9 @@ export default function Header({ ref: scrollContainerRef }) {
           <UserCircle className="size-[1.2em] hidden max-sm:flex" />
         </div>
       </div>
-      <div className="hidden lg:flex flex-row justify-center h-full pl-[1.6em] pr-[0.8em] py-[0.8em] gap-[0.6em]">
+      <div className="h-full hidden flex-row lg:flex justify-center pl-[1.6em] pr-[0.8em] py-[0.8em] gap-[0.6em]">
         <button
-          className={`flex flex-col justify-center px-[4em] text-[0.7em] font-medium rounded-[0.5em] ${inverseControlBackground} ${inverseControlForeground}`}
+          className={`flex flex-col justify-center px-[4em] rounded-[0.5em] text-[0.7em] font-medium ${inverseControlBackground} ${inverseControlForeground}`}
         >
           CONTACT US
         </button>
