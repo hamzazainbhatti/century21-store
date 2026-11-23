@@ -19,31 +19,28 @@ export default function Header({ ref: scrollContainerRef }) {
   const [darkHeader, setDarkHeader] = useState(false);
   const [hoveredMenuId, setHoveredMenuId] = useState(null);
   const [pinnedMenuId, setPinnedMenuId] = useState(null);
-  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const menusRef = useRef(null);
 
   function handleDropdownKeyDown(event) {
-    if (event.key !== "Escape" || !isDropdownOpen) return;
+    if (event.key !== "Escape" || pinnedMenuId === null) return;
 
     event.preventDefault();
     setPinnedMenuId(null);
-    setIsDropdownOpen(false);
   }
 
   useEffect(() => {
-    if (!isDropdownOpen) return;
+    if (pinnedMenuId === null) return;
 
     function closeOnOutsidePointerDown(event) {
       if (menusRef.current?.contains(event.target)) return;
       setPinnedMenuId(null);
-      setIsDropdownOpen(false);
     }
 
     document.addEventListener("pointerdown", closeOnOutsidePointerDown);
     return () => {
       document.removeEventListener("pointerdown", closeOnOutsidePointerDown);
     };
-  }, [isDropdownOpen]);
+  }, [pinnedMenuId]);
 
   useEffect(() => {
     const scrollContainer = scrollContainerRef.current;
@@ -101,21 +98,17 @@ export default function Header({ ref: scrollContainerRef }) {
               key={id}
               className={`${navItemClass} cursor-pointer`}
               label={label}
-              isArrowRotated={
-                hoveredMenuId === id || (isDropdownOpen && pinnedMenuId === id)
-              }
+              isArrowRotated={hoveredMenuId === id || pinnedMenuId === id}
               onMouseEnter={() => setHoveredMenuId(id)}
               onMouseLeave={() => setHoveredMenuId(null)}
               onClick={() => {
                 setPinnedMenuId(id);
-                setIsDropdownOpen(true);
               }}
             >
               <HeaderDropdown
                 id={id}
                 hoveredMenuId={hoveredMenuId}
                 pinnedMenuId={pinnedMenuId}
-                isDropdownOpen={isDropdownOpen}
                 className={`${headerBackground} ${headerForeground}`}
               />
             </HeaderDropdownButton>

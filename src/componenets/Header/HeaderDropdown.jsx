@@ -6,12 +6,9 @@ export default function HeaderDropdown({
   id,
   hoveredMenuId,
   pinnedMenuId,
-  isDropdownOpen,
   className,
 }) {
-  const isOpen =
-    (isDropdownOpen || hoveredMenuId !== null) &&
-    (hoveredMenuId ?? pinnedMenuId) === id;
+  const isOpen = (hoveredMenuId ?? pinnedMenuId) === id;
 
   // Stay mounted for EXIT_MS after closing so the exit animation can play.
   const [isMounted, setIsMounted] = useState(false);
@@ -31,7 +28,7 @@ export default function HeaderDropdown({
       className={`absolute inset-x-0 top-full ${isOpen ? "" : "pointer-events-none"}`}
     >
       <div
-        className={`${className} m-4 p-[2em] transition-[opacity,translate] duration-200 motion-reduce:transition-none starting:-translate-y-2 starting:opacity-0 ${
+        className={`${className} m-4 p-[2em] transition-[opacity,translate] duration-200 starting:-translate-y-2 starting:opacity-0 ${
           isOpen ? "translate-y-0 opacity-100" : "-translate-y-2 opacity-0"
         }`}
       >

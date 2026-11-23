@@ -3,7 +3,7 @@ const categories = [
     id: "vegetables",
     slug: "vegetables",
     name: "Vegetables",
-    image: "/assets/category-icons/pngs/vegetables-salad-svgrepo-com.png",
+    image: "/assets/category-icons/pngs/vegetables-salad-svgrepo-com.png", // TODO, Clean "image" to "icon"
     backdrop: "/assets/category-backdrops/vegetables.webp",
   },
   {
