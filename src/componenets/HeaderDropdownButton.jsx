@@ -15,13 +15,7 @@ export default function HeaderDropdownButton({
       onMouseEnter={onMouseEnter}
       onMouseLeave={onMouseLeave}
     >
-      <button
-        type="button"
-        className={className}
-        onMouseEnter={onMouseEnter}
-        onMouseLeave={onMouseLeave}
-        onClick={onClick}
-      >
+      <button type="button" className={className} onClick={onClick}>
         {label}
         <ChevronDown
           aria-hidden="true"

@@ -1,7 +1,7 @@
 import { Menu, Moon, Search, ShoppingBag, UserCircle } from "lucide-react";
 import { Link } from "react-router";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import HeaderDropdownButton from "./HeaderDropdownButton";
 import HeaderDropdown from "./HeaderDropdown";
 
@@ -18,16 +18,32 @@ const dropdownMenus = [
 export default function Header({ ref: scrollContainerRef }) {
   const [darkHeader, setDarkHeader] = useState(false);
   const [hoveredMenuId, setHoveredMenuId] = useState(null);
-  const [activeMenuId, setActiveMenuId] = useState(null);
+  const [pinnedMenuId, setPinnedMenuId] = useState(null);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const menusRef = useRef(null);
 
   function handleDropdownKeyDown(event) {
     if (event.key !== "Escape" || !isDropdownOpen) return;
 
     event.preventDefault();
-    setActiveMenuId(null);
+    setPinnedMenuId(null);
     setIsDropdownOpen(false);
   }
+
+  useEffect(() => {
+    if (!isDropdownOpen) return;
+
+    function closeOnOutsidePointerDown(event) {
+      if (menusRef.current?.contains(event.target)) return;
+      setPinnedMenuId(null);
+      setIsDropdownOpen(false);
+    }
+
+    document.addEventListener("pointerdown", closeOnOutsidePointerDown);
+    return () => {
+      document.removeEventListener("pointerdown", closeOnOutsidePointerDown);
+    };
+  }, [isDropdownOpen]);
 
   useEffect(() => {
     const scrollContainer = scrollContainerRef.current;
@@ -78,6 +94,7 @@ export default function Header({ ref: scrollContainerRef }) {
         <div
           className="flex self-stretch gap-[0.8em]"
           onKeyDown={handleDropdownKeyDown}
+          ref={menusRef}
         >
           {dropdownMenus.map(({ id, label }) => (
             <HeaderDropdownButton
@@ -85,19 +102,19 @@ export default function Header({ ref: scrollContainerRef }) {
               className={`${navItemClass} cursor-pointer`}
               label={label}
               isArrowRotated={
-                hoveredMenuId === id || (isDropdownOpen && activeMenuId === id)
+                hoveredMenuId === id || (isDropdownOpen && pinnedMenuId === id)
               }
               onMouseEnter={() => setHoveredMenuId(id)}
               onMouseLeave={() => setHoveredMenuId(null)}
               onClick={() => {
-                setActiveMenuId(id);
+                setPinnedMenuId(id);
                 setIsDropdownOpen(true);
               }}
             >
               <HeaderDropdown
                 id={id}
                 hoveredMenuId={hoveredMenuId}
-                activeMenuId={activeMenuId}
+                pinnedMenuId={pinnedMenuId}
                 isDropdownOpen={isDropdownOpen}
                 className={`${headerBackground} ${headerForeground}`}
               />

@@ -5,13 +5,13 @@ const EXIT_MS = 200; // keep in sync with duration-200 below
 export default function HeaderDropdown({
   id,
   hoveredMenuId,
-  activeMenuId,
+  pinnedMenuId,
   isDropdownOpen,
   className,
 }) {
   const isOpen =
     (isDropdownOpen || hoveredMenuId !== null) &&
-    (hoveredMenuId ?? activeMenuId) === id;
+    (hoveredMenuId ?? pinnedMenuId) === id;
 
   // Stay mounted for EXIT_MS after closing so the exit animation can play.
   const [isMounted, setIsMounted] = useState(false);
@@ -35,7 +35,7 @@ export default function HeaderDropdown({
           isOpen ? "translate-y-0 opacity-100" : "-translate-y-2 opacity-0"
         }`}
       >
-        {`${activeMenuId} / ${hoveredMenuId}`}
+        {`${pinnedMenuId} / ${hoveredMenuId}`}
       </div>
     </div>
   );
