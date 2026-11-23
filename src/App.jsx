@@ -1,5 +1,5 @@
 import useScrollbar from "@/hooks/useScrollbar";
-import Header from "@/componenets/Header.jsx";
+import Header from "@/componenets/Header/Header.jsx";
 import AnnouncementBar from "@/componenets/AnnouncementBar";
 import Footer from "@/componenets/Footer";
 import { useEffect, useRef } from "react";
