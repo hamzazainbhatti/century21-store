@@ -1,5 +1,5 @@
 import { Menu, Moon, Search, ShoppingBag, UserCircle } from "lucide-react";
-import { Link } from "react-router";
+import { Link, useLocation } from "react-router";
 
 import { useEffect, useRef, useState } from "react";
 import HeaderDropdownButton from "./HeaderDropdownButton";
@@ -10,7 +10,7 @@ const breakpointClass =
 const navItemClass =
   "relative inline-flex items-center gap-[0.2em] text-[0.7em] font-medium tracking-[0.08em] transition-colors duration-200 hover:text-current/70";
 const underlineClass =
-  "after:absolute after:inset-x-1 after:bottom-1 after:h-[1.5px] after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-200 hover:after:scale-x-100 focus-visible:after:scale-x-100 motion-reduce:after:transition-none";
+  "after:absolute after:inset-x-1 after:bottom-1 after:h-[0.1em] after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-200 hover:after:scale-x-100 focus-visible:after:scale-x-100 motion-reduce:after:transition-none";
 
 const dropdownMenus = [
   { id: "category", label: "CATEGORIES" },
@@ -22,6 +22,7 @@ export default function Header({ ref: scrollContainerRef }) {
   const [hoveredMenuId, setHoveredMenuId] = useState(null);
   const [pinnedMenuId, setPinnedMenuId] = useState(null);
   const menusRef = useRef(null);
+  const location = useLocation();
 
   function handleDropdownKeyDown(event) {
     if (event.key !== "Escape" || pinnedMenuId === null) return;
@@ -43,6 +44,14 @@ export default function Header({ ref: scrollContainerRef }) {
       document.removeEventListener("pointerdown", closeOnOutsidePointerDown);
     };
   }, [pinnedMenuId]);
+
+  // Close any open dropdown once a navigation lands (View All, product cards,
+  // the CTA link). Runs after the click's own state updates, so it also wins
+  // over the button's onClick re-pinning the menu when the click bubbles up.
+  useEffect(() => {
+    setHoveredMenuId(null);
+    setPinnedMenuId(null);
+  }, [location.key]);
 
   useEffect(() => {
     const scrollContainer = scrollContainerRef.current;
@@ -156,12 +165,12 @@ export default function Header({ ref: scrollContainerRef }) {
         <button
           className={`flex flex-col justify-center px-[1em] rounded-[0.5em] ${inverseControlBackgroundHover} ${inverseControlForegroundHover} cursor-pointer`}
         >
-          <p className="text-[0.7em]">SIGN IN</p>
+          <p className="text-[0.9em]">SIGN IN</p>
         </button>
         <button
           className={`flex flex-col justify-center border-2 px-[1em] rounded-[0.5em] ${inverseControlBackgroundHover} ${inverseControlForegroundHover} cursor-pointer`}
         >
-          <p className="text-[0.7em]">SIGN UP</p>
+          <p className="text-[0.9em]">SIGN UP</p>
         </button>
       </div>
       <div className="flex flex-col justify-center">
@@ -171,7 +180,7 @@ export default function Header({ ref: scrollContainerRef }) {
           <UserCircle className="size-[1.2em] hidden max-lg:flex cursor-pointer" />
         </div>
       </div>
-      <div className="h-full hidden flex-row xl:flex justify-center px-[0.8em] py-[0.8em] gap-[0.6em]">
+      <div className="h-full hidden flex-row xl:flex justify-center px-[0.6em] py-[0.8em] gap-[0.6em]">
         <button
           className={`flex flex-col justify-center px-[4em] rounded-[0.5em] text-[0.7em] font-medium border-2 ${inverseControlBackground} ${inverseControlForeground} ${doubleInverseControlHover} cursor-pointer`}
         >
