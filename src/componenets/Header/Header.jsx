@@ -5,6 +5,8 @@ import { useEffect, useRef, useState } from "react";
 import HeaderDropdownButton from "./HeaderDropdownButton";
 import HeaderDropdown from "./HeaderDropdown";
 
+const breakpointClass =
+  "grid grid-cols-[auto_1fr_auto] sm:grid-cols-[auto_auto_1fr_auto] lg:grid-cols-[auto_auto_1fr_auto_auto] xl:grid-cols-[auto_auto_1fr_auto_auto_auto]";
 const navItemClass =
   "relative inline-flex items-center gap-[0.2em] text-[0.7em] font-medium tracking-[0.08em] transition-colors duration-200 hover:text-current/70";
 const underlineClass =
@@ -87,19 +89,22 @@ export default function Header({ ref: scrollContainerRef }) {
 
   return (
     <header
-      className={`relative z-30 @container-size ${headerBackground} ${headerForeground} h-36 w-full grid grid-cols-[auto_1fr_auto] sm:grid-cols-[auto_auto_1fr_auto_auto_auto] font-Poppins text-xl transition-colors duration-300`}
+      className={`relative z-30 @container-size ${headerBackground} ${headerForeground} h-36 w-full px-[0.8em] max-sm:px-[0.4em] ${breakpointClass} font-Poppins text-[1em] transition-colors duration-300`}
     >
-      <div className="flex flex-col justify-center xl:hidden pl-[1em] max-sm:pl-[0.5em] mr-[0.5em] sm:mr-0">
-        <Menu className=" size-[1em] md:size-[1.5em]" />
+      <div className="flex flex-col justify-center px-[0.4em] md:hidden">
+        <Menu className=" size-[1em]" />
       </div>
 
-      <div className="hidden sm:flex items-center justify-center mx-[0.8em] max-sm:mx-[0.4em] hover:scale-[1.2] transition-transform duration-300">
+      <div className="hidden sm:flex items-center justify-center mx-[0.4em] max-sm:mx-[0.4em] hover:scale-[1.2] transition-transform duration-300">
         <button className="cursor-pointer">
-          CENTURY21.<sup>st</sup>
+          <Link to="/">
+            CENTURY21.<sup>st</sup>
+          </Link>
         </button>
       </div>
 
-      <nav className="px-[0.5em] gap-[0.8em] hidden xl:flex flex-row items-center">
+      <nav className="px-[0.8em] gap-[0.8em] hidden md:flex flex-row items-center">
+        {" "}
         <div
           className="flex self-stretch gap-[0.8em]"
           onKeyDown={handleDropdownKeyDown}
@@ -126,22 +131,20 @@ export default function Header({ ref: scrollContainerRef }) {
             </HeaderDropdownButton>
           ))}
         </div>
-
         <Link to="/products" className={`${navItemClass} ${underlineClass}`}>
           STORE
         </Link>
-
         <Link to="/offers" className={`${navItemClass} ${underlineClass}`}>
           OFFERS
         </Link>
       </nav>
 
-      <div className="pl-[0.8em] pr-[0.4em] py-[0.8em] max-sm:pl-0">
+      <div className="px-[0.4em] py-[0.8em]">
         <div
           className={`w-full h-full flex flex-row gap-[0.2em] px-[0.2em] rounded-[0.3em] bg-[color-mix(in_srgb,var(--bg)_30%,transparent)]`}
           style={{ "--bg": `var(--${inverseControlBackground.slice(3)})` }}
         >
-          <Search className="w-auto h-full aspect-square py-[0.4em]" />
+          <Search className="w-auto h-full aspect-square py-[0.4em] px-[0.6em]" />
           <input
             type="text"
             placeholder="Search.."
@@ -149,26 +152,26 @@ export default function Header({ ref: scrollContainerRef }) {
           />
         </div>
       </div>
-      <div className="h-full flex flex-row max-sm:hidden justify-center px-[0.8em] py-[1em] gap-[0.4em] font-medium">
+      <div className="h-full flex flex-row max-lg:hidden justify-center px-[0.4em] py-[1em] gap-[0.4em] font-medium">
         <button
-          className={`flex flex-col justify-center px-[0.4em] rounded-[0.5em] ${inverseControlBackgroundHover} ${inverseControlForegroundHover} cursor-pointer`}
+          className={`flex flex-col justify-center px-[1em] rounded-[0.5em] ${inverseControlBackgroundHover} ${inverseControlForegroundHover} cursor-pointer`}
         >
-          <p className="text-[0.7em]">LOGIN</p>
+          <p className="text-[0.7em]">SIGN IN</p>
         </button>
         <button
-          className={`flex flex-col justify-center border-2 px-[0.4em] rounded-[0.5em] ${inverseControlBackgroundHover} ${inverseControlForegroundHover} cursor-pointer`}
+          className={`flex flex-col justify-center border-2 px-[1em] rounded-[0.5em] ${inverseControlBackgroundHover} ${inverseControlForegroundHover} cursor-pointer`}
         >
           <p className="text-[0.7em]">SIGN UP</p>
         </button>
       </div>
       <div className="flex flex-col justify-center">
-        <div className="flex flex-row gap-[0.8em] max-lg:pr-[1em] max-sm:pr-[0.5em]">
+        <div className="flex flex-row gap-[0.8em] px-[0.4em]">
           <ShoppingBag className="size-[1.2em] cursor-pointer" />
           <Moon className="size-[1.2em] flex max-sm:hidden cursor-pointer" />
-          <UserCircle className="size-[1.2em] hidden max-sm:flex cursor-pointer" />
+          <UserCircle className="size-[1.2em] hidden max-lg:flex cursor-pointer" />
         </div>
       </div>
-      <div className="h-full hidden flex-row lg:flex justify-center pl-[1.6em] pr-[0.8em] py-[0.8em] gap-[0.6em]">
+      <div className="h-full hidden flex-row xl:flex justify-center px-[0.8em] py-[0.8em] gap-[0.6em]">
         <button
           className={`flex flex-col justify-center px-[4em] rounded-[0.5em] text-[0.7em] font-medium border-2 ${inverseControlBackground} ${inverseControlForeground} ${doubleInverseControlHover} cursor-pointer`}
         >
