@@ -1,9 +1,13 @@
-import { Menu, Moon, Search, ShoppingBag, UserCircle } from "lucide-react";
+import { Menu, Moon, Search, ShoppingBag, Sun, UserCircle } from "lucide-react";
 import { Link, useLocation } from "react-router";
 
 import { useEffect, useRef, useState } from "react";
 import HeaderDropdownButton from "./HeaderDropdownButton";
 import HeaderDropdown from "./HeaderDropdown";
+
+import { useDispatch, useSelector } from "react-redux";
+import { switchTheme } from "@/state/theme/themeSlice";
+import { openModal, setAuthType } from "@/state/modal/modalSlice";
 
 const breakpointClass =
   "grid grid-cols-[auto_1fr_auto] sm:grid-cols-[auto_auto_1fr_auto] lg:grid-cols-[auto_auto_1fr_auto_auto] xl:grid-cols-[auto_auto_1fr_auto_auto_auto]";
@@ -23,6 +27,9 @@ export default function Header({ ref: scrollContainerRef }) {
   const [pinnedMenuId, setPinnedMenuId] = useState(null);
   const menusRef = useRef(null);
   const location = useLocation();
+
+  const appDarkMode = useSelector((state) => state.theme.isDark);
+  const dispatch = useDispatch();
 
   function handleDropdownKeyDown(event) {
     if (event.key !== "Escape" || pinnedMenuId === null) return;
@@ -164,11 +171,19 @@ export default function Header({ ref: scrollContainerRef }) {
       <div className="h-full flex flex-row max-lg:hidden justify-center px-[0.4em] py-[1em] gap-[0.4em] font-medium">
         <button
           className={`flex flex-col justify-center px-[1em] rounded-[0.5em] ${inverseControlBackgroundHover} ${inverseControlForegroundHover} cursor-pointer`}
+          onClick={() => {
+            dispatch(openModal("auth"));
+            dispatch(setAuthType("login"));
+          }}
         >
           <p className="text-[0.9em]">SIGN IN</p>
         </button>
         <button
           className={`flex flex-col justify-center border-2 px-[1em] rounded-[0.5em] ${inverseControlBackgroundHover} ${inverseControlForegroundHover} cursor-pointer`}
+          onClick={() => {
+            dispatch(openModal("auth"));
+            dispatch(setAuthType("signup"));
+          }}
         >
           <p className="text-[0.9em]">SIGN UP</p>
         </button>
@@ -176,8 +191,26 @@ export default function Header({ ref: scrollContainerRef }) {
       <div className="flex flex-col justify-center">
         <div className="flex flex-row gap-[0.8em] px-[0.4em]">
           <ShoppingBag className="size-[1.2em] cursor-pointer" />
-          <Moon className="size-[1.2em] flex max-sm:hidden cursor-pointer" />
-          <UserCircle className="size-[1.2em] hidden max-lg:flex cursor-pointer" />
+          <button>
+            {appDarkMode ? (
+              <Moon
+                className="size-[1.2em] flex max-sm:hidden cursor-pointer"
+                onClick={() => dispatch(switchTheme())}
+              />
+            ) : (
+              <Sun
+                className="size-[1.2em] flex max-sm:hidden cursor-pointer"
+                onClick={() => dispatch(switchTheme())}
+              />
+            )}
+          </button>
+          <UserCircle
+            className="size-[1.2em] hidden max-lg:flex cursor-pointer"
+            onClick={() => {
+              dispatch(openModal("auth"));
+              dispatch(setAuthType("login"));
+            }}
+          />
         </div>
       </div>
       <div className="h-full hidden flex-row xl:flex justify-center px-[0.6em] py-[0.8em] gap-[0.6em]">

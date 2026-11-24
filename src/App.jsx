@@ -5,6 +5,8 @@ import Footer from "@/componenets/Footer";
 import { useEffect, useRef } from "react";
 import { useSelector } from "react-redux";
 import { Outlet, useLocation } from "react-router";
+import ModalWrapper from "./componenets/ui/ModalWrapper";
+import Modal from "./componenets/ui/Modal";
 
 function updateAnnouncementCollapse(
   scrollTop,
@@ -27,6 +29,7 @@ function App() {
   const announcementWrapperRef = useRef(null);
   const announcementRef = useRef(null);
   const scrollCompensationRef = useRef(null);
+  const isModalOpen = useSelector((state) => state.modal.isOpened);
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", isDark);
@@ -81,6 +84,11 @@ function App() {
 
   return (
     <div className="flex h-dvh min-w-0 flex-col">
+      {isModalOpen ? (
+        <ModalWrapper>
+          <Modal />
+        </ModalWrapper>
+      ) : null}
       <div ref={announcementWrapperRef} className="shrink-0 overflow-hidden">
         <div ref={announcementRef} className="shrink-0">
           <AnnouncementBar />
