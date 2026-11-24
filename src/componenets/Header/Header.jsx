@@ -8,6 +8,7 @@ import HeaderDropdown from "./HeaderDropdown";
 import { useDispatch, useSelector } from "react-redux";
 import { switchTheme } from "@/state/theme/themeSlice";
 import { openModal, setAuthType } from "@/state/modal/modalSlice";
+import { openSidebar } from "@/state/sidebar/sidebarSlice";
 
 const breakpointClass =
   "grid grid-cols-[auto_1fr_auto] sm:grid-cols-[auto_auto_1fr_auto] lg:grid-cols-[auto_auto_1fr_auto_auto] xl:grid-cols-[auto_auto_1fr_auto_auto_auto]";
@@ -107,7 +108,10 @@ export default function Header({ ref: scrollContainerRef }) {
     <header
       className={`relative z-30 @container-size ${headerBackground} ${headerForeground} h-36 w-full px-[0.8em] max-sm:px-[0.4em] ${breakpointClass} font-Poppins text-[1em] transition-colors duration-300`}
     >
-      <div className="flex flex-col justify-center px-[0.4em] md:hidden">
+      <div
+        className="flex flex-col justify-center px-[0.4em] md:hidden"
+        onClick={() => dispatch(openSidebar("nav"))}
+      >
         <Menu className=" size-[1em]" />
       </div>
 

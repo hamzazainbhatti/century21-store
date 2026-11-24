@@ -32,6 +32,7 @@ function App() {
   const announcementRef = useRef(null);
   const scrollCompensationRef = useRef(null);
   const isModalOpen = useSelector((state) => state.modal.isOpened);
+  const isSidebarOpen = useSelector((state) => state.sidebar.isSidebarOpen);
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", isDark);
@@ -83,8 +84,6 @@ function App() {
       compensation,
     );
   }
-
-  const isSidebarOpen = true;
 
   return (
     <div className="flex h-dvh min-w-0 flex-col">

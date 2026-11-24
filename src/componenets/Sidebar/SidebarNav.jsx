@@ -1,9 +1,9 @@
-"use client";
-
 import { useEffect, useRef, useState } from "react";
 import categories from "@/data/categories";
 import { ArrowUpRight, ChevronRight } from "lucide-react";
 import { Link } from "react-router";
+import { useDispatch } from "react-redux";
+import { closeSidebar } from "@/state/sidebar/sidebarSlice";
 
 const navigations = [
   { name: "HOME", to: "/" },
@@ -30,6 +30,7 @@ export default function SidebarNav() {
   const [openName, setOpenName] = useState(null);
   const scrollerRef = useRef(null);
   const rowRefs = useRef({});
+  const dispatch = useDispatch();
 
   const toggle = (name) =>
     setOpenName((current) => (current === name ? null : name));
@@ -116,6 +117,7 @@ export default function SidebarNav() {
                             key={navigationItem.slug}
                             className="text-[0.5em] flex flex-row items-center gap-[0.5em]"
                             to={`/products/${navigationItem.slug}`}
+                            onClick={() => dispatch(closeSidebar())}
                           >
                             <ArrowUpRight
                               className="size-[1em]"
@@ -132,6 +134,7 @@ export default function SidebarNav() {
                 <Link
                   className="flex flex-row justify-between items-center"
                   to={navigation.to}
+                  onClick={() => dispatch(closeSidebar())}
                 >
                   <h1>{navigation.name}</h1>
                   <ArrowUpRight className="size-[1em]" strokeWidth={0.5} />
