@@ -73,6 +73,18 @@ export default function Header({ ref: scrollContainerRef }) {
     ? "text-header-foreground"
     : "text-header-background";
 
+  const inverseControlForegroundHover = darkHeader
+    ? "hover:text-header-foreground transition-color duration-300"
+    : "hover:text-header-background transition-color duration-300";
+
+  const inverseControlBackgroundHover = darkHeader
+    ? "hover:bg-header-background transition-color duration-300"
+    : "hover:bg-header-foreground transition-color duration-300";
+
+  const doubleInverseControlHover = darkHeader
+    ? "hover:text-header-background hover:bg-header-foreground  transition-color duration-300"
+    : "hover:text-header-foreground hover:bg-header-background  transition-color duration-300";
+
   return (
     <header
       className={`relative z-30 @container-size ${headerBackground} ${headerForeground} h-36 w-full grid grid-cols-[auto_1fr_auto] sm:grid-cols-[auto_auto_1fr_auto_auto_auto] font-Poppins text-xl transition-colors duration-300`}
@@ -124,7 +136,7 @@ export default function Header({ ref: scrollContainerRef }) {
         </Link>
       </nav>
 
-      <div className="px-[0.8em] py-[0.8em] max-sm:pl-0">
+      <div className="pl-[0.8em] pr-[0.4em] py-[0.8em] max-sm:pl-0">
         <div
           className={`w-full h-full flex flex-row gap-[0.2em] px-[0.2em] rounded-[0.3em] bg-[color-mix(in_srgb,var(--bg)_30%,transparent)]`}
           style={{ "--bg": `var(--${inverseControlBackground.slice(3)})` }}
@@ -138,23 +150,27 @@ export default function Header({ ref: scrollContainerRef }) {
         </div>
       </div>
       <div className="h-full flex flex-row max-sm:hidden justify-center px-[0.8em] py-[1em] gap-[0.4em] font-medium">
-        <button className="flex flex-col justify-center pr-[0.4em] rounded-[0.5em]">
+        <button
+          className={`flex flex-col justify-center px-[0.4em] rounded-[0.5em] ${inverseControlBackgroundHover} ${inverseControlForegroundHover} cursor-pointer`}
+        >
           <p className="text-[0.7em]">LOGIN</p>
         </button>
-        <button className="flex flex-col justify-center border-2 px-[0.4em] rounded-[0.5em]">
+        <button
+          className={`flex flex-col justify-center border-2 px-[0.4em] rounded-[0.5em] ${inverseControlBackgroundHover} ${inverseControlForegroundHover} cursor-pointer`}
+        >
           <p className="text-[0.7em]">SIGN UP</p>
         </button>
       </div>
       <div className="flex flex-col justify-center">
         <div className="flex flex-row gap-[0.8em] max-lg:pr-[1em] max-sm:pr-[0.5em]">
-          <ShoppingBag className="size-[1.2em]" />
-          <Moon className="size-[1.2em] flex max-sm:hidden" />
-          <UserCircle className="size-[1.2em] hidden max-sm:flex" />
+          <ShoppingBag className="size-[1.2em] cursor-pointer" />
+          <Moon className="size-[1.2em] flex max-sm:hidden cursor-pointer" />
+          <UserCircle className="size-[1.2em] hidden max-sm:flex cursor-pointer" />
         </div>
       </div>
       <div className="h-full hidden flex-row lg:flex justify-center pl-[1.6em] pr-[0.8em] py-[0.8em] gap-[0.6em]">
         <button
-          className={`flex flex-col justify-center px-[4em] rounded-[0.5em] text-[0.7em] font-medium ${inverseControlBackground} ${inverseControlForeground}`}
+          className={`flex flex-col justify-center px-[4em] rounded-[0.5em] text-[0.7em] font-medium border-2 ${inverseControlBackground} ${inverseControlForeground} ${doubleInverseControlHover} cursor-pointer`}
         >
           CONTACT US
         </button>
