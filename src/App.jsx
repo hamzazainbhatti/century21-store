@@ -7,6 +7,8 @@ import { useSelector } from "react-redux";
 import { Outlet, useLocation } from "react-router";
 import ModalWrapper from "./componenets/ui/ModalWrapper";
 import Modal from "./componenets/ui/Modal";
+import SidebarWrapper from "./componenets/Sidebar/SidebarWrapper";
+import Sidebar from "./componenets/Sidebar/Sidebar";
 
 function updateAnnouncementCollapse(
   scrollTop,
@@ -82,8 +84,15 @@ function App() {
     );
   }
 
+  const isSidebarOpen = true;
+
   return (
     <div className="flex h-dvh min-w-0 flex-col">
+      {isSidebarOpen ? (
+        <SidebarWrapper>
+          <Sidebar />
+        </SidebarWrapper>
+      ) : null}
       {isModalOpen ? (
         <ModalWrapper>
           <Modal />
