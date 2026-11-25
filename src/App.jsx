@@ -48,28 +48,15 @@ function App() {
     const scrollContainer = scrollbarProps.ref.current;
     if (!announcement || !wrapper || !compensation || !scrollContainer) return;
 
-    scrollContainer.scrollTo({ top: 0, behavior: "auto" });
+    scrollContainer.scrollTo({ top: 0, behavior: "instant" });
     updateAnnouncementCollapse(0, announcement, wrapper, compensation);
-  }, [location.pathname, location.search, scrollbarProps.ref]);
 
-  useEffect(() => {
-    const announcement = announcementRef.current;
-    const wrapper = announcementWrapperRef.current;
-    const compensation = scrollCompensationRef.current;
-    const scrollContainer = scrollbarProps.ref.current;
-    if (!announcement || !wrapper || !compensation || !scrollContainer) return;
-
-    const resizeObserver = new ResizeObserver(() =>
-      updateAnnouncementCollapse(
-        scrollContainer.scrollTop,
-        announcement,
-        wrapper,
-        compensation,
-      ),
-    );
-    resizeObserver.observe(announcement);
-    return () => resizeObserver.disconnect();
-  }, [scrollbarProps.ref]);
+    if (location.hash === "#contact") {
+      document
+        .getElementById("contact")
+        ?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+  }, [location.pathname, location.search, location.hash, scrollbarProps.ref]);
 
   function handleMainScroll(event) {
     const announcement = announcementRef.current;

@@ -1,4 +1,5 @@
 import Categories from "@/sections/Categories";
+import Contact from "@/sections/Contact";
 import Hero from "@/sections/Hero";
 
 export default function Home() {
@@ -11,6 +12,7 @@ export default function Home() {
           More content coming soon!
         </h1>
       </section>
+      <Contact />
     </div>
   );
 }

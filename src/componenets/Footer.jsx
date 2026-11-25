@@ -75,7 +75,7 @@ export default function Footer({ scrollbarProps }) {
   }
 
   return (
-    <footer className="min-w-0 border-[1rem_1rem_0_1rem] border-footer-foreground bg-footer-background text-footer-foreground">
+    <footer className="min-w-0 border-[0.5rem_0.5rem_0_0.5rem] border-footer-foreground bg-footer-background text-footer-foreground">
       <div className="relative flex flex-row justify-center min-w-0 border-b-1 border-footer-foreground p-[2vw]">
         <h2 className="max-w-full break-words text-[min(10vw,128px)] font-light leading-none">
           <Link

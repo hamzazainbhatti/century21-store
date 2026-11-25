@@ -1,5 +1,5 @@
 import { Menu, Moon, Search, ShoppingBag, Sun, UserCircle } from "lucide-react";
-import { Link, useLocation } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
 
 import { useEffect, useRef, useState } from "react";
 import HeaderDropdownButton from "./HeaderDropdownButton";
@@ -28,6 +28,7 @@ export default function Header({ ref: scrollContainerRef }) {
   const [pinnedMenuId, setPinnedMenuId] = useState(null);
   const menusRef = useRef(null);
   const location = useLocation();
+  const navigate = useNavigate();
 
   const appDarkMode = useSelector((state) => state.theme.isDark);
   const dispatch = useDispatch();
@@ -75,6 +76,16 @@ export default function Header({ ref: scrollContainerRef }) {
       scrollContainer.removeEventListener("scroll", updateDarkHeader);
     };
   }, [scrollContainerRef]);
+
+  function scrollToContact() {
+    if (location.pathname === "/") {
+      document
+        .getElementById("contact")
+        ?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    } else {
+      navigate("/#contact");
+    }
+  }
 
   const headerBackground = darkHeader
     ? "bg-header-foreground"
@@ -124,7 +135,6 @@ export default function Header({ ref: scrollContainerRef }) {
       </div>
 
       <nav className="px-[0.8em] gap-[0.8em] hidden md:flex flex-row items-center">
-        {" "}
         <div
           className="flex self-stretch gap-[0.8em]"
           onKeyDown={handleDropdownKeyDown}
@@ -220,6 +230,7 @@ export default function Header({ ref: scrollContainerRef }) {
       <div className="h-full hidden flex-row xl:flex justify-center px-[0.6em] py-[0.8em] gap-[0.6em]">
         <button
           className={`flex flex-col justify-center px-[4em] rounded-[0.5em] text-[0.7em] font-medium border-2 ${inverseControlBackground} ${inverseControlForeground} ${doubleInverseControlHover} cursor-pointer`}
+          onClick={() => scrollToContact()}
         >
           CONTACT US
         </button>
