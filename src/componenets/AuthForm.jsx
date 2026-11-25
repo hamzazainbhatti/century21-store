@@ -1,12 +1,12 @@
-import { setAuthType } from "@/state/modal/modalSlice";
 import { Eye, EyeClosed, Lock, LockOpen, Mail, User } from "lucide-react";
 import { useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
+import { useSelector } from "react-redux";
 
 export default function AuthForm() {
   const [passwordShown, setPasswordShown] = useState(false);
-  const authType = useSelector((state) => state.modal.authType);
-  const dispatch = useDispatch();
+  const type = useSelector((state) => state.modal.authType);
+  const [authType, setAuthType] = useState(type);
+
   return (
     <>
       {authType === "login" ? (
@@ -56,7 +56,7 @@ export default function AuthForm() {
                 <button
                   type="button"
                   className="text-current/70 underline hover:text-current cursor-pointer"
-                  onClick={() => dispatch(setAuthType("signup"))}
+                  onClick={() => setAuthType("signup")}
                 >
                   Sign Up
                 </button>
@@ -144,7 +144,7 @@ export default function AuthForm() {
                 <button
                   type="button"
                   className="text-current/70 underline hover:text-current cursor-pointer"
-                  onClick={() => dispatch(setAuthType("login"))}
+                  onClick={() => setAuthType("login")}
                 >
                   Login
                 </button>

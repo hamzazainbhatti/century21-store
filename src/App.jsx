@@ -74,16 +74,12 @@ function App() {
 
   return (
     <div className="flex h-dvh min-w-0 flex-col">
-      {isSidebarOpen ? (
-        <SidebarWrapper>
-          <Sidebar />
-        </SidebarWrapper>
-      ) : null}
-      {isModalOpen ? (
-        <ModalWrapper>
-          <Modal />
-        </ModalWrapper>
-      ) : null}
+      <SidebarWrapper isOpen={isSidebarOpen}>
+        <Sidebar isOpen={isSidebarOpen} />
+      </SidebarWrapper>
+      <ModalWrapper isOpen={isModalOpen}>
+        <Modal isOpen={isModalOpen} />
+      </ModalWrapper>
       <div ref={announcementWrapperRef} className="shrink-0 overflow-hidden">
         <div ref={announcementRef} className="shrink-0">
           <AnnouncementBar />
