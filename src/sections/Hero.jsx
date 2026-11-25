@@ -15,14 +15,14 @@ export default function Hero() {
         <div className="flex h-full flex-col justify-between bg-white/80 p-[2vw] text-center text-black backdrop-blur-md">
           <div className="flex flex-col gap-8">
             <div className="flex flex-col items-start gap-8 pt-[3vw] pb-8">
-              <p className="underline decoration-black/30 underline-offset-2 decoration-[1px] border-black/30 text-[min(2.5vw,12px)] font-light tracking-[0.09em] text-black/70">
+              <p className="underline decoration-black/30 underline-offset-2 decoration-1 border-black/30 text-[min(2.5vw,12px)] font-light tracking-[0.09em] text-black/70">
                 THE CENTURY 21<sup>ST</sup> STORE
               </p>
               <h1 className="text-left text-[min(5vw,64px)] font-extralight italic leading-[0.9] tracking-[-0.06em]">
                 Good things,
                 <br />
                 found{" "}
-                <span className="itelic-0 font-Poppins font-[300]">here</span>.
+                <span className="itelic-0 font-Poppins font-light">here</span>.
               </h1>
             </div>
             <div className="flex flex-col gap-[1.5vw] border-y border-black/30 py-[1.5vw]">

@@ -46,7 +46,7 @@ const socialLinks = [
 function LinkSection({ title, links, twoColumns = false }) {
   return (
     <section className="min-w-0 p-[2vw] lg:border-footer-foreground lg:border-r lg:last:border-r-0">
-      <h2 className="mb-[2vw] break-words text-[min(3vw,20px)] font-normal tracking-[0.12em] text-foreground-supporting">
+      <h2 className="mb-[2vw] wrap-break-word text-[min(3vw,20px)] font-normal tracking-[0.12em] text-foreground-supporting">
         {title}
       </h2>
       <ul
@@ -58,7 +58,7 @@ function LinkSection({ title, links, twoColumns = false }) {
           <li key={name} className="min-w-0 max-w-full">
             <Link
               to={to}
-              className="max-w-full break-words text-[min(3vw,16px)] underline-offset-2 hover:underline"
+              className="max-w-full wrap-break-word text-[min(3vw,16px)] underline-offset-2 hover:underline"
             >
               {name}
             </Link>
@@ -76,14 +76,14 @@ export default function Footer({ scrollbarProps }) {
 
   return (
     <footer className="min-w-0 border-[0.5rem_0.5rem_0_0.5rem] border-footer-foreground bg-footer-background text-footer-foreground">
-      <div className="relative flex flex-row justify-center min-w-0 border-b-1 border-footer-foreground p-[2vw]">
-        <h2 className="max-w-full break-words text-[min(10vw,128px)] font-light leading-none">
+      <div className="relative flex flex-row justify-center min-w-0 border-b border-footer-foreground p-[2vw]">
+        <h2 className="max-w-full wrap-break-word text-[min(10vw,128px)] font-light leading-none">
           <Link
             to="/"
             className=" h-full flex flex-row items-center justify-center font-thin font-Poppins"
           >
             CENTURY21.
-            <span className="text-[0.4em] -translate-y-[0.9em] -translate-x-[0.35em] font-extralight">
+            <span className="text-[0.4em] translate-y-[-0.9em] translate-x-[-0.35em] font-extralight">
               st
             </span>
           </Link>
@@ -109,10 +109,10 @@ export default function Footer({ scrollbarProps }) {
             className="flex min-w-0 flex-col gap-[1vw]"
             onSubmit={handleNewsletterSubmit}
           >
-            <h2 className="break-words text-[min(5vw,26px)] font-normal tracking-[0.12em] text-foreground-supporting">
+            <h2 className="wrap-break-word text-[min(5vw,26px)] font-normal tracking-[0.12em] text-foreground-supporting">
               STAY IN THE LOOP
             </h2>
-            <p className="break-words text-[min(3vw,16px)] font-light">
+            <p className="wrap-break-word text-[min(3vw,16px)] font-light">
               Get updates on new arrivals and offers.
             </p>
             <label className="min-w-0">
@@ -136,8 +136,8 @@ export default function Footer({ scrollbarProps }) {
         </section>
       </div>
 
-      <div className="flex min-w-0 flex-col gap-[2vw] border-t-1 border-footer-foreground px-[1vw] py-[1vw] text-foreground-supporting sm:flex-row sm:items-center sm:justify-between">
-        <p className="min-w-0 break-words text-[min(2.5vw,16px)]">
+      <div className="flex min-w-0 flex-col gap-[2vw] border-t border-footer-foreground px-[1vw] py-[1vw] text-foreground-supporting sm:flex-row sm:items-center sm:justify-between">
+        <p className="min-w-0 wrap-break-word text-[min(2.5vw,16px)]">
           © {new Date().getFullYear()} — Website made with care by{" "}
           <a
             href="https://github.com/hamzazainbhatti"
