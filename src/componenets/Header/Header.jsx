@@ -187,7 +187,7 @@ export default function Header({ ref: scrollContainerRef }) {
           className={`flex flex-col justify-center px-[1em] rounded-[0.5em] ${inverseControlBackgroundHover} ${inverseControlForegroundHover} cursor-pointer`}
           onClick={() => {
             dispatch(openModal("auth"));
-            dispatch(setAuthType("login"));
+            dispatch(setAuthType("signin"));
           }}
         >
           <p className="text-[0.9em]">SIGN IN</p>
@@ -222,7 +222,7 @@ export default function Header({ ref: scrollContainerRef }) {
             className="size-[1.2em] hidden max-lg:flex cursor-pointer"
             onClick={() => {
               dispatch(openModal("auth"));
-              dispatch(setAuthType("login"));
+              dispatch(setAuthType("signin"));
             }}
           />
         </div>
