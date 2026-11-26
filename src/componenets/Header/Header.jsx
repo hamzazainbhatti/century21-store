@@ -103,7 +103,7 @@ const NavigationDropdown = ({
         isArrowRotated={hoveredMenuId === id || pinnedMenuId === id}
         onMouseEnter={() => {
           setHoveredMenuId(id);
-          setPinnedMenuId(null);
+          if (pinnedMenuId !== id) setPinnedMenuId(null);
         }}
         onMouseLeave={() => setHoveredMenuId(null)}
         onClick={() => {
