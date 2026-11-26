@@ -14,7 +14,7 @@ export default function ProductCardSmall({ product, category, className }) {
   return (
     <Link
       className={twMerge(
-        "group text-[4cqh] font-normal text-footer-foreground w-[60cqw] h-[30cqh] m-[0.5em] bg-footer-background/50 backdrop-blur-2xl py-[0.5em] px-[0.7em]",
+        "group text-[2.3cqw] font-normal font-Poppins text-footer-foreground w-[53cqw] h-[25cqh] m-[0.5em] bg-footer-background/50 backdrop-blur-2xl py-[0.5em] px-[0.7em]",
         className,
       )}
       to={`products/${category}/${product.id}`}
@@ -30,21 +30,21 @@ export default function ProductCardSmall({ product, category, className }) {
           </div>
         </div>
         <div className="flex flex-row justify-between items-center gap-[1em]">
-          <p className="flex flex-row gap-4 italic">${price.toFixed(2)}</p>
           <div className="flex flex-row gap-[0.5em]">
             {omittedPrice && (
               <div>
-                <p className="h-full flex flex-col justify-center text-current/50 text-[0.8em] line-through">
+                <p className="h-full flex flex-col justify-center text-current/50 text-[1em] line-through">
                   ${omittedPrice.toFixed(2)}
                 </p>
               </div>
             )}
-            {discountPercentage && (
-              <span className="bg-red-500 text-white text-[0.8em] py-1 px-2 rounded">
-                {discountPercentage}
-              </span>
-            )}
+            <p className="flex flex-row gap-4 italic">${price.toFixed(2)}</p>
           </div>
+          {discountPercentage && (
+            <span className="bg-alert-background text-alert-foreground text-[0.8em] py-1 px-2 rounded">
+              {discountPercentage}
+            </span>
+          )}
         </div>
       </div>
     </Link>

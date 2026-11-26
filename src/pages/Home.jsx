@@ -5,7 +5,8 @@ import Hero from "@/sections/Hero";
 
 export default function Home() {
   return (
-    <div className="grid w-full grid-rows-[auto_20vw_100vw_700px] bg-background text-foreground gap-[4vw]">
+    // PUT 115VW IN THE HEIGHT OF THE SECTION. IN SYNC WITH CategorySectionWrapper.jsx
+    <div className="grid w-full grid-rows-[auto_20vw_115vw_700px] bg-background text-foreground gap-[4vw]">
       <Hero />
       <Categories />
       <HeadphonesSection />
