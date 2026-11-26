@@ -2,6 +2,7 @@ const products = {
   headphones: [
     {
       id: "marshall-on-ear",
+      tags: ["studio", "wired", "branded", "marshall", "black", "white", "brown"],
       name: "Marshall On-Ear Headphones",
       reviews: [],
       rating: null,
@@ -10,8 +11,18 @@ const products = {
       stock: null,
       description:
         "Headphones with textured earcups, gold-tone details, and a coiled cable shown.",
-      colors: ["black", "blackbrown", "white"],
+      colors: ["white", "black", "blackbrown"],
       images: [
+        {
+          color: "white",
+          files: [
+            {
+              full: "/assets/products/images/headphones-marshall-on-ear-white-00.jpg",
+              thumbnail:
+                "/assets/products/thumbnails/headphones-marshall-on-ear-white-00.webp",
+            },
+          ],
+        },
         {
           color: "black",
           files: [
@@ -67,20 +78,11 @@ const products = {
             },
           ],
         },
-        {
-          color: "white",
-          files: [
-            {
-              full: "/assets/products/images/headphones-marshall-on-ear-white-00.jpg",
-              thumbnail:
-                "/assets/products/thumbnails/headphones-marshall-on-ear-white-00.webp",
-            },
-          ],
-        },
       ],
     },
     {
       id: "bose-over-ear",
+      tags: ["studio", "wired", "branded", "bose", "black", "silver"],
       name: "Bose Over-Ear Headphones",
       reviews: [],
       rating: null,
@@ -135,6 +137,7 @@ const products = {
     },
     {
       id: "beats-over-ear",
+      tags: ["casual", "wired", "wireless", "branded", "beats", "black", "gold"],
       name: "Beats Over-Ear Headphones",
       reviews: [],
       rating: null,
@@ -179,6 +182,7 @@ const products = {
     },
     {
       id: "beats-on-ear",
+      tags: ["casual", "wired", "wireless", "branded", "beats", "white", "peach", "pink"],
       name: "Beats On-Ear Headphones",
       reviews: [],
       rating: null,
@@ -252,44 +256,45 @@ const products = {
       ],
     },
     {
-      id: "protective-headphones",
-      name: "Protective Over-Ear Headphones",
+      id: "erzetich-phobo",
+      tags: ["studio", "wired", "erzetich", "branded"],
+      name: "Erzetich Phobo Over-Ear Headphones",
       reviews: [],
       rating: null,
       price: 1965.4,
       discountRate: null,
       stock: null,
       description:
-        "Industrial-style headset with large ear cups and an adjustable headband.",
+        "Erzetich Phobo over-ear headphones with large ear cups and an adjustable headband.",
       colors: [],
       images: [
         {
           color: null,
           files: [
             {
-              full: "/assets/products/images/headphones-protective-headphones-00.jpg",
+              full: "/assets/products/images/headphones-erzetich-phobo-00.jpg",
               thumbnail:
-                "/assets/products/thumbnails/headphones-protective-headphones-00.webp",
+                "/assets/products/thumbnails/headphones-erzetich-phobo-00.webp",
             },
             {
-              full: "/assets/products/images/headphones-protective-headphones-01.jpg",
+              full: "/assets/products/images/headphones-erzetich-phobo-01.jpg",
               thumbnail:
-                "/assets/products/thumbnails/headphones-protective-headphones-01.webp",
+                "/assets/products/thumbnails/headphones-erzetich-phobo-01.webp",
             },
             {
-              full: "/assets/products/images/headphones-protective-headphones-02.jpg",
+              full: "/assets/products/images/headphones-erzetich-phobo-02.jpg",
               thumbnail:
-                "/assets/products/thumbnails/headphones-protective-headphones-02.webp",
+                "/assets/products/thumbnails/headphones-erzetich-phobo-02.webp",
             },
             {
-              full: "/assets/products/images/headphones-protective-headphones-03.jpg",
+              full: "/assets/products/images/headphones-erzetich-phobo-03.jpg",
               thumbnail:
-                "/assets/products/thumbnails/headphones-protective-headphones-03.webp",
+                "/assets/products/thumbnails/headphones-erzetich-phobo-03.webp",
             },
             {
-              full: "/assets/products/images/headphones-protective-headphones-04.jpg",
+              full: "/assets/products/images/headphones-erzetich-phobo-04.jpg",
               thumbnail:
-                "/assets/products/thumbnails/headphones-protective-headphones-04.webp",
+                "/assets/products/thumbnails/headphones-erzetich-phobo-04.webp",
             },
           ],
         },
@@ -297,6 +302,7 @@ const products = {
     },
     {
       id: "jbl-over-ear",
+      tags: ["casual", "wireless", "branded", "jbl", "black", "white"],
       name: "JBL Over-Ear Headphones",
       reviews: [],
       rating: null,
@@ -310,6 +316,11 @@ const products = {
           color: "black",
           files: [
             {
+              full: "/assets/products/images/headphones-jbl-over-ear-black-02.jpg",
+              thumbnail:
+                "/assets/products/thumbnails/headphones-jbl-over-ear-black-02.webp",
+            },
+            {
               full: "/assets/products/images/headphones-jbl-over-ear-black-00.jpg",
               thumbnail:
                 "/assets/products/thumbnails/headphones-jbl-over-ear-black-00.webp",
@@ -318,11 +329,6 @@ const products = {
               full: "/assets/products/images/headphones-jbl-over-ear-black-01.jpg",
               thumbnail:
                 "/assets/products/thumbnails/headphones-jbl-over-ear-black-01.webp",
-            },
-            {
-              full: "/assets/products/images/headphones-jbl-over-ear-black-02.jpg",
-              thumbnail:
-                "/assets/products/thumbnails/headphones-jbl-over-ear-black-02.webp",
             },
           ],
         },
@@ -345,6 +351,7 @@ const products = {
     },
     {
       id: "sony-over-ear",
+      tags: ["casual", "wireless", "branded", "sony", "black"],
       name: "Sony Over-Ear Headphones",
       reviews: [],
       rating: null,
@@ -359,6 +366,11 @@ const products = {
           color: "black",
           files: [
             {
+              full: "/assets/products/images/headphones-sony-over-ear-black-02.jpg",
+              thumbnail:
+                "/assets/products/thumbnails/headphones-sony-over-ear-black-02.webp",
+            },
+            {
               full: "/assets/products/images/headphones-sony-over-ear-black-00.jpg",
               thumbnail:
                 "/assets/products/thumbnails/headphones-sony-over-ear-black-00.webp",
@@ -367,11 +379,6 @@ const products = {
               full: "/assets/products/images/headphones-sony-over-ear-black-01.jpg",
               thumbnail:
                 "/assets/products/thumbnails/headphones-sony-over-ear-black-01.webp",
-            },
-            {
-              full: "/assets/products/images/headphones-sony-over-ear-black-02.jpg",
-              thumbnail:
-                "/assets/products/thumbnails/headphones-sony-over-ear-black-02.webp",
             },
             {
               full: "/assets/products/images/headphones-sony-over-ear-black-03.jpg",
@@ -399,6 +406,7 @@ const products = {
     },
     {
       id: "wired-stereo",
+      tags: ["studio", "wired"],
       name: "Wired Over-Ear Headphones",
       reviews: [],
       rating: null,
@@ -413,14 +421,14 @@ const products = {
           color: null,
           files: [
             {
-              full: "/assets/products/images/headphones-wired-stereo-00.jpg",
-              thumbnail:
-                "/assets/products/thumbnails/headphones-wired-stereo-00.webp",
-            },
-            {
               full: "/assets/products/images/headphones-wired-stereo-01.jpg",
               thumbnail:
                 "/assets/products/thumbnails/headphones-wired-stereo-01.webp",
+            },
+            {
+              full: "/assets/products/images/headphones-wired-stereo-00.jpg",
+              thumbnail:
+                "/assets/products/thumbnails/headphones-wired-stereo-00.webp",
             },
             {
               full: "/assets/products/images/headphones-wired-stereo-02.jpg",
@@ -435,6 +443,7 @@ const products = {
   sneakers: [
     {
       id: "colorblock-retro-sneaker",
+      tags: ["multicolor", "nike", "branded"],
       name: "Nike Colorblock Retro Sneaker",
       reviews: [],
       rating: null,
@@ -469,6 +478,7 @@ const products = {
     },
     {
       id: "red-black-high-top-sneaker",
+      tags: ["black", "red", "multicolor", "exclusive"],
       name: "Red-and-Black High-Top Sneaker",
       reviews: [],
       rating: null,
@@ -503,6 +513,7 @@ const products = {
     },
     {
       id: "all-black-nike-sneaker",
+      tags: ["black", "nike", "branded"],
       name: "All-Black Nike Sneaker",
       reviews: [],
       rating: null,
@@ -547,6 +558,7 @@ const products = {
     },
     {
       id: "black-white-cushion-sneaker",
+      tags: ["black", "white", "multicolor", "exclusive"],
       name: "Black-and-White Cushion-Sole Sneaker",
       reviews: [],
       rating: null,
@@ -571,6 +583,7 @@ const products = {
     },
     {
       id: "white-black-panel-runner",
+      tags: ["black", "white", "multicolor", "exclusive"],
       name: "White-and-Black Panel Runner",
       reviews: [],
       rating: null,
@@ -595,6 +608,7 @@ const products = {
     },
     {
       id: "white-mesh-orange-runner",
+      tags: ["white", "orange", "multicolor", "exclusive"],
       name: "White Mesh Runner with Orange Trim",
       reviews: [],
       rating: null,
@@ -629,6 +643,7 @@ const products = {
     },
     {
       id: "nike-multicolor-air-runner",
+      tags: ["multicolor", "nike", "branded"],
       name: "Nike Multicolor Air Runner",
       reviews: [],
       rating: null,
@@ -643,14 +658,14 @@ const products = {
           color: "white",
           files: [
             {
-              full: "/assets/products/images/sneakers-nike-multicolor-air-runner-white-orange-teal-black-00.jpg",
-              thumbnail:
-                "/assets/products/thumbnails/sneakers-nike-multicolor-air-runner-white-orange-teal-black-00.webp",
-            },
-            {
               full: "/assets/products/images/sneakers-nike-multicolor-air-runner-white-orange-teal-black-01.jpg",
               thumbnail:
                 "/assets/products/thumbnails/sneakers-nike-multicolor-air-runner-white-orange-teal-black-01.webp",
+            },
+            {
+              full: "/assets/products/images/sneakers-nike-multicolor-air-runner-white-orange-teal-black-00.jpg",
+              thumbnail:
+                "/assets/products/thumbnails/sneakers-nike-multicolor-air-runner-white-orange-teal-black-00.webp",
             },
             {
               full: "/assets/products/images/sneakers-nike-multicolor-air-runner-white-orange-teal-black-02.jpg",
@@ -663,6 +678,7 @@ const products = {
     },
     {
       id: "nike-white-coral-runner",
+      tags: ["white", "coral", "multicolor", "nike", "branded"],
       name: "Nike White-and-Coral Runner",
       reviews: [],
       rating: null,
@@ -692,6 +708,7 @@ const products = {
     },
     {
       id: "puma-beige-coral-runner",
+      tags: ["coral", "beige", "multicolor", "puma", "branded"],
       name: "Puma Beige-and-Coral Retro Runner",
       reviews: [],
       rating: null,
@@ -706,14 +723,14 @@ const products = {
           color: "beige",
           files: [
             {
-              full: "/assets/products/images/sneakers-puma-beige-coral-runner-beige-coral-00.jpg",
-              thumbnail:
-                "/assets/products/thumbnails/sneakers-puma-beige-coral-runner-beige-coral-00.webp",
-            },
-            {
               full: "/assets/products/images/sneakers-puma-beige-coral-runner-beige-coral-01.jpg",
               thumbnail:
                 "/assets/products/thumbnails/sneakers-puma-beige-coral-runner-beige-coral-01.webp",
+            },
+            {
+              full: "/assets/products/images/sneakers-puma-beige-coral-runner-beige-coral-00.jpg",
+              thumbnail:
+                "/assets/products/thumbnails/sneakers-puma-beige-coral-runner-beige-coral-00.webp",
             },
           ],
         },
@@ -721,6 +738,7 @@ const products = {
     },
     {
       id: "gray-violet-pod-sole-runner",
+      tags: ["gray", "violet", "multicolor", "exclusive"],
       name: "Gray-and-Violet Pod-Sole Runner",
       reviews: [],
       rating: null,
@@ -735,14 +753,14 @@ const products = {
           color: "gray",
           files: [
             {
-              full: "/assets/products/images/sneakers-gray-violet-pod-sole-runner-gray-violet-00.jpg",
-              thumbnail:
-                "/assets/products/thumbnails/sneakers-gray-violet-pod-sole-runner-gray-violet-00.webp",
-            },
-            {
               full: "/assets/products/images/sneakers-gray-violet-pod-sole-runner-gray-violet-01.jpg",
               thumbnail:
                 "/assets/products/thumbnails/sneakers-gray-violet-pod-sole-runner-gray-violet-01.webp",
+            },
+            {
+              full: "/assets/products/images/sneakers-gray-violet-pod-sole-runner-gray-violet-00.jpg",
+              thumbnail:
+                "/assets/products/thumbnails/sneakers-gray-violet-pod-sole-runner-gray-violet-00.webp",
             },
           ],
         },
@@ -750,6 +768,7 @@ const products = {
     },
     {
       id: "white-nike-cushion-sneaker",
+      tags: ["white", "nike", "branded"],
       name: "White Nike Cushion-Sole Sneaker",
       reviews: [],
       rating: null,
@@ -764,14 +783,14 @@ const products = {
           color: "white",
           files: [
             {
-              full: "/assets/products/images/sneakers-white-nike-cushion-sneaker-white-light-gray-00.jpg",
-              thumbnail:
-                "/assets/products/thumbnails/sneakers-white-nike-cushion-sneaker-white-light-gray-00.webp",
-            },
-            {
               full: "/assets/products/images/sneakers-white-nike-cushion-sneaker-white-light-gray-01.jpg",
               thumbnail:
                 "/assets/products/thumbnails/sneakers-white-nike-cushion-sneaker-white-light-gray-01.webp",
+            },
+            {
+              full: "/assets/products/images/sneakers-white-nike-cushion-sneaker-white-light-gray-00.jpg",
+              thumbnail:
+                "/assets/products/thumbnails/sneakers-white-nike-cushion-sneaker-white-light-gray-00.webp",
             },
             {
               full: "/assets/products/images/sneakers-white-nike-cushion-sneaker-white-light-gray-02.jpg",
@@ -784,6 +803,7 @@ const products = {
     },
     {
       id: "blue-black-colorblock-runner",
+      tags: ["black", "blue", "multicolor", "exclusive"],
       name: "Blue-and-Black Colorblock Runner",
       reviews: [],
       rating: null,
@@ -797,14 +817,14 @@ const products = {
           color: "blue",
           files: [
             {
-              full: "/assets/products/images/sneakers-blue-black-colorblock-runner-blue-black-white-00.jpg",
-              thumbnail:
-                "/assets/products/thumbnails/sneakers-blue-black-colorblock-runner-blue-black-white-00.webp",
-            },
-            {
               full: "/assets/products/images/sneakers-blue-black-colorblock-runner-blue-black-white-01.jpg",
               thumbnail:
                 "/assets/products/thumbnails/sneakers-blue-black-colorblock-runner-blue-black-white-01.webp",
+            },
+            {
+              full: "/assets/products/images/sneakers-blue-black-colorblock-runner-blue-black-white-00.jpg",
+              thumbnail:
+                "/assets/products/thumbnails/sneakers-blue-black-colorblock-runner-blue-black-white-00.webp",
             },
           ],
         },
@@ -812,6 +832,7 @@ const products = {
     },
     {
       id: "multicolor-pod-sole-runner",
+      tags: ["multicolor", "exclusive"],
       name: "Multicolor Pod-Sole Runner",
       reviews: [],
       rating: null,
@@ -841,6 +862,7 @@ const products = {
     },
     {
       id: "nike-black-white-low-top",
+      tags: ["black", "white", "multicolor", "nike", "branded"],
       name: "Black-and-White Nike Low-Top",
       reviews: [],
       rating: null,
@@ -865,6 +887,7 @@ const products = {
     },
     {
       id: "nike-black-yellow-high-top",
+      tags: ["black", "yellow", "multicolor", "nike", "branded"],
       name: "Black-and-Yellow Nike High-Top",
       reviews: [],
       rating: null,
@@ -889,6 +912,7 @@ const products = {
     },
     {
       id: "nike-light-gray-high-top",
+      tags: ["gray", "nike", "branded"],
       name: "Light-Gray Nike High-Top",
       reviews: [],
       rating: null,
@@ -913,6 +937,7 @@ const products = {
     },
     {
       id: "nike-white-yellow-air-runner",
+      tags: ["white", "yellow", "multicolor", "nike", "branded"],
       name: "White-and-Yellow Nike Air Runner",
       reviews: [],
       rating: null,
@@ -937,6 +962,7 @@ const products = {
     },
     {
       id: "meindl-hiking-boot",
+      tags: ["orange", "maroon", "meindl", "branded"],
       name: "Meindl Mid-Height Hiking Boot",
       reviews: [],
       rating: null,
@@ -971,6 +997,7 @@ const products = {
     },
     {
       id: "brooks-blue-running-shoe",
+      tags: ["blue", "brooks", "branded"],
       name: "Brooks Blue Running Shoe",
       reviews: [],
       rating: null,
@@ -995,6 +1022,7 @@ const products = {
     },
     {
       id: "meindl-lime-trail-shoe",
+      tags: ["lime", "meindl", "branded"],
       name: "Meindl Lime Trail Shoe",
       reviews: [],
       rating: null,
@@ -1019,7 +1047,8 @@ const products = {
     },
     {
       id: "monogram-white-low-top",
-      name: "Monogram-Detail White Low-Top",
+      tags: ["white", "louis-vuitton", "branded"],
+      name: "Louis Vuitton Monogram-Detail White Low-Top",
       reviews: [],
       rating: null,
       price: 65,
@@ -1043,6 +1072,7 @@ const products = {
     },
     {
       id: "puma-white-low-top",
+      tags: ["white", "puma", "branded"],
       name: "Puma White Low-Top Sneaker",
       reviews: [],
       rating: null,
@@ -1069,6 +1099,7 @@ const products = {
   shirts: [
     {
       id: "baggy-t-shirt",
+      tags: ["baggy", "black", "gray", "olive", "white"],
       name: "Baggy T-Shirt",
       reviews: [],
       rating: null,
@@ -1143,6 +1174,7 @@ const products = {
     },
     {
       id: "classic-crew-t-shirt",
+      tags: ["classic", "mint", "pink", "purple", "red", "violet"],
       name: "Classic Crew T-Shirt",
       reviews: [],
       rating: null,
@@ -1232,6 +1264,7 @@ const products = {
     },
     {
       id: "silky-t-shirt",
+      tags: ["silky", "brown", "forest", "lime", "navy"],
       name: "Silky T-Shirt",
       reviews: [],
       rating: null,
@@ -1306,6 +1339,7 @@ const products = {
     },
     {
       id: "slim-fit-t-shirt",
+      tags: ["slim", "gray", "maroon"],
       name: "Slim-Fit T-Shirt",
       reviews: [],
       rating: null,
@@ -1352,6 +1386,7 @@ const products = {
   tools: [
     {
       id: "adjustable-wrench",
+      tags: null,
       name: "Adjustable Wrench",
       reviews: [],
       rating: null,
@@ -1380,6 +1415,7 @@ const products = {
     },
     {
       id: "claw-hammer",
+      tags: null,
       name: "Claw Hammer",
       reviews: [],
       rating: null,
@@ -1403,6 +1439,7 @@ const products = {
     },
     {
       id: "measuring-tape",
+      tags: null,
       name: "Measuring Tape",
       reviews: [],
       rating: null,
@@ -1416,6 +1453,11 @@ const products = {
           color: null,
           files: [
             {
+              full: "/assets/products/images/tools-measuring-tape-02.jpg",
+              thumbnail:
+                "/assets/products/thumbnails/tools-measuring-tape-02.webp",
+            },
+            {
               full: "/assets/products/images/tools-measuring-tape-00.jpg",
               thumbnail:
                 "/assets/products/thumbnails/tools-measuring-tape-00.webp",
@@ -1425,17 +1467,13 @@ const products = {
               thumbnail:
                 "/assets/products/thumbnails/tools-measuring-tape-01.webp",
             },
-            {
-              full: "/assets/products/images/tools-measuring-tape-02.jpg",
-              thumbnail:
-                "/assets/products/thumbnails/tools-measuring-tape-02.webp",
-            },
           ],
         },
       ],
     },
     {
       id: "red-multitool",
+      tags: null,
       name: "Red Pocket Multitool",
       reviews: [],
       rating: null,
@@ -1450,6 +1488,11 @@ const products = {
           color: null,
           files: [
             {
+              full: "/assets/products/images/tools-red-multitool-02.jpg",
+              thumbnail:
+                "/assets/products/thumbnails/tools-red-multitool-02.webp",
+            },
+            {
               full: "/assets/products/images/tools-red-multitool-00.jpg",
               thumbnail:
                 "/assets/products/thumbnails/tools-red-multitool-00.webp",
@@ -1459,17 +1502,13 @@ const products = {
               thumbnail:
                 "/assets/products/thumbnails/tools-red-multitool-01.webp",
             },
-            {
-              full: "/assets/products/images/tools-red-multitool-02.jpg",
-              thumbnail:
-                "/assets/products/thumbnails/tools-red-multitool-02.webp",
-            },
           ],
         },
       ],
     },
     {
       id: "combination-wrench-set",
+      tags: null,
       name: "Combination Wrench Set",
       reviews: [],
       rating: null,
@@ -1483,6 +1522,11 @@ const products = {
         {
           color: null,
           files: [
+            {
+              full: "/assets/products/images/tools-combination-wrench-set-03.jpg",
+              thumbnail:
+                "/assets/products/thumbnails/tools-combination-wrench-set-03.webp",
+            },
             {
               full: "/assets/products/images/tools-combination-wrench-set-00.jpg",
               thumbnail:
@@ -1498,17 +1542,13 @@ const products = {
               thumbnail:
                 "/assets/products/thumbnails/tools-combination-wrench-set-02.webp",
             },
-            {
-              full: "/assets/products/images/tools-combination-wrench-set-03.jpg",
-              thumbnail:
-                "/assets/products/thumbnails/tools-combination-wrench-set-03.webp",
-            },
           ],
         },
       ],
     },
     {
       id: "long-nose-pliers",
+      tags: null,
       name: "Long-Nose Pliers",
       reviews: [],
       rating: null,
@@ -1533,6 +1573,7 @@ const products = {
     },
     {
       id: "combination-pliers",
+      tags: null,
       name: "Combination Pliers",
       reviews: [],
       rating: null,
@@ -1556,6 +1597,7 @@ const products = {
     },
     {
       id: "screwdriver-set",
+      tags: null,
       name: "Screwdriver Set",
       reviews: [],
       rating: null,
@@ -1585,6 +1627,7 @@ const products = {
     },
     {
       id: "wire-cutters",
+      tags: null,
       name: "Wire Cutters",
       reviews: [],
       rating: null,
@@ -1615,6 +1658,7 @@ const products = {
   fruits: [
     {
       id: "apple",
+      tags: ["orchard-fruits", "red", "snacking", "desserts-and-baking", "temperate", "autumn"],
       name: "Apple",
       reviews: [],
       rating: null,
@@ -1646,6 +1690,7 @@ const products = {
     },
     {
       id: "avocado",
+      tags: ["tropical", "green", "smoothies", "salads-and-savory", "creamy", "year-round"],
       name: "Avocado",
       reviews: [],
       rating: null,
@@ -1660,12 +1705,12 @@ const products = {
           color: null,
           files: [
             {
-              full: "/assets/products/images/fruits-avocado-00.jpg",
-              thumbnail: "/assets/products/thumbnails/fruits-avocado-00.webp",
-            },
-            {
               full: "/assets/products/images/fruits-avocado-01.jpg",
               thumbnail: "/assets/products/thumbnails/fruits-avocado-01.webp",
+            },
+            {
+              full: "/assets/products/images/fruits-avocado-00.jpg",
+              thumbnail: "/assets/products/thumbnails/fruits-avocado-00.webp",
             },
             {
               full: "/assets/products/images/fruits-avocado-02.jpg",
@@ -1677,6 +1722,7 @@ const products = {
     },
     {
       id: "banana",
+      tags: ["tropical", "yellow", "snacking", "smoothies", "desserts-and-baking", "sweet", "creamy", "year-round"],
       name: "Banana",
       reviews: [],
       rating: null,
@@ -1708,6 +1754,7 @@ const products = {
     },
     {
       id: "cherry",
+      tags: ["stone-fruits", "red", "snacking", "desserts-and-baking", "sweet", "temperate", "summer"],
       name: "Cherry",
       reviews: [],
       rating: null,
@@ -1735,6 +1782,7 @@ const products = {
     },
     {
       id: "fig",
+      tags: ["orchard-fruits", "purple", "snacking", "salads-and-savory", "sweet", "temperate", "autumn"],
       name: "Fig",
       reviews: [],
       rating: null,
@@ -1762,6 +1810,7 @@ const products = {
     },
     {
       id: "grapes",
+      tags: ["berries", "purple", "snacking", "sweet", "temperate", "autumn"],
       name: "Grapes",
       reviews: [],
       rating: null,
@@ -1776,6 +1825,10 @@ const products = {
           color: null,
           files: [
             {
+              full: "/assets/products/images/fruits-grapes-02.jpg",
+              thumbnail: "/assets/products/thumbnails/fruits-grapes-02.webp",
+            },
+            {
               full: "/assets/products/images/fruits-grapes-00.jpg",
               thumbnail: "/assets/products/thumbnails/fruits-grapes-00.webp",
             },
@@ -1783,16 +1836,13 @@ const products = {
               full: "/assets/products/images/fruits-grapes-01.jpg",
               thumbnail: "/assets/products/thumbnails/fruits-grapes-01.webp",
             },
-            {
-              full: "/assets/products/images/fruits-grapes-02.jpg",
-              thumbnail: "/assets/products/thumbnails/fruits-grapes-02.webp",
-            },
           ],
         },
       ],
     },
     {
       id: "lime",
+      tags: ["citrus", "green", "juicing", "salads-and-savory", "tart", "subtropical", "winter"],
       name: "Lime",
       reviews: [],
       rating: null,
@@ -1820,6 +1870,7 @@ const products = {
     },
     {
       id: "orange",
+      tags: ["citrus", "orange", "juicing", "salads-and-savory", "subtropical", "winter"],
       name: "Orange",
       reviews: [],
       rating: null,
@@ -1847,6 +1898,7 @@ const products = {
     },
     {
       id: "papaya",
+      tags: ["tropical", "orange", "smoothies", "sweet", "creamy", "year-round"],
       name: "Papaya",
       reviews: [],
       rating: null,
@@ -1861,12 +1913,12 @@ const products = {
           color: null,
           files: [
             {
-              full: "/assets/products/images/fruits-papaya-00.jpg",
-              thumbnail: "/assets/products/thumbnails/fruits-papaya-00.webp",
-            },
-            {
               full: "/assets/products/images/fruits-papaya-01.jpg",
               thumbnail: "/assets/products/thumbnails/fruits-papaya-01.webp",
+            },
+            {
+              full: "/assets/products/images/fruits-papaya-00.jpg",
+              thumbnail: "/assets/products/thumbnails/fruits-papaya-00.webp",
             },
           ],
         },
@@ -1874,6 +1926,7 @@ const products = {
     },
     {
       id: "peach",
+      tags: ["stone-fruits", "orange", "snacking", "desserts-and-baking", "sweet", "temperate", "summer"],
       name: "Peach",
       reviews: [],
       rating: null,
@@ -1888,6 +1941,10 @@ const products = {
           color: null,
           files: [
             {
+              full: "/assets/products/images/fruits-peach-02.jpg",
+              thumbnail: "/assets/products/thumbnails/fruits-peach-02.webp",
+            },
+            {
               full: "/assets/products/images/fruits-peach-00.jpg",
               thumbnail: "/assets/products/thumbnails/fruits-peach-00.webp",
             },
@@ -1895,16 +1952,13 @@ const products = {
               full: "/assets/products/images/fruits-peach-01.jpg",
               thumbnail: "/assets/products/thumbnails/fruits-peach-01.webp",
             },
-            {
-              full: "/assets/products/images/fruits-peach-02.jpg",
-              thumbnail: "/assets/products/thumbnails/fruits-peach-02.webp",
-            },
           ],
         },
       ],
     },
     {
       id: "pineapple",
+      tags: ["tropical", "yellow", "juicing", "smoothies", "tart", "year-round"],
       name: "Pineapple",
       reviews: [],
       rating: null,
@@ -1932,6 +1986,7 @@ const products = {
     },
     {
       id: "pomegranate",
+      tags: ["orchard-fruits", "red", "juicing", "salads-and-savory", "tart", "temperate", "autumn"],
       name: "Pomegranate",
       reviews: [],
       rating: null,
@@ -1966,6 +2021,7 @@ const products = {
     },
     {
       id: "raspberry",
+      tags: ["berries", "red", "snacking", "smoothies", "desserts-and-baking", "tart", "temperate", "summer"],
       name: "Raspberry",
       reviews: [],
       rating: null,
@@ -1980,6 +2036,10 @@ const products = {
           color: null,
           files: [
             {
+              full: "/assets/products/images/fruits-raspberry-02.jpg",
+              thumbnail: "/assets/products/thumbnails/fruits-raspberry-02.webp",
+            },
+            {
               full: "/assets/products/images/fruits-raspberry-00.jpg",
               thumbnail: "/assets/products/thumbnails/fruits-raspberry-00.webp",
             },
@@ -1987,16 +2047,13 @@ const products = {
               full: "/assets/products/images/fruits-raspberry-01.jpg",
               thumbnail: "/assets/products/thumbnails/fruits-raspberry-01.webp",
             },
-            {
-              full: "/assets/products/images/fruits-raspberry-02.jpg",
-              thumbnail: "/assets/products/thumbnails/fruits-raspberry-02.webp",
-            },
           ],
         },
       ],
     },
     {
       id: "strawberry",
+      tags: ["berries", "red", "snacking", "smoothies", "desserts-and-baking", "tart", "temperate", "summer"],
       name: "Strawberry",
       reviews: [],
       rating: null,
@@ -2011,14 +2068,14 @@ const products = {
           color: null,
           files: [
             {
-              full: "/assets/products/images/fruits-strawberry-00.jpg",
-              thumbnail:
-                "/assets/products/thumbnails/fruits-strawberry-00.webp",
-            },
-            {
               full: "/assets/products/images/fruits-strawberry-01.jpg",
               thumbnail:
                 "/assets/products/thumbnails/fruits-strawberry-01.webp",
+            },
+            {
+              full: "/assets/products/images/fruits-strawberry-00.jpg",
+              thumbnail:
+                "/assets/products/thumbnails/fruits-strawberry-00.webp",
             },
           ],
         },
@@ -2026,6 +2083,7 @@ const products = {
     },
     {
       id: "watermelon",
+      tags: ["melons", "red", "green", "snacking", "juicing", "sweet", "temperate", "summer"],
       name: "Watermelon",
       reviews: [],
       rating: null,
@@ -2040,14 +2098,14 @@ const products = {
           color: null,
           files: [
             {
-              full: "/assets/products/images/fruits-watermelon-00.jpg",
-              thumbnail:
-                "/assets/products/thumbnails/fruits-watermelon-00.webp",
-            },
-            {
               full: "/assets/products/images/fruits-watermelon-01.jpg",
               thumbnail:
                 "/assets/products/thumbnails/fruits-watermelon-01.webp",
+            },
+            {
+              full: "/assets/products/images/fruits-watermelon-00.jpg",
+              thumbnail:
+                "/assets/products/thumbnails/fruits-watermelon-00.webp",
             },
           ],
         },
@@ -2057,6 +2115,13 @@ const products = {
   vegetables: [
     {
       id: "bell-pepper",
+      tags: [
+        "nightshades",
+        "summer",
+        "salad",
+        "stir-fry",
+        "roasting-and-grilling",
+      ],
       name: "Bell Pepper",
       reviews: [],
       rating: null,
@@ -2071,14 +2136,14 @@ const products = {
           color: null,
           files: [
             {
-              full: "/assets/products/images/vegetables-bell-pepper-00.jpg",
-              thumbnail:
-                "/assets/products/thumbnails/vegetables-bell-pepper-00.webp",
-            },
-            {
               full: "/assets/products/images/vegetables-bell-pepper-01.jpg",
               thumbnail:
                 "/assets/products/thumbnails/vegetables-bell-pepper-01.webp",
+            },
+            {
+              full: "/assets/products/images/vegetables-bell-pepper-00.jpg",
+              thumbnail:
+                "/assets/products/thumbnails/vegetables-bell-pepper-00.webp",
             },
           ],
         },
@@ -2086,6 +2151,14 @@ const products = {
     },
     {
       id: "broccoli",
+      tags: [
+        "cruciferous",
+        "spring",
+        "autumn",
+        "winter",
+        "stir-fry",
+        "roasting-and-grilling",
+      ],
       name: "Broccoli",
       reviews: [],
       rating: null,
@@ -2115,6 +2188,17 @@ const products = {
     },
     {
       id: "cabbage",
+      tags: [
+        "cruciferous",
+        "spring",
+        "autumn",
+        "winter",
+        "year-round",
+        "salad",
+        "soups-and-stews",
+        "stir-fry",
+        "pickling",
+      ],
       name: "Cabbage",
       reviews: [],
       rating: null,
@@ -2144,6 +2228,18 @@ const products = {
     },
     {
       id: "carrot",
+      tags: [
+        "roots-and-tubers",
+        "spring",
+        "autumn",
+        "winter",
+        "year-round",
+        "salad",
+        "soups-and-stews",
+        "stir-fry",
+        "roasting-and-grilling",
+        "pickling",
+      ],
       name: "Carrot",
       reviews: [],
       rating: null,
@@ -2173,6 +2269,16 @@ const products = {
     },
     {
       id: "cauliflower",
+      tags: [
+        "cruciferous",
+        "spring",
+        "autumn",
+        "winter",
+        "stir-fry",
+        "curries",
+        "roasting-and-grilling",
+        "pickling",
+      ],
       name: "Cauliflower",
       reviews: [],
       rating: null,
@@ -2187,14 +2293,14 @@ const products = {
           color: null,
           files: [
             {
-              full: "/assets/products/images/vegetables-cauliflower-00.jpg",
-              thumbnail:
-                "/assets/products/thumbnails/vegetables-cauliflower-00.webp",
-            },
-            {
               full: "/assets/products/images/vegetables-cauliflower-01.jpg",
               thumbnail:
                 "/assets/products/thumbnails/vegetables-cauliflower-01.webp",
+            },
+            {
+              full: "/assets/products/images/vegetables-cauliflower-00.jpg",
+              thumbnail:
+                "/assets/products/thumbnails/vegetables-cauliflower-00.webp",
             },
           ],
         },
@@ -2202,6 +2308,12 @@ const products = {
     },
     {
       id: "corn",
+      tags: [
+        "seeds-and-pods",
+        "summer",
+        "soups-and-stews",
+        "roasting-and-grilling",
+      ],
       name: "Corn",
       reviews: [],
       rating: null,
@@ -2229,6 +2341,7 @@ const products = {
     },
     {
       id: "cucumber",
+      tags: ["gourds", "summer", "salad", "pickling"],
       name: "Cucumber",
       reviews: [],
       rating: null,
@@ -2243,14 +2356,14 @@ const products = {
           color: null,
           files: [
             {
-              full: "/assets/products/images/vegetables-cucumber-00.jpg",
-              thumbnail:
-                "/assets/products/thumbnails/vegetables-cucumber-00.webp",
-            },
-            {
               full: "/assets/products/images/vegetables-cucumber-01.jpg",
               thumbnail:
                 "/assets/products/thumbnails/vegetables-cucumber-01.webp",
+            },
+            {
+              full: "/assets/products/images/vegetables-cucumber-00.jpg",
+              thumbnail:
+                "/assets/products/thumbnails/vegetables-cucumber-00.webp",
             },
           ],
         },
@@ -2258,6 +2371,15 @@ const products = {
     },
     {
       id: "garlic",
+      tags: [
+        "alliums",
+        "year-round",
+        "stir-fry",
+        "curries",
+        "roasting-and-grilling",
+        "pickling",
+        "aromatics",
+      ],
       name: "Garlic",
       reviews: [],
       rating: null,
@@ -2272,14 +2394,14 @@ const products = {
           color: null,
           files: [
             {
-              full: "/assets/products/images/vegetables-garlic-00.jpg",
-              thumbnail:
-                "/assets/products/thumbnails/vegetables-garlic-00.webp",
-            },
-            {
               full: "/assets/products/images/vegetables-garlic-01.jpg",
               thumbnail:
                 "/assets/products/thumbnails/vegetables-garlic-01.webp",
+            },
+            {
+              full: "/assets/products/images/vegetables-garlic-00.jpg",
+              thumbnail:
+                "/assets/products/thumbnails/vegetables-garlic-00.webp",
             },
           ],
         },
@@ -2287,6 +2409,14 @@ const products = {
     },
     {
       id: "ginger",
+      tags: [
+        "roots-and-tubers",
+        "year-round",
+        "stir-fry",
+        "curries",
+        "pickling",
+        "aromatics",
+      ],
       name: "Ginger",
       reviews: [],
       rating: null,
@@ -2316,6 +2446,14 @@ const products = {
     },
     {
       id: "eggplant",
+      tags: [
+        "nightshades",
+        "summer",
+        "autumn",
+        "stir-fry",
+        "curries",
+        "roasting-and-grilling",
+      ],
       name: "Eggplant",
       reviews: [],
       rating: null,
@@ -2330,6 +2468,11 @@ const products = {
           color: null,
           files: [
             {
+              full: "/assets/products/images/vegetables-eggplant-02.jpg",
+              thumbnail:
+                "/assets/products/thumbnails/vegetables-eggplant-02.webp",
+            },
+            {
               full: "/assets/products/images/vegetables-eggplant-00.jpg",
               thumbnail:
                 "/assets/products/thumbnails/vegetables-eggplant-00.webp",
@@ -2338,11 +2481,6 @@ const products = {
               full: "/assets/products/images/vegetables-eggplant-01.jpg",
               thumbnail:
                 "/assets/products/thumbnails/vegetables-eggplant-01.webp",
-            },
-            {
-              full: "/assets/products/images/vegetables-eggplant-02.jpg",
-              thumbnail:
-                "/assets/products/thumbnails/vegetables-eggplant-02.webp",
             },
             {
               full: "/assets/products/images/vegetables-eggplant-03.jpg",
@@ -2355,6 +2493,16 @@ const products = {
     },
     {
       id: "onion",
+      tags: [
+        "alliums",
+        "year-round",
+        "salad",
+        "soups-and-stews",
+        "stir-fry",
+        "curries",
+        "roasting-and-grilling",
+        "aromatics",
+      ],
       name: "Onion",
       reviews: [],
       rating: null,
@@ -2369,6 +2517,10 @@ const products = {
           color: null,
           files: [
             {
+              full: "/assets/products/images/vegetables-onion-02.jpg",
+              thumbnail: "/assets/products/thumbnails/vegetables-onion-02.webp",
+            },
+            {
               full: "/assets/products/images/vegetables-onion-00.jpg",
               thumbnail: "/assets/products/thumbnails/vegetables-onion-00.webp",
             },
@@ -2376,16 +2528,19 @@ const products = {
               full: "/assets/products/images/vegetables-onion-01.jpg",
               thumbnail: "/assets/products/thumbnails/vegetables-onion-01.webp",
             },
-            {
-              full: "/assets/products/images/vegetables-onion-02.jpg",
-              thumbnail: "/assets/products/thumbnails/vegetables-onion-02.webp",
-            },
           ],
         },
       ],
     },
     {
       id: "peas",
+      tags: [
+        "seeds-and-pods",
+        "spring",
+        "soups-and-stews",
+        "stir-fry",
+        "curries",
+      ],
       name: "Peas",
       reviews: [],
       rating: null,
@@ -2400,12 +2555,12 @@ const products = {
           color: null,
           files: [
             {
-              full: "/assets/products/images/vegetables-peas-00.jpg",
-              thumbnail: "/assets/products/thumbnails/vegetables-peas-00.webp",
-            },
-            {
               full: "/assets/products/images/vegetables-peas-01.jpg",
               thumbnail: "/assets/products/thumbnails/vegetables-peas-01.webp",
+            },
+            {
+              full: "/assets/products/images/vegetables-peas-00.jpg",
+              thumbnail: "/assets/products/thumbnails/vegetables-peas-00.webp",
             },
             {
               full: "/assets/products/images/vegetables-peas-02.jpg",
@@ -2417,6 +2572,15 @@ const products = {
     },
     {
       id: "potato",
+      tags: [
+        "roots-and-tubers",
+        "autumn",
+        "winter",
+        "year-round",
+        "soups-and-stews",
+        "curries",
+        "roasting-and-grilling",
+      ],
       name: "Potato",
       reviews: [],
       rating: null,
@@ -2431,14 +2595,14 @@ const products = {
           color: null,
           files: [
             {
-              full: "/assets/products/images/vegetables-potato-00.jpg",
-              thumbnail:
-                "/assets/products/thumbnails/vegetables-potato-00.webp",
-            },
-            {
               full: "/assets/products/images/vegetables-potato-01.jpg",
               thumbnail:
                 "/assets/products/thumbnails/vegetables-potato-01.webp",
+            },
+            {
+              full: "/assets/products/images/vegetables-potato-00.jpg",
+              thumbnail:
+                "/assets/products/thumbnails/vegetables-potato-00.webp",
             },
             {
               full: "/assets/products/images/vegetables-potato-02.jpg",
@@ -2451,6 +2615,14 @@ const products = {
     },
     {
       id: "pumpkin",
+      tags: [
+        "gourds",
+        "autumn",
+        "winter",
+        "soups-and-stews",
+        "curries",
+        "roasting-and-grilling",
+      ],
       name: "Pumpkin",
       reviews: [],
       rating: null,
@@ -2480,6 +2652,15 @@ const products = {
     },
     {
       id: "red-chili",
+      tags: [
+        "nightshades",
+        "summer",
+        "salad",
+        "stir-fry",
+        "curries",
+        "pickling",
+        "aromatics",
+      ],
       name: "Red Chili",
       reviews: [],
       rating: null,
@@ -2494,14 +2675,14 @@ const products = {
           color: null,
           files: [
             {
-              full: "/assets/products/images/vegetables-red-chili-00.jpg",
-              thumbnail:
-                "/assets/products/thumbnails/vegetables-red-chili-00.webp",
-            },
-            {
               full: "/assets/products/images/vegetables-red-chili-01.jpg",
               thumbnail:
                 "/assets/products/thumbnails/vegetables-red-chili-01.webp",
+            },
+            {
+              full: "/assets/products/images/vegetables-red-chili-00.jpg",
+              thumbnail:
+                "/assets/products/thumbnails/vegetables-red-chili-00.webp",
             },
             {
               full: "/assets/products/images/vegetables-red-chili-02.jpg",
@@ -2514,6 +2695,13 @@ const products = {
     },
     {
       id: "tomato",
+      tags: [
+        "nightshades",
+        "summer",
+        "salad",
+        "soups-and-stews",
+        "curries",
+      ],
       name: "Tomato",
       reviews: [],
       rating: null,
@@ -2528,14 +2716,14 @@ const products = {
           color: null,
           files: [
             {
-              full: "/assets/products/images/vegetables-tomato-00.jpg",
-              thumbnail:
-                "/assets/products/thumbnails/vegetables-tomato-00.webp",
-            },
-            {
               full: "/assets/products/images/vegetables-tomato-01.jpg",
               thumbnail:
                 "/assets/products/thumbnails/vegetables-tomato-01.webp",
+            },
+            {
+              full: "/assets/products/images/vegetables-tomato-00.jpg",
+              thumbnail:
+                "/assets/products/thumbnails/vegetables-tomato-00.webp",
             },
             {
               full: "/assets/products/images/vegetables-tomato-02.jpg",
@@ -2555,6 +2743,7 @@ const products = {
   jewelry: [
     {
       id: "gold-link-bracelet",
+      tags: ["gold", "men", "women", "bracelets"],
       name: "Gold Link Bracelet",
       reviews: [],
       rating: null,
@@ -2578,6 +2767,7 @@ const products = {
     },
     {
       id: "rose-gold-crystal-bangle",
+      tags: ["gold", "women", "bangles"],
       name: "Rose Gold Crystal Bangle",
       reviews: [],
       rating: null,
@@ -2601,6 +2791,7 @@ const products = {
     },
     {
       id: "gold-crystal-bangle-set",
+      tags: ["gold", "women", "bangles", "sets"],
       name: "Gold Crystal Bangle Set",
       reviews: [],
       rating: null,
@@ -2624,6 +2815,7 @@ const products = {
     },
     {
       id: "gold-crystal-chain-bracelet",
+      tags: ["gold", "women", "bracelets"],
       name: "Gold Crystal Link Bracelet",
       reviews: [],
       rating: null,
@@ -2647,6 +2839,7 @@ const products = {
     },
     {
       id: "textured-gold-cuff-bracelet",
+      tags: ["gold", "women", "bracelets"],
       name: "Textured Gold Cuff Bracelet",
       reviews: [],
       rating: null,
@@ -2670,6 +2863,7 @@ const products = {
     },
     {
       id: "twisted-gold-bracelet",
+      tags: ["gold", "women", "bracelets"],
       name: "Twisted Gold Bracelet",
       reviews: [],
       rating: null,
@@ -2693,6 +2887,7 @@ const products = {
     },
     {
       id: "silver-crystal-band-bracelet",
+      tags: ["silver", "women", "bracelets"],
       name: "Silver Crystal Band Bracelet",
       reviews: [],
       rating: null,
@@ -2717,6 +2912,7 @@ const products = {
     },
     {
       id: "gold-wave-bracelet",
+      tags: ["gold", "women", "bracelets"],
       name: "Gold Wave Bracelet",
       reviews: [],
       rating: null,
@@ -2740,6 +2936,7 @@ const products = {
     },
     {
       id: "interlocking-gold-hoop-earrings",
+      tags: ["gold", "women", "earrings"],
       name: "Interlocking Gold Hoop Earrings",
       reviews: [],
       rating: null,
@@ -2763,6 +2960,7 @@ const products = {
     },
     {
       id: "teardrop-gold-pendant-necklace",
+      tags: ["gold", "women", "necklaces"],
       name: "Teardrop Gold Pendant Necklace",
       reviews: [],
       rating: null,
@@ -2786,6 +2984,7 @@ const products = {
     },
     {
       id: "silver-halo-pendant-necklace",
+      tags: ["silver", "men", "women", "necklaces"],
       name: "Silver Halo Pendant Necklace",
       reviews: [],
       rating: null,
@@ -2809,6 +3008,7 @@ const products = {
     },
     {
       id: "geometric-gold-pendant-necklace",
+      tags: ["gold", "men", "women", "necklaces"],
       name: "Geometric Gold Pendant Necklace",
       reviews: [],
       rating: null,
@@ -2832,6 +3032,7 @@ const products = {
     },
     {
       id: "floral-pendant-necklace",
+      tags: ["gold", "women", "necklaces"],
       name: "Floral Pendant Necklace",
       reviews: [],
       rating: null,
@@ -2855,6 +3056,7 @@ const products = {
     },
     {
       id: "gold-link-chain-necklace",
+      tags: ["gold", "men", "women", "necklaces"],
       name: "Gold Link Chain Necklace",
       reviews: [],
       rating: null,
@@ -2879,6 +3081,7 @@ const products = {
     },
     {
       id: "gold-charm-necklace",
+      tags: ["gold", "men", "women", "necklaces"],
       name: "Gold Charm Necklace",
       reviews: [],
       rating: null,
@@ -2902,6 +3105,7 @@ const products = {
     },
     {
       id: "silver-chain-necklace",
+      tags: ["silver", "men", "necklaces"],
       name: "Silver Chain Necklace",
       reviews: [],
       rating: null,
@@ -2925,6 +3129,7 @@ const products = {
     },
     {
       id: "gold-curb-chain-necklace",
+      tags: ["gold", "men", "necklaces"],
       name: "Gold Curb Chain Necklace",
       reviews: [],
       rating: null,
@@ -2948,6 +3153,7 @@ const products = {
     },
     {
       id: "layered-silver-chain-necklace",
+      tags: ["silver", "men", "necklaces"],
       name: "Layered Silver Chain Necklace",
       reviews: [],
       rating: null,
@@ -2971,6 +3177,7 @@ const products = {
     },
     {
       id: "pink-halo-ring",
+      tags: ["gold", "women", "rings"],
       name: "Pink Halo Ring",
       reviews: [],
       rating: null,
@@ -2994,6 +3201,7 @@ const products = {
     },
     {
       id: "round-halo-ring",
+      tags: ["silver", "women", "rings"],
       name: "Round Halo Ring",
       reviews: [],
       rating: null,
@@ -3018,6 +3226,7 @@ const products = {
     },
     {
       id: "gold-band-ring-set",
+      tags: ["gold", "men", "women", "rings", "sets"],
       name: "Gold Band Ring Set",
       reviews: [],
       rating: null,
@@ -3041,6 +3250,7 @@ const products = {
     },
     {
       id: "gold-solitaire-ring",
+      tags: ["gold", "women", "rings"],
       name: "Gold Solitaire Ring",
       reviews: [],
       rating: null,
@@ -3065,6 +3275,7 @@ const products = {
     },
     {
       id: "two-tone-wedding-ring-set",
+      tags: ["gold", "silver", "men", "women", "rings", "sets"],
       name: "Two-Tone Wedding Ring Set",
       reviews: [],
       rating: null,
@@ -3088,6 +3299,7 @@ const products = {
     },
     {
       id: "gold-wedding-band-set",
+      tags: ["gold", "men", "women", "rings", "sets"],
       name: "Gold Wedding Band Set",
       reviews: [],
       rating: null,
@@ -3111,6 +3323,7 @@ const products = {
     },
     {
       id: "silver-band-ring-set",
+      tags: ["silver", "men", "women", "rings", "sets"],
       name: "Silver Band Ring Set",
       reviews: [],
       rating: null,
@@ -3134,6 +3347,7 @@ const products = {
     },
     {
       id: "silver-pave-ring",
+      tags: ["silver", "women", "rings"],
       name: "Silver Pavé Ring",
       reviews: [],
       rating: null,
@@ -3157,6 +3371,7 @@ const products = {
     },
     {
       id: "square-halo-ring",
+      tags: ["silver", "women", "rings"],
       name: "Square Halo Ring",
       reviews: [],
       rating: null,
@@ -3183,6 +3398,7 @@ const products = {
   toys: [
     {
       id: "cinnamoroll-plush-keychain",
+      tags: ["plush"],
       name: "Cinnamoroll Plush Keychain",
       reviews: [],
       rating: null,
@@ -3222,6 +3438,7 @@ const products = {
     },
     {
       id: "labubu-plush-doll",
+      tags: ["plush"],
       name: "Labubu Plush Doll",
       reviews: [],
       rating: null,
@@ -3266,6 +3483,7 @@ const products = {
     },
     {
       id: "winter-hooded-figure",
+      tags: ["figure"],
       name: "Winter Hooded Figure",
       reviews: [],
       rating: null,
@@ -3295,6 +3513,7 @@ const products = {
     },
     {
       id: "blonde-figure-with-chick",
+      tags: ["figure"],
       name: "Blonde Figure with Chick",
       reviews: [],
       rating: null,
@@ -3329,6 +3548,7 @@ const products = {
     },
     {
       id: "red-animal-hood-figure",
+      tags: ["figure"],
       name: "Red Animal-Hood Figure",
       reviews: [],
       rating: null,
@@ -3357,6 +3577,7 @@ const products = {
     },
     {
       id: "bear-hood-character-figure",
+      tags: ["figure"],
       name: "Bear-Hood Character Figure",
       reviews: [],
       rating: null,
@@ -3381,6 +3602,7 @@ const products = {
     },
     {
       id: "red-coat-figure",
+      tags: ["figure"],
       name: "Red Coat Figure",
       reviews: [],
       rating: null,
@@ -3405,6 +3627,7 @@ const products = {
     },
     {
       id: "blue-outfit-collectible-figure",
+      tags: ["figure"],
       name: "Blue Outfit Collectible Figure",
       reviews: [],
       rating: null,
@@ -3429,6 +3652,7 @@ const products = {
     },
     {
       id: "ghost-costume-character-figure",
+      tags: ["figure"],
       name: "Ghost Costume Character Figure",
       reviews: [],
       rating: null,
@@ -3458,6 +3682,7 @@ const products = {
     },
     {
       id: "scared-russian-doll-figure",
+      tags: ["figure"],
       name: "Scared Russian Doll Figure",
       reviews: [],
       rating: null,
@@ -3487,6 +3712,7 @@ const products = {
     },
     {
       id: "orange-cat-hood-figure",
+      tags: ["figure"],
       name: "Orange Cat-Hood Figure",
       reviews: [],
       rating: null,
@@ -3511,6 +3737,7 @@ const products = {
     },
     {
       id: "orange-cat-figurine",
+      tags: ["figure"],
       name: "Orange Cat Figurine",
       reviews: [],
       rating: null,
@@ -3534,6 +3761,7 @@ const products = {
     },
     {
       id: "sleepy-brown-animal-figure",
+      tags: ["figure"],
       name: "Sleepy Brown Animal Figure",
       reviews: [],
       rating: null,
@@ -3563,6 +3791,7 @@ const products = {
     },
     {
       id: "lucky-egg-character-figure",
+      tags: ["figure"],
       name: "Lucky Egg Character Figure",
       reviews: [],
       rating: null,
@@ -3597,6 +3826,7 @@ const products = {
     },
     {
       id: "no-face-figure",
+      tags: ["figure"],
       name: "No-Face Figure",
       reviews: [],
       rating: null,
@@ -3610,14 +3840,14 @@ const products = {
           color: null,
           files: [
             {
-              full: "/assets/products/images/toys-no-face-figure-00.jpg",
-              thumbnail:
-                "/assets/products/thumbnails/toys-no-face-figure-00.webp",
-            },
-            {
               full: "/assets/products/images/toys-no-face-figure-01.jpg",
               thumbnail:
                 "/assets/products/thumbnails/toys-no-face-figure-01.webp",
+            },
+            {
+              full: "/assets/products/images/toys-no-face-figure-00.jpg",
+              thumbnail:
+                "/assets/products/thumbnails/toys-no-face-figure-00.webp",
             },
           ],
         },
@@ -3625,6 +3855,7 @@ const products = {
     },
     {
       id: "kokeshi-style-doll",
+      tags: ["figure"],
       name: "Kokeshi-Style Doll",
       reviews: [],
       rating: null,
@@ -3633,8 +3864,18 @@ const products = {
       stock: null,
       description:
         "Decorative dolls with a rounded kokeshi-style shape and painted kimono.",
-      colors: ["green", "red", "yellow"],
+      colors: ["yellow", "green", "red"],
       images: [
+        {
+          color: "yellow",
+          files: [
+            {
+              full: "/assets/products/images/toys-kokeshi-style-doll-yellow-00.jpg",
+              thumbnail:
+                "/assets/products/thumbnails/toys-kokeshi-style-doll-yellow-00.webp",
+            },
+          ],
+        },
         {
           color: "green",
           files: [
@@ -3655,20 +3896,11 @@ const products = {
             },
           ],
         },
-        {
-          color: "yellow",
-          files: [
-            {
-              full: "/assets/products/images/toys-kokeshi-style-doll-yellow-00.jpg",
-              thumbnail:
-                "/assets/products/thumbnails/toys-kokeshi-style-doll-yellow-00.webp",
-            },
-          ],
-        },
       ],
     },
     {
       id: "penguin-plush-toy",
+      tags: ["plush"],
       name: "Penguin Plush Toy",
       reviews: [],
       rating: null,
@@ -3682,6 +3914,11 @@ const products = {
           color: null,
           files: [
             {
+              full: "/assets/products/images/toys-penguin-plush-toy-02.jpg",
+              thumbnail:
+                "/assets/products/thumbnails/toys-penguin-plush-toy-02.webp",
+            },
+            {
               full: "/assets/products/images/toys-penguin-plush-toy-00.jpg",
               thumbnail:
                 "/assets/products/thumbnails/toys-penguin-plush-toy-00.webp",
@@ -3691,11 +3928,6 @@ const products = {
               thumbnail:
                 "/assets/products/thumbnails/toys-penguin-plush-toy-01.webp",
             },
-            {
-              full: "/assets/products/images/toys-penguin-plush-toy-02.jpg",
-              thumbnail:
-                "/assets/products/thumbnails/toys-penguin-plush-toy-02.webp",
-            },
           ],
         },
       ],
@@ -3704,6 +3936,7 @@ const products = {
   keychains: [
     {
       id: "gintoki-sakata-keychain",
+      tags: ["anime", "blue"],
       name: "Gintoki Sakata Acrylic Keychain",
       reviews: [],
       rating: null,
@@ -3728,6 +3961,7 @@ const products = {
     },
     {
       id: "pink-haired-anime-keychain",
+      tags: ["anime", "pink"],
       name: "Pink-Haired Anime Character Keychain",
       reviews: [],
       rating: null,
@@ -3752,6 +3986,7 @@ const products = {
     },
     {
       id: "purple-haired-kimono-anime-keychain",
+      tags: ["anime", "purple", "red"],
       name: "Purple-Haired Kimono Anime Keychain",
       reviews: [],
       rating: null,
@@ -3776,6 +4011,7 @@ const products = {
     },
     {
       id: "blonde-anime-character-keychain",
+      tags: ["anime", "gold"],
       name: "Blonde Anime Character Keychain",
       reviews: [],
       rating: null,
@@ -3800,6 +4036,7 @@ const products = {
     },
     {
       id: "gold-fish-bell-keychain",
+      tags: ["gold"],
       name: "Gold Fish Bell Keychain",
       reviews: [],
       rating: null,
@@ -3828,6 +4065,7 @@ const products = {
     },
     {
       id: "camera-keychain",
+      tags: ["white", "black"],
       name: "Mini Camera Keychain",
       reviews: [],
       rating: null,
@@ -3851,6 +4089,7 @@ const products = {
     },
     {
       id: "yellow-film-roll-keychain",
+      tags: ["black", "yellow"],
       name: "Kodak Film Roll Keychain",
       reviews: [],
       rating: null,
@@ -3874,6 +4113,7 @@ const products = {
     },
     {
       id: "gold-crab-keychain",
+      tags: ["gold"],
       name: "Gold Crab Keychain",
       reviews: [],
       rating: null,
@@ -3897,6 +4137,7 @@ const products = {
     },
     {
       id: "dice-keychain",
+      tags: ["black"],
       name: "Wooden Dice Keychain",
       reviews: [],
       rating: null,
@@ -3920,6 +4161,7 @@ const products = {
     },
     {
       id: "dragon-keychain",
+      tags: ["gold", "silver", "white"],
       name: "Dragon Charm Keychain",
       reviews: [],
       rating: null,
@@ -3928,8 +4170,18 @@ const products = {
       stock: null,
       description:
         "Detailed dragon charm available in gold, silver, and white finishes.",
-      colors: ["gold", "silver", "white"],
+      colors: ["white", "gold", "silver"],
       images: [
+        {
+          color: "white",
+          files: [
+            {
+              full: "/assets/products/images/keychains-dragon-keychain-white-00.jpg",
+              thumbnail:
+                "/assets/products/thumbnails/keychains-dragon-keychain-white-00.webp",
+            },
+          ],
+        },
         {
           color: "gold",
           files: [
@@ -3950,20 +4202,11 @@ const products = {
             },
           ],
         },
-        {
-          color: "white",
-          files: [
-            {
-              full: "/assets/products/images/keychains-dragon-keychain-white-00.jpg",
-              thumbnail:
-                "/assets/products/thumbnails/keychains-dragon-keychain-white-00.webp",
-            },
-          ],
-        },
       ],
     },
     {
       id: "drum-keychain",
+      tags: ["multicolor"],
       name: "Colorful Drum Keychain",
       reviews: [],
       rating: null,
@@ -3987,6 +4230,7 @@ const products = {
     },
     {
       id: "gold-eagle-hook-keychain",
+      tags: ["gold"],
       name: "Gold Eagle Hook Keychain",
       reviews: [],
       rating: null,
@@ -4010,6 +4254,7 @@ const products = {
     },
     {
       id: "gold-pig-keychain",
+      tags: ["gold"],
       name: "Gold Pig Keychain",
       reviews: [],
       rating: null,
@@ -4033,6 +4278,7 @@ const products = {
     },
     {
       id: "bicycle-chain-link-keychain",
+      tags: null,
       name: "Bicycle Chain-Link Keychain",
       reviews: [],
       rating: null,
@@ -4056,6 +4302,7 @@ const products = {
     },
     {
       id: "gold-heart-keychain",
+      tags: ["gold"],
       name: "Gold Engraved Heart Keychain",
       reviews: [],
       rating: null,
@@ -4079,6 +4326,7 @@ const products = {
     },
     {
       id: "pink-labubu-keychain",
+      tags: ["pink"],
       name: "Pink Labubu Plush Keychain",
       reviews: [],
       rating: null,
@@ -4103,6 +4351,7 @@ const products = {
     },
     {
       id: "gold-lion-head-keychain",
+      tags: ["gold"],
       name: "Gold Lion Head Keychain",
       reviews: [],
       rating: null,
@@ -4126,6 +4375,7 @@ const products = {
     },
     {
       id: "white-lone-wolf-tag-keychain",
+      tags: ["white"],
       name: "Lone Wolf Tag Keychain",
       reviews: [],
       rating: null,
@@ -4149,6 +4399,7 @@ const products = {
     },
     {
       id: "mini-license-plate-keychain",
+      tags: null,
       name: "Mini License Plate Keychain",
       reviews: [],
       rating: null,
@@ -4173,6 +4424,7 @@ const products = {
     },
     {
       id: "silver-sports-charm-keychain",
+      tags: ["silver"],
       name: "Silver Sports Charm Keychain",
       reviews: [],
       rating: null,
@@ -4197,6 +4449,7 @@ const products = {
     },
     {
       id: "red-russian-doll-keychain",
+      tags: ["red"],
       name: "Red Russian Nesting Doll Keychain",
       reviews: [],
       rating: null,
@@ -4221,6 +4474,7 @@ const products = {
     },
     {
       id: "gold-teddy-bear-keychain",
+      tags: ["gold"],
       name: "Gold Teddy Bear Top Hat Keychain",
       reviews: [],
       rating: null,
@@ -4245,6 +4499,7 @@ const products = {
     },
     {
       id: "tom-and-jerry-motorcycle-keychain",
+      tags: null,
       name: "Tom and Jerry Motorcycle Keychain",
       reviews: [],
       rating: null,
@@ -4271,6 +4526,7 @@ const products = {
   dairy: [
     {
       id: "butter",
+      tags: ["essentials"],
       name: "Butter",
       reviews: [],
       rating: null,
@@ -4301,6 +4557,7 @@ const products = {
     },
     {
       id: "berry-cream-cake",
+      tags: ["cakes", "berry"],
       name: "Berry Cream Cake",
       reviews: [],
       rating: null,
@@ -4324,6 +4581,7 @@ const products = {
     },
     {
       id: "chocolate-drip-cake",
+      tags: ["cakes", "chocolate"],
       name: "Chocolate Drip Cake",
       reviews: [],
       rating: null,
@@ -4347,6 +4605,7 @@ const products = {
     },
     {
       id: "chocolate-cherry-layer-cake",
+      tags: ["cakes", "chocolate", "cherry"],
       name: "Chocolate Cherry Layer Cake",
       reviews: [],
       rating: null,
@@ -4370,6 +4629,7 @@ const products = {
     },
     {
       id: "pink-birthday-cake",
+      tags: ["cakes"],
       name: "Pink Birthday Cake",
       reviews: [],
       rating: null,
@@ -4393,6 +4653,7 @@ const products = {
     },
     {
       id: "white-chocolate-drip-cake",
+      tags: ["cakes", "chocolate"],
       name: "White Chocolate Drip Cake",
       reviews: [],
       rating: null,
@@ -4417,6 +4678,7 @@ const products = {
     },
     {
       id: "cheese",
+      tags: ["essentials"],
       name: "Cheese",
       reviews: [],
       rating: null,
@@ -4447,6 +4709,7 @@ const products = {
     },
     {
       id: "chocolate-sprinkle-cupcake",
+      tags: ["cupcakes", "chocolate", "sprinkles"],
       name: "Chocolate Sprinkle Cupcake",
       reviews: [],
       rating: null,
@@ -4470,6 +4733,7 @@ const products = {
     },
     {
       id: "mint-frosted-cupcake",
+      tags: ["cupcakes", "mint"],
       name: "Mint-Frosted Cupcake",
       reviews: [],
       rating: null,
@@ -4493,6 +4757,7 @@ const products = {
     },
     {
       id: "vanilla-sprinkle-cupcake",
+      tags: ["cupcakes", "vanilla", "sprinkles"],
       name: "Vanilla Sprinkle Cupcake",
       reviews: [],
       rating: null,
@@ -4516,6 +4781,7 @@ const products = {
     },
     {
       id: "caramel-frosted-cupcake",
+      tags: ["cupcakes", "caramel"],
       name: "Caramel-Frosted Cupcake",
       reviews: [],
       rating: null,
@@ -4539,6 +4805,7 @@ const products = {
     },
     {
       id: "red-velvet-cupcake",
+      tags: ["cupcakes", "red-velvet"],
       name: "Red Velvet Cupcake",
       reviews: [],
       rating: null,
@@ -4562,6 +4829,7 @@ const products = {
     },
     {
       id: "strawberry-ice-cream-sundae",
+      tags: ["frozen-treats", "strawberry"],
       name: "Strawberry Ice Cream Sundae",
       reviews: [],
       rating: null,
@@ -4585,6 +4853,7 @@ const products = {
     },
     {
       id: "pink-sprinkle-doughnut",
+      tags: ["doughnuts", "sprinkles"],
       name: "Pink Sprinkle Doughnut",
       reviews: [],
       rating: null,
@@ -4608,6 +4877,7 @@ const products = {
     },
     {
       id: "striped-iced-doughnut",
+      tags: ["doughnuts"],
       name: "Striped Iced Doughnut",
       reviews: [],
       rating: null,
@@ -4631,6 +4901,7 @@ const products = {
     },
     {
       id: "caramel-glazed-doughnuts",
+      tags: ["doughnuts", "caramel"],
       name: "Caramel-Glazed Doughnuts",
       reviews: [],
       rating: null,
@@ -4654,6 +4925,7 @@ const products = {
     },
     {
       id: "sprinkle-and-chocolate-doughnuts",
+      tags: ["doughnuts", "chocolate", "sprinkles"],
       name: "Sprinkle and Chocolate Doughnuts",
       reviews: [],
       rating: null,
@@ -4677,6 +4949,7 @@ const products = {
     },
     {
       id: "chocolate-drizzle-doughnuts",
+      tags: ["doughnuts", "chocolate"],
       name: "Chocolate Drizzle Doughnuts",
       reviews: [],
       rating: null,
@@ -4701,6 +4974,7 @@ const products = {
     },
     {
       id: "dark-chocolate-sprinkle-doughnut",
+      tags: ["doughnuts", "chocolate", "sprinkles"],
       name: "Dark Chocolate Sprinkle Doughnut",
       reviews: [],
       rating: null,
@@ -4724,6 +4998,7 @@ const products = {
     },
     {
       id: "chocolate-sprinkle-doughnut",
+      tags: ["doughnuts", "chocolate", "sprinkles"],
       name: "Chocolate Sprinkle Doughnut",
       reviews: [],
       rating: null,
@@ -4747,6 +5022,7 @@ const products = {
     },
     {
       id: "pink-glazed-doughnut",
+      tags: ["doughnuts"],
       name: "Pink-Glazed Doughnut",
       reviews: [],
       rating: null,
@@ -4770,6 +5046,7 @@ const products = {
     },
     {
       id: "stacked-sprinkle-doughnuts",
+      tags: ["doughnuts", "chocolate", "sprinkles"],
       name: "Stacked Sprinkle Doughnuts",
       reviews: [],
       rating: null,
@@ -4793,6 +5070,7 @@ const products = {
     },
     {
       id: "eggs",
+      tags: ["essentials"],
       name: "Eggs",
       reviews: [],
       rating: null,
@@ -4827,6 +5105,7 @@ const products = {
     },
     {
       id: "cookies-and-cream-cone",
+      tags: ["frozen-treats", "cookies-and-cream"],
       name: "Cookies and Cream Cone",
       reviews: [],
       rating: null,
@@ -4850,6 +5129,7 @@ const products = {
     },
     {
       id: "chocolate-vanilla-soft-serve-cone",
+      tags: ["frozen-treats", "chocolate", "vanilla"],
       name: "Chocolate and Vanilla Soft-Serve Cone",
       reviews: [],
       rating: null,
@@ -4873,6 +5153,7 @@ const products = {
     },
     {
       id: "berry-popsicle",
+      tags: ["frozen-treats", "berry"],
       name: "Berry Popsicle",
       reviews: [],
       rating: null,
@@ -4896,6 +5177,7 @@ const products = {
     },
     {
       id: "green-ice-cream-cup",
+      tags: ["frozen-treats"],
       name: "Green Ice Cream Cup",
       reviews: [],
       rating: null,
@@ -4919,6 +5201,7 @@ const products = {
     },
     {
       id: "chocolate-ice-cream-cone",
+      tags: ["frozen-treats", "chocolate"],
       name: "Chocolate Ice Cream Cone",
       reviews: [],
       rating: null,
@@ -4942,6 +5225,7 @@ const products = {
     },
     {
       id: "waffle-cone",
+      tags: ["frozen-treats"],
       name: "Waffle Cone",
       reviews: [],
       rating: null,
@@ -4965,6 +5249,7 @@ const products = {
     },
     {
       id: "strawberry-ice-cream-bar",
+      tags: ["frozen-treats", "strawberry"],
       name: "Strawberry Ice Cream Bar",
       reviews: [],
       rating: null,
@@ -4988,6 +5273,7 @@ const products = {
     },
     {
       id: "rainbow-sprinkle-ice-cream-bowl",
+      tags: ["frozen-treats", "sprinkles"],
       name: "Rainbow Sprinkle Ice Cream Bowl",
       reviews: [],
       rating: null,
@@ -5012,6 +5298,7 @@ const products = {
     },
     {
       id: "milk",
+      tags: ["essentials", "drinks"],
       name: "Milk",
       reviews: [],
       rating: null,
@@ -5042,6 +5329,7 @@ const products = {
     },
     {
       id: "coffee-with-whipped-cream",
+      tags: ["drinks", "coffee"],
       name: "Coffee with Whipped Cream",
       reviews: [],
       rating: null,

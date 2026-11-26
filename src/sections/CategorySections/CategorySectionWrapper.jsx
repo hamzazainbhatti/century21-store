@@ -2,7 +2,7 @@ import { ArrowUpRight } from "lucide-react";
 import { Link } from "react-router";
 
 export default function CategorySectionWrapper({
-  categoryName,
+  category,
   categoryDescription,
   children,
 }) {
@@ -19,12 +19,12 @@ export default function CategorySectionWrapper({
     <div className="grid grid-rows-[10vw_5vw_auto] text-[7vw] font-Poppins">
       <div className="flex flex-row justify-between">
         <div className="h-full font-extralight">
-          {categoryName.toUpperCase()}
+          {category.label.toUpperCase()}
         </div>
         <div className="h-full flex flex-col justify-center">
           <Link
             className="text-[0.3em] h-[1.45em] mr-[0.3em] gap-[0.2em] text-foreground border-b-[0.1em] flex flex-row"
-            to={`products/${categoryName}`}
+            to={category.to}
           >
             <p>{"View All"}</p>
             <ArrowUpRight

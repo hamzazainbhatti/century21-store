@@ -7,9 +7,8 @@ import products from "@/data/products";
 
 const menus = {
   category: {
-    basePath: "/products",
     cta: { name: "View all categories", to: "/products/categories" },
-    items: categories, // needs { slug, name } per item
+    items: categories,
   },
   discover: {
     basePath: "/discover",
@@ -21,6 +20,10 @@ const menus = {
     ],
   },
 };
+
+const categoryPaths = Object.fromEntries(
+  categories.map(({ id, to }) => [id, to]),
+);
 
 const allProducts = Object.entries(products).flatMap(([category, list]) =>
   list.map((product) => ({ ...product, category })),
@@ -34,11 +37,19 @@ const scrollListClass =
 
 const formatPrice = (value) => `$${value.toFixed(2)}`;
 
-function getMenuProducts(menuId, slug) {
+function getMenuItemKey(item) {
+  return item.id ?? item.slug;
+}
+
+function getMenuItemLabel(item) {
+  return item.label ?? item.name;
+}
+
+function getMenuProducts(menuId, itemKey) {
   if (menuId === "category") {
-    return allProducts.filter((product) => product.category === slug);
+    return allProducts.filter((product) => product.category === itemKey);
   }
-  if (slug === "sale") {
+  if (itemKey === "sale") {
     return allProducts.filter((product) => product.discountRate);
   }
   return allProducts;
@@ -49,7 +60,7 @@ function ProductCard({ product }) {
   return (
     <li>
       <Link
-        to={`/products/${category}/${id}`}
+        to={`${categoryPaths[category]}/${id}`}
         className={`flex flex-col gap-[0.4em] p-[0.3em] ${hoverClass}`}
       >
         <span className="font-medium">{name}</span>
@@ -70,14 +81,17 @@ export default function HeaderDropdown({
   pinnedMenuId,
   className = "",
 }) {
-  const [activeSlug, setActiveSlug] = useState(null);
+  const [activeItemKey, setActiveItemKey] = useState(null);
   const menu = menus[id];
   if (!menu) return null;
 
   const isOpen = (hoveredMenuId ?? pinnedMenuId) === id;
-  const currentSlug = activeSlug ?? menu.items[0]?.slug;
-  const currentItem = menu.items.find((item) => item.slug === currentSlug);
-  const menuProducts = getMenuProducts(id, currentSlug);
+  const currentItemKey =
+    activeItemKey ?? getMenuItemKey(menu.items[0] ?? {});
+  const currentItem = menu.items.find(
+    (item) => getMenuItemKey(item) === currentItemKey,
+  );
+  const menuProducts = getMenuProducts(id, currentItemKey);
 
   return (
     <div
@@ -98,21 +112,24 @@ export default function HeaderDropdown({
                 menu.cta ? "h-[80%]" : "flex-1"
               }`}
             >
-              {menu.items.map(({ slug, name }) => (
-                <li key={slug}>
-                  <button
-                    type="button"
-                    onMouseEnter={() => setActiveSlug(slug)}
-                    onFocus={() => setActiveSlug(slug)}
-                    onClick={() => setActiveSlug(slug)}
-                    className={`flex w-full items-center justify-between gap-[0.3em] p-[0.3em] text-left uppercase ${hoverClass} ${
-                      currentSlug === slug ? "bg-current/10" : ""
-                    }`}
-                  >
-                    {name}
-                  </button>
-                </li>
-              ))}
+              {menu.items.map((item) => {
+                const itemKey = getMenuItemKey(item);
+                return (
+                  <li key={itemKey}>
+                    <button
+                      type="button"
+                      onMouseEnter={() => setActiveItemKey(itemKey)}
+                      onFocus={() => setActiveItemKey(itemKey)}
+                      onClick={() => setActiveItemKey(itemKey)}
+                      className={`flex w-full items-center justify-between gap-[0.3em] p-[0.3em] text-left uppercase ${hoverClass} ${
+                        currentItemKey === itemKey ? "bg-current/10" : ""
+                      }`}
+                    >
+                      {getMenuItemLabel(item)}
+                    </button>
+                  </li>
+                );
+              })}
             </ul>
 
             {menu.cta && (
@@ -129,10 +146,15 @@ export default function HeaderDropdown({
           {/* Right, 3/4: products */}
           <div className="flex flex-col">
             <div className="flex flex-row justify-between text-[2em] p-[0.8em]">
-              <h2 className="uppercase">{currentItem?.name}</h2>
-              {currentSlug && (
+              <h2 className="uppercase">
+                {currentItem && getMenuItemLabel(currentItem)}
+              </h2>
+              {currentItem && (
                 <Link
-                  to={`${menu.basePath}/${currentSlug}`}
+                  to={
+                    currentItem.to ??
+                    `${menu.basePath}/${currentItemKey}`
+                  }
                   className="flex flex-row gap-[0.1em] text-[0.5em] underline"
                 >
                   View All

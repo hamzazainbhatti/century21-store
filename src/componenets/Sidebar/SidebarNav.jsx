@@ -114,16 +114,19 @@ export default function SidebarNav() {
                       <div className="pl-[0.5em] flex flex-col">
                         {navigation.items.map((navigationItem) => (
                           <Link
-                            key={navigationItem.slug}
+                            key={navigationItem.id ?? navigationItem.slug}
                             className="text-[0.5em] flex flex-row items-center gap-[0.5em]"
-                            to={`/products/${navigationItem.slug}`}
+                            to={
+                              navigationItem.to ??
+                              `/products/${navigationItem.slug}`
+                            }
                             onClick={() => dispatch(closeSidebar())}
                           >
                             <ArrowUpRight
                               className="size-[1em]"
                               strokeWidth={0.5}
                             />
-                            {navigationItem.name}
+                            {navigationItem.label ?? navigationItem.name}
                           </Link>
                         ))}
                       </div>

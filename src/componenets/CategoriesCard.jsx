@@ -8,16 +8,16 @@ export default function CategoriesCard({ category, className = "" }) {
   return (
     <div className={`@container h-full min-w-0 ${className}`}>
       <Link
-        to={`/products/${category.id}`}
+        to={category.to}
         className="group block h-full w-full min-w-0"
       >
         <Card className="flex h-full w-full flex-col items-center justify-between border-0 p-3 hover:bg-card-background/50">
           <p className="text-center font-semibold text-[11cqw]">
-            {category.name}
+            {category.label}
           </p>
 
           <img
-            src={category.image}
+            src={category.icon}
             alt=""
             className="min-h-0 w-full flex-1 object-contain transition-transform duration-300 group-hover:scale-110"
           />

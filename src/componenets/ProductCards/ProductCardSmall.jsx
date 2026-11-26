@@ -17,7 +17,7 @@ export default function ProductCardSmall({ product, category, className }) {
         "group text-[2.3cqw] font-normal font-Poppins text-footer-foreground w-[53cqw] h-[25cqh] m-[0.5em] bg-footer-background/50 backdrop-blur-2xl py-[0.5em] px-[0.7em]",
         className,
       )}
-      to={`products/${category}/${product.id}`}
+      to={`${category.to}/${product.id}`}
     >
       <div className="h-full w-full flex flex-col justify-between">
         <p className="line-clamp-1">{product.name.toUpperCase()}</p>

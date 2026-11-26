@@ -1,15 +1,16 @@
 import ProductCardLarge from "@/componenets/ProductCards/ProductCardLarge";
+import categories from "@/data/categories";
 import CategorySectionWrapper from "./CategorySectionWrapper";
 
 export default function HeadphonesSection() {
-  const categoryName = "headphones";
+  const category = categories.find(({ id }) => id === "headphones");
   return (
     <CategorySectionWrapper
-      categoryName={categoryName}
+      category={category}
       categoryDescription="Discover beautifully designed Headphones."
     >
       <ProductCardLarge
-        category={categoryName}
+        category={category}
         productID={"beats-on-ear"}
         colorID={"white"}
         imageIndex={0}

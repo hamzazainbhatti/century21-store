@@ -5,11 +5,11 @@ import categories from "@/data/categories";
 export default function Categories() {
   return (
     <div className="grid grid-cols-2 gap-1 pb-4">
-      {categories.map(({ name, slug, backdrop }) => (
+      {categories.map(({ id, to, label, backdrop }) => (
         <Link
-          key={slug}
-          to={`/products/${slug}`}
-          aria-label={`Shop ${name}`}
+          key={id}
+          to={to}
+          aria-label={`Shop ${label}`}
           className="block w-full"
         >
           <Card className="relative flex aspect-[2/1] w-full min-h-0 min-w-0 items-center justify-center overflow-hidden">
@@ -20,7 +20,7 @@ export default function Categories() {
             />
             <div className="absolute inset-0 flex items-center justify-center bg-black/40 text-white">
               <span className="text-[7vw] font-light">
-                {name.toUpperCase()}
+                {label.toUpperCase()}
               </span>
             </div>
           </Card>

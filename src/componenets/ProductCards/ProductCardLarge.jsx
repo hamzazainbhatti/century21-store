@@ -7,7 +7,7 @@ export default function ProductCardLarge({
   colorID,
   imageIndex,
 }) {
-  const product = products[category].find(
+  const product = products[category.id].find(
     (product) => product.id === productID,
   );
   const ProductImageURL = product.images.find(

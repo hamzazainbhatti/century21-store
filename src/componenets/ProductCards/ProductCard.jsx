@@ -1,11 +1,16 @@
 import Card from "@/componenets/ui/Card";
 import products from "@/data/products";
+import categories from "@/data/categories";
 import RatingStars from "@/componenets/ui/RatingStars";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router";
 import colors from "@/data/colors";
 import { twMerge } from "cn";
+
+const categoryPaths = Object.fromEntries(
+  categories.map(({ id, to }) => [id, to]),
+);
 
 export default function ProductCard({ className, category, productID }) {
   const product = products[category].find((product) => {
@@ -72,7 +77,7 @@ export default function ProductCard({ className, category, productID }) {
         className,
       )}
     >
-      <Link className="block" to={`/products/${category}/${product.id}`}>
+      <Link className="block" to={`${categoryPaths[category]}/${product.id}`}>
         <div
           className="relative w-full aspect-square bg-contain bg-center bg-no-repeat"
           style={{

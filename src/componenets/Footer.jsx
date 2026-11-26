@@ -3,9 +3,9 @@ import { FaGithub, FaInstagram, FaLinkedin, FaXTwitter } from "react-icons/fa6";
 import { ArrowUp } from "lucide-react";
 import categories from "@/data/categories";
 
-const shopLinks = categories.map(({ name, slug }) => ({
-  name,
-  to: `products/${slug}`,
+const shopLinks = categories.map(({ label, to }) => ({
+  name: label,
+  to,
 }));
 
 const discoveryLinks = [

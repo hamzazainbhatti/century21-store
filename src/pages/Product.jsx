@@ -1,4 +1,5 @@
 import products from "@/data/products";
+import categories from "@/data/categories";
 import RatingStars from "@/componenets/ui/RatingStars";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useState } from "react";
@@ -8,6 +9,7 @@ import { Link, useParams } from "react-router";
 export default function Product() {
   const params = useParams();
   const category = params.category;
+  const categoryDetails = categories.find(({ id }) => id === category);
 
   const product = products[params.category].find((product) => {
     return product.id === params.productId;
@@ -134,10 +136,10 @@ export default function Product() {
             <span className="text-foreground-supporting">/</span>
             {/* TODO: Make catagories page. */}
             <Link
-              to={`/products/${category}`}
+              to={categoryDetails.to}
               className="underline underline-offset-4 hover:text-foreground-supporting"
             >
-              {category.replaceAll("-", " ").toUpperCase()}
+              {categoryDetails.label.toUpperCase()}
             </Link>
             <span className="text-foreground-supporting">/</span>
             <span className="text-foreground-supporting">
