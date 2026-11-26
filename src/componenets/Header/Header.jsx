@@ -1,4 +1,14 @@
-import { Menu, Moon, Search, ShoppingBag, Sun, UserCircle } from "lucide-react";
+import {
+  BadgeDollarSign,
+  Menu,
+  Moon,
+  Search,
+  ShoppingBag,
+  Store,
+  Sun,
+  Tickets,
+  UserCircle,
+} from "lucide-react";
 import { Link, useLocation, useNavigate } from "react-router";
 
 import { useEffect, useRef, useState } from "react";
@@ -9,24 +19,112 @@ import { useDispatch, useSelector } from "react-redux";
 import { switchTheme } from "@/state/theme/themeSlice";
 import { openModal, setAuthType } from "@/state/modal/modalSlice";
 import { openSidebar } from "@/state/sidebar/sidebarSlice";
+import { twMerge } from "cn";
 
-const breakpointClass =
+const gridBreakpointClass =
   "grid grid-cols-[auto_1fr_auto] sm:grid-cols-[auto_auto_1fr_auto] lg:grid-cols-[auto_auto_1fr_auto_auto] xl:grid-cols-[auto_auto_1fr_auto_auto_auto]";
 const navItemClass =
-  "relative inline-flex items-center gap-[0.2em] text-[0.7em] font-medium tracking-[0.08em] transition-colors duration-200 hover:text-current/70";
+  "inline-flex items-center gap-[0.2em] text-[0.7em] font-medium tracking-[0.08em] transition-colors duration-200 hover:text-current/70";
 const underlineClass =
-  "after:absolute after:inset-x-1 after:bottom-1 after:h-[0.1em] after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-200 hover:after:scale-x-100 focus-visible:after:scale-x-100 motion-reduce:after:transition-none";
+  "after:absolute after:left-[0.15em] after:right-auto after:bottom-[0.1em] after:h-[0.1em] after:w-0 after:bg-current after:transition-[width] after:duration-200 hover:after:w-[calc(100%_-_0.3em)] focus-visible:after:w-[calc(100%_-_0.3em)] motion-reduce:after:transition-none";
 
-const dropdownMenus = [
-  { id: "category", label: "CATEGORIES" },
-  { id: "discover", label: "DISCOVER" },
+const navigationItems = [
+  {
+    id: "category",
+    label: "CATEGORIES",
+    to: "/categories",
+    type: "dropdown",
+  },
+  { id: "discover", label: "DISCOVER", to: "/discover", type: "dropdown" },
+  {
+    id: "store",
+    label: "STORE",
+    to: "/products",
+    type: "link",
+    icon: Store,
+  },
+
+  {
+    id: "offers",
+    label: "OFFERS",
+    to: "/offers",
+    type: "link",
+    icon: Tickets,
+  },
 ];
+
+const NavigationLink = ({ to, label, Icon }) => (
+  <Link to={to} className={`${navItemClass}`}>
+    <Icon size={"1.5em"} />
+    <p className={`relative ${underlineClass}`}>{label}</p>
+  </Link>
+);
+const NavigationDropdown = ({
+  id,
+  label,
+  handleDropdownKeyDown,
+  hoveredMenuId,
+  setHoveredMenuId,
+  pinnedMenuId,
+  setPinnedMenuId,
+  className,
+}) => {
+  const menuRef = useRef(null);
+
+  useEffect(() => {
+    if (pinnedMenuId !== id) return;
+
+    function closeOnOutsidePointerDown(event) {
+      if (menuRef.current?.contains(event.target)) return;
+      setPinnedMenuId(null);
+    }
+
+    document.addEventListener("pointerdown", closeOnOutsidePointerDown);
+    return () => {
+      document.removeEventListener("pointerdown", closeOnOutsidePointerDown);
+    };
+  }, [id, pinnedMenuId, setPinnedMenuId]);
+
+  return (
+    <div
+      className={`flex self-stretch gap-[0.8em] ${className}`}
+      onKeyDown={handleDropdownKeyDown}
+      ref={menuRef}
+    >
+      <HeaderDropdownButton
+        key={id}
+        className={
+          twMerge(
+            navItemClass,
+            pinnedMenuId === id ? "text-current/40 hover:text-current/40" : "",
+          ) + " cursor-pointer"
+        }
+        label={label}
+        isArrowRotated={hoveredMenuId === id || pinnedMenuId === id}
+        onMouseEnter={() => {
+          setHoveredMenuId(id);
+          setPinnedMenuId(null);
+        }}
+        onMouseLeave={() => setHoveredMenuId(null)}
+        onClick={() => {
+          setPinnedMenuId(id);
+        }}
+      >
+        <HeaderDropdown
+          id={id}
+          hoveredMenuId={hoveredMenuId}
+          pinnedMenuId={pinnedMenuId}
+          className={`${className}`}
+        />
+      </HeaderDropdownButton>
+    </div>
+  );
+};
 
 export default function Header({ ref: scrollContainerRef }) {
   const [darkHeader, setDarkHeader] = useState(false);
   const [hoveredMenuId, setHoveredMenuId] = useState(null);
   const [pinnedMenuId, setPinnedMenuId] = useState(null);
-  const menusRef = useRef(null);
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -40,23 +138,6 @@ export default function Header({ ref: scrollContainerRef }) {
     setPinnedMenuId(null);
   }
 
-  useEffect(() => {
-    if (pinnedMenuId === null) return;
-
-    function closeOnOutsidePointerDown(event) {
-      if (menusRef.current?.contains(event.target)) return;
-      setPinnedMenuId(null);
-    }
-
-    document.addEventListener("pointerdown", closeOnOutsidePointerDown);
-    return () => {
-      document.removeEventListener("pointerdown", closeOnOutsidePointerDown);
-    };
-  }, [pinnedMenuId]);
-
-  // Close any open dropdown once a navigation lands (View All, product cards,
-  // the CTA link). Runs after the click's own state updates, so it also wins
-  // over the button's onClick re-pinning the menu when the click bubbles up.
   useEffect(() => {
     setHoveredMenuId(null);
     setPinnedMenuId(null);
@@ -117,7 +198,7 @@ export default function Header({ ref: scrollContainerRef }) {
 
   return (
     <header
-      className={`relative z-30 @container-size ${headerBackground} ${headerForeground} h-36 w-full px-[0.8em] max-sm:px-[0.4em] ${breakpointClass} font-Poppins text-[1em] transition-colors duration-300`}
+      className={`relative z-30 @container-size ${headerBackground} ${headerForeground} h-36 w-full px-[0.8em] max-sm:px-[0.4em] ${gridBreakpointClass} font-Poppins text-[1em] transition-colors duration-300`}
     >
       <div
         className="flex flex-col justify-center px-[0.4em] md:hidden"
@@ -135,38 +216,32 @@ export default function Header({ ref: scrollContainerRef }) {
       </div>
 
       <nav className="px-[0.8em] gap-[0.8em] hidden md:flex flex-row items-center">
-        <div
-          className="flex self-stretch gap-[0.8em]"
-          onKeyDown={handleDropdownKeyDown}
-          ref={menusRef}
-        >
-          {dropdownMenus.map(({ id, label }) => (
-            <HeaderDropdownButton
-              key={id}
-              className={`${navItemClass} cursor-pointer`}
-              label={label}
-              isArrowRotated={hoveredMenuId === id || pinnedMenuId === id}
-              onMouseEnter={() => setHoveredMenuId(id)}
-              onMouseLeave={() => setHoveredMenuId(null)}
-              onClick={() => {
-                setPinnedMenuId(id);
-              }}
-            >
-              <HeaderDropdown
-                id={id}
+        {navigationItems.map((item) => {
+          if (item.type === "link")
+            return (
+              <NavigationLink
+                key={item.id}
+                id={item.id}
+                to={item.to}
+                label={item.label}
+                Icon={item.icon}
+              />
+            );
+          if (item.type === "dropdown")
+            return (
+              <NavigationDropdown
+                key={item.id}
+                label={item.label}
+                id={item.id}
+                handleDropdownKeyDown={handleDropdownKeyDown}
                 hoveredMenuId={hoveredMenuId}
+                setHoveredMenuId={setHoveredMenuId}
                 pinnedMenuId={pinnedMenuId}
+                setPinnedMenuId={setPinnedMenuId}
                 className={`${headerBackground} ${headerForeground}`}
               />
-            </HeaderDropdownButton>
-          ))}
-        </div>
-        <Link to="/products" className={`${navItemClass} ${underlineClass}`}>
-          STORE
-        </Link>
-        <Link to="/offers" className={`${navItemClass} ${underlineClass}`}>
-          OFFERS
-        </Link>
+            );
+        })}
       </nav>
 
       <div className="px-[0.4em] py-[0.8em]">
