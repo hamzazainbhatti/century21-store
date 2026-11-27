@@ -1,5 +1,5 @@
 {
-  "name": "acme-store",
+  "name": "century21-store",
   "description": "E-Commerce Shop made using React, Vite, React Router, React Redux, and TailwindCSS.",
   "private": true,
   "version": "0.0.1",
@@ -8,13 +8,13 @@
     "name": "Hamza Zain",
     "url": "https://github.com/hamzazainbhatti"
   },
-  "homepage": "https://github.com/hamzazainbhatti/acme-store#readme",
+  "homepage": "https://github.com/hamzazainbhatti/century21-store#readme",
   "bugs": {
-    "url": "https://github.com/hamzazainbhatti/acme-store/issues"
+    "url": "https://github.com/hamzazainbhatti/century21-store/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/hamzazainbhatti/acme-store.git"
+    "url": "git+https://github.com/hamzazainbhatti/century21-store.git"
   },
   "scripts": {
     "dev": "vite",

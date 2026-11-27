@@ -1,6 +1,6 @@
-# Shop by Hamza Zain - ACME
+# Shop by Hamza Zain - CENTURY21
 
-ACME - All-Purpose Company Making Everything.
+CENTURY21 - E-Commerce shop for 21st Century.
 Minimal E-Commerce React app powered by React, Vite and TailwindCSS.
 
 ## Development
