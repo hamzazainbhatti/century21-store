@@ -1,5 +1,4 @@
 import {
-  BadgeDollarSign,
   Menu,
   Moon,
   Search,
@@ -67,7 +66,6 @@ const NavigationDropdown = ({
   setHoveredMenuId,
   pinnedMenuId,
   setPinnedMenuId,
-  className,
 }) => {
   const menuRef = useRef(null);
 

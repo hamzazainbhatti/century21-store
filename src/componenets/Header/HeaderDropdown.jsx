@@ -21,9 +21,6 @@ const menus = {
   },
 };
 
-const hoverClass =
-  "transition-colors hover:bg-current/10 focus-visible:bg-current/10 focus-visible:outline-none";
-
 const scrollListClass =
   "scrollbar min-h-0 overflow-y-auto overscroll-contain [--scrollbar-track:transparent] [--scrollbar-thumb:currentColor]";
 
@@ -71,7 +68,7 @@ export default function HeaderDropdown({ id, hoveredMenuId, pinnedMenuId }) {
                       onMouseEnter={() => setActiveItemKey(itemKey)}
                       onFocus={() => setActiveItemKey(itemKey)}
                       onClick={() => setActiveItemKey(itemKey)}
-                      className={`flex w-full items-center justify-between gap-[0.3em] p-[0.3em] text-left uppercase ${hoverClass} ${
+                      className={`flex w-full items-center justify-between gap-[0.3em] p-[0.3em] text-left uppercase hover:bg-header-dropdown-foreground hover:text-header-dropdown-background transition-colors duration-300 ${
                         currentItemKey === itemKey ? "bg-current/10" : ""
                       }`}
                     >
@@ -121,12 +118,15 @@ export default function HeaderDropdown({ id, hoveredMenuId, pinnedMenuId }) {
                   <li key={tag} className="max-w-full">
                     <Link
                       to={`/products/${categoryTags.category}`}
-                      className={`flex flex-row gap-[1em] text-[1em] border-2 border-current/20 pl-[0.7em] pr-[0.5em] py-[0.4em]  tracking-[0.08em] bg-header-dropdown-foreground text-header-dropdown-background`}
+                      className={`flex flex-row text-[1em] border-2 border-current/20 pl-[0.7em] py-[0.4em] tracking-[0.08em] bg-header-dropdown-foreground text-header-dropdown-background hover:bg-header-dropdown-background hover:text-header-dropdown-foreground transition-colors duration-300`}
                     >
-                      <span className="font-medium">{tag}</span>
-                      <span className="text-current/70">
-                        {"(" + productIDs.length + ")"}
-                      </span>
+                      <span className="font-medium pr-[0.5em]">{tag}</span>
+
+                      {productIDs.length > 1 ? (
+                        <span className="text-current/70 pr-[0.5em]">
+                          {"(" + productIDs.length + ")"}
+                        </span>
+                      ) : null}
                     </Link>
                   </li>
                 ))}
