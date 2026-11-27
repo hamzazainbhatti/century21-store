@@ -87,7 +87,7 @@ const NavigationDropdown = ({
 
   return (
     <div
-      className={`flex self-stretch gap-[0.8em] ${className}`}
+      className={`flex self-stretch gap-[0.8em]`}
       onKeyDown={handleDropdownKeyDown}
       ref={menuRef}
     >
@@ -97,7 +97,7 @@ const NavigationDropdown = ({
           twMerge(
             navItemClass,
             pinnedMenuId === id ? "text-current/40 hover:text-current/40" : "",
-          ) + " cursor-pointer"
+          ) + "relative cursor-pointer"
         }
         label={label}
         isArrowRotated={hoveredMenuId === id || pinnedMenuId === id}
@@ -114,7 +114,6 @@ const NavigationDropdown = ({
           id={id}
           hoveredMenuId={hoveredMenuId}
           pinnedMenuId={pinnedMenuId}
-          className={`${className}`}
         />
       </HeaderDropdownButton>
     </div>

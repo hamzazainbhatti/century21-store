@@ -65,6 +65,9 @@
   --color-header-background: var(--header-background);
   --color-header-foreground: var(--header-foreground);
 
+  --color-header-dropdown-background: var(--header-dropdown-background);
+  --color-header-dropdown-foreground: var(--header-dropdown-foreground);
+
   --color-footer-background: var(--footer-background);
   --color-footer-foreground: var(--footer-foreground);
 
@@ -133,6 +136,9 @@ body {
 
   --header-background: var(--primary);
   --header-foreground: var(--secondary);
+
+  --header-dropdown-background: #e3e3e3;
+  --header-dropdown-foreground: #111111;
 
   --footer-background: #e3e3e3;
   --footer-foreground: #111111;
