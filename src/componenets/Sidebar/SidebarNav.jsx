@@ -10,11 +10,10 @@ const navigations = [
   { name: "STORE", to: "/" },
   { name: "CATEGORIES", to: "/", items: categories },
   {
-    name: "DISCOVER",
+    name: "MORE",
     to: "/",
     items: [
-      { slug: "new", name: "New arrivals" },
-      { slug: "sale", name: "On sale" },
+      { slug: "sales", name: "Sale" },
       { slug: "best-selling", name: "Best selling" },
       { slug: "fullstars", name: "5-star reviews" },
     ],

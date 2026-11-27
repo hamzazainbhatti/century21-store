@@ -1,11 +1,14 @@
 import {
+  BadgePercent,
   Menu,
   Moon,
   Search,
   ShoppingBag,
+  Star,
   Store,
   Sun,
   Tickets,
+  TrendingUp,
   UserCircle,
 } from "lucide-react";
 import { Link, useLocation, useNavigate } from "react-router";
@@ -27,33 +30,8 @@ const navItemClass =
 const underlineClass =
   "after:absolute after:left-[0.15em] after:right-auto after:bottom-[0.1em] after:h-[0.1em] after:w-0 after:bg-current after:transition-[width] after:duration-200 hover:after:w-[calc(100%_-_0.3em)] focus-visible:after:w-[calc(100%_-_0.3em)] motion-reduce:after:transition-none";
 
-const navigationItems = [
-  {
-    id: "category",
-    label: "CATEGORIES",
-    to: "/categories",
-    type: "dropdown",
-  },
-  { id: "discover", label: "DISCOVER", to: "/discover", type: "dropdown" },
-  {
-    id: "store",
-    label: "STORE",
-    to: "/products",
-    type: "link",
-    icon: Store,
-  },
-
-  {
-    id: "offers",
-    label: "OFFERS",
-    to: "/offers",
-    type: "link",
-    icon: Tickets,
-  },
-];
-
-const NavigationLink = ({ to, label, Icon }) => (
-  <Link to={to} className={`${navItemClass}`}>
+const NavigationLink = ({ to, label, Icon, className }) => (
+  <Link to={to} className={twMerge(navItemClass, className)}>
     <Icon size={"1.5em"} />
     <p className={`relative ${underlineClass}`}>{label}</p>
   </Link>
@@ -66,6 +44,7 @@ const NavigationDropdown = ({
   setHoveredMenuId,
   pinnedMenuId,
   setPinnedMenuId,
+  className,
 }) => {
   const menuRef = useRef(null);
 
@@ -85,7 +64,7 @@ const NavigationDropdown = ({
 
   return (
     <div
-      className={`flex self-stretch gap-[0.8em]`}
+      className={twMerge("flex self-stretch gap-[0.8em]", className)}
       onKeyDown={handleDropdownKeyDown}
       ref={menuRef}
     >
@@ -213,32 +192,46 @@ export default function Header({ ref: scrollContainerRef }) {
       </div>
 
       <nav className="px-[0.8em] gap-[0.8em] hidden md:flex flex-row items-center">
-        {navigationItems.map((item) => {
-          if (item.type === "link")
-            return (
-              <NavigationLink
-                key={item.id}
-                id={item.id}
-                to={item.to}
-                label={item.label}
-                Icon={item.icon}
-              />
-            );
-          if (item.type === "dropdown")
-            return (
-              <NavigationDropdown
-                key={item.id}
-                label={item.label}
-                id={item.id}
-                handleDropdownKeyDown={handleDropdownKeyDown}
-                hoveredMenuId={hoveredMenuId}
-                setHoveredMenuId={setHoveredMenuId}
-                pinnedMenuId={pinnedMenuId}
-                setPinnedMenuId={setPinnedMenuId}
-                className={`${headerBackground} ${headerForeground}`}
-              />
-            );
-        })}
+        <NavigationDropdown
+          id="category"
+          label="CATEGORIES"
+          handleDropdownKeyDown={handleDropdownKeyDown}
+          hoveredMenuId={hoveredMenuId}
+          setHoveredMenuId={setHoveredMenuId}
+          pinnedMenuId={pinnedMenuId}
+          setPinnedMenuId={setPinnedMenuId}
+          className=""
+        />
+        <NavigationLink to="/products" label="STORE" Icon={Store} />
+        <NavigationLink to="/offers" label="OFFERS" Icon={Tickets} />
+        <NavigationLink
+          to="/best-selling"
+          label="SALES"
+          Icon={BadgePercent}
+          className="hidden xl:flex"
+        />
+        <NavigationLink
+          to="/best-selling"
+          label="BEST SELLING"
+          Icon={TrendingUp}
+          className="hidden xl:flex"
+        />
+        <NavigationLink
+          to="/fullstars"
+          label="5-STAR REVIEWS"
+          Icon={Star}
+          className="hidden xl:flex"
+        />
+        <NavigationDropdown
+          id="more"
+          label="MORE..."
+          handleDropdownKeyDown={handleDropdownKeyDown}
+          hoveredMenuId={hoveredMenuId}
+          setHoveredMenuId={setHoveredMenuId}
+          pinnedMenuId={pinnedMenuId}
+          setPinnedMenuId={setPinnedMenuId}
+          className="flex xl:hidden"
+        />
       </nav>
 
       <div className="px-[0.4em] py-[0.8em]">

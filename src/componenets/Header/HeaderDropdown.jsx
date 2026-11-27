@@ -10,11 +10,10 @@ const menus = {
     cta: { name: "View all categories", to: "/products/categories" },
     items: categories,
   },
-  discover: {
-    basePath: "/discover",
+  more: {
+    basePath: null,
     items: [
-      { id: "new", label: "New arrivals" },
-      { id: "sale", label: "On sale" },
+      { id: "sales", label: "Sales" },
       { id: "best-selling", label: "Best selling" },
       { id: "fullstars", label: "5-star reviews" },
     ],
