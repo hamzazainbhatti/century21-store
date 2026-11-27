@@ -53,9 +53,9 @@ export default function HeaderDropdown({ id, hoveredMenuId, pinnedMenuId }) {
           className={`grid h-[calc(100vh-300px)] grid-cols-[1fr_3fr] grid-rows-1`}
         >
           {/* Left, 1/4: links, cta */}
-          <div className="flex min-h-0 flex-col items-start justify-between border-r border-current/20 pt-[1em] pl-[1em]">
+          <div className="flex min-h-0 flex-col items-start justify-between border-r border-current/20 pt-[0.5em] pl-[0.5em]">
             <ul
-              className={`${scrollListClass} flex w-full flex-col gap-[0.4em] pr-[1em] text-[0.9em] [scrollbar-gutter:stable]! ${
+              className={`${scrollListClass} flex w-full flex-col gap-[0.4em] pr-[0.35em] text-[0.9em] [scrollbar-gutter:stable]! ${
                 menu.cta ? "h-[85%]" : "flex-1"
               }`}
             >
@@ -68,11 +68,19 @@ export default function HeaderDropdown({ id, hoveredMenuId, pinnedMenuId }) {
                       onMouseEnter={() => setActiveItemKey(itemKey)}
                       onFocus={() => setActiveItemKey(itemKey)}
                       onClick={() => setActiveItemKey(itemKey)}
-                      className={`flex w-full items-center justify-between gap-[0.3em] p-[0.3em] text-left uppercase hover:bg-header-dropdown-foreground hover:text-header-dropdown-background transition-colors duration-300 ${
+                      className={`flex w-full items-center justify-between gap-[0.3em] h-[3em] py-[0.75em] px-[1em] text-left uppercase hover:bg-header-dropdown-foreground hover:text-header-dropdown-background transition-colors duration-300 ${
                         currentItemKey === itemKey ? "bg-current/10" : ""
                       }`}
                     >
                       {item.label}
+                      {item.icon && (
+                        <img
+                          src={item.icon}
+                          alt={item.label}
+                          className="h-full w-auto aspect-square"
+                          size="1.2em"
+                        />
+                      )}
                     </button>
                   </li>
                 );
