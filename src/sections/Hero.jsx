@@ -4,7 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 export default function Hero() {
   return (
     <section
-      className="relative flex h-[calc(100dvh-(2vw+80px))] flex-row justify-end bg-cover bg-bottom bg-no-repeat"
+      className="relative flex h-[calc(100dvh-(50rem+4rem))] flex-row justify-end bg-cover bg-bottom bg-no-repeat"
       style={{
         backgroundImage:
           'url("/assets/backdrops/retail-grocery-shopping-delivery-concept-handsome-courier-black-apron-handing-box-with-g.jpg")',

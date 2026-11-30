@@ -264,7 +264,7 @@ export default function Header({ ref: scrollContainerRef }) {
           <button className="p-[0.35em] hover:bg-current/20 rounded-full">
             <ShoppingBag className="h-full w-auto aspect-square cursor-pointer" />
           </button>
-          <button className="p-[0.35em] hover:bg-current/20 rounded-full">
+          {/* <button className="p-[0.35em] hover:bg-current/20 rounded-full">
             {appDarkMode ? (
               <Moon
                 className="h-full w-auto aspect-square flex max-sm:hidden cursor-pointer"
@@ -276,7 +276,7 @@ export default function Header({ ref: scrollContainerRef }) {
                 onClick={() => dispatch(switchTheme())}
               />
             )}
-          </button>
+          </button> */}
           <button className="hidden max-lg:flex p-[0.35em] hover:bg-current/20 rounded-full">
             <UserCircle
               className="h-full w-auto aspect-square cursor-pointer"

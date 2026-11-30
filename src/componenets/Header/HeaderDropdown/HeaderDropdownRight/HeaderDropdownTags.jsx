@@ -4,11 +4,10 @@ import { getTagsByCategory, tagNames } from "@/data/tags";
 export default function HeaderDropdownTags({
   menu,
   currentItem,
-  currentItemKey,
 }) {
   const categoryTags =
     menu.id === "category" && currentItem
-      ? getTagsByCategory(currentItemKey)
+      ? getTagsByCategory(currentItem.id)
       : null;
   const categoryTagEntries = categoryTags
     ? tagNames
