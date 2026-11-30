@@ -1,3 +1,5 @@
+import products from "./products";
+
 const categories = [
   {
     id: "vegetables",
@@ -5,6 +7,7 @@ const categories = [
     label: "Vegetables",
     icon: "/assets/category-icons/pngs/IconForVegetables.png",
     backdrop: "/assets/category-backdrops/vegetables.webp",
+    products: products.vegetables,
   },
   {
     id: "tools",
@@ -12,6 +15,7 @@ const categories = [
     label: "Tools",
     icon: "/assets/category-icons/pngs/IconForTools.png",
     backdrop: "/assets/category-backdrops/tools.webp",
+    products: products.tools,
   },
   {
     id: "toys",
@@ -19,6 +23,7 @@ const categories = [
     label: "Toys",
     icon: "/assets/category-icons/pngs/IconForToys.png",
     backdrop: "/assets/category-backdrops/toys.webp",
+    products: products.toys,
   },
   {
     id: "shirts",
@@ -26,6 +31,7 @@ const categories = [
     label: "Shirts",
     icon: "/assets/category-icons/pngs/IconForShirts.png",
     backdrop: "/assets/category-backdrops/shirts.webp",
+    products: products.shirts,
   },
   {
     id: "keychains",
@@ -33,6 +39,7 @@ const categories = [
     label: "Keychains",
     icon: "/assets/category-icons/pngs/IconForKeychains.png",
     backdrop: "/assets/category-backdrops/keychains.webp",
+    products: products.keychains,
   },
   {
     id: "jewelry",
@@ -40,6 +47,7 @@ const categories = [
     label: "Jewelry",
     icon: "/assets/category-icons/pngs/IconForJewelry.png",
     backdrop: "/assets/category-backdrops/jewelry.webp",
+    products: products.jewelry,
   },
   {
     id: "fruits",
@@ -47,6 +55,7 @@ const categories = [
     label: "Fruits",
     icon: "/assets/category-icons/pngs/IconForFruits.png",
     backdrop: "/assets/category-backdrops/fruits.webp",
+    products: products.fruits,
   },
   {
     id: "dairy",
@@ -54,6 +63,7 @@ const categories = [
     label: "Dairy",
     icon: "/assets/category-icons/pngs/IconForDairy.png",
     backdrop: "/assets/category-backdrops/dairy.webp",
+    products: products.dairy,
   },
   {
     id: "headphones",
@@ -61,6 +71,7 @@ const categories = [
     label: "Headphones",
     icon: "/assets/category-icons/pngs/IconForHeadphones.png",
     backdrop: "/assets/category-backdrops/headphones.webp",
+    products: products.headphones,
   },
   {
     id: "sneakers",
@@ -68,6 +79,7 @@ const categories = [
     label: "Sneakers",
     icon: "/assets/category-icons/pngs/IconForSneakers.png",
     backdrop: "/assets/category-backdrops/sneakers.webp",
+    products: products.sneakers,
   },
 ];
 

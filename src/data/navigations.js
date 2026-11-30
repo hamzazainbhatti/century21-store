@@ -1,4 +1,4 @@
-import { BadgePercent, Star, Store, Tickets, TrendingUp } from "lucide-react";
+import { Percent, Star, Store, Tickets, TrendingUp } from "lucide-react";
 
 const navigations = [
   { id: "store", to: "/products", label: "STORE", Icon: Store },
@@ -7,7 +7,7 @@ const navigations = [
     id: "sales",
     to: "/sales",
     label: "SALES",
-    Icon: BadgePercent,
+    Icon: Percent,
   },
   {
     id: "best-selling",

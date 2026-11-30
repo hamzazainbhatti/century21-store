@@ -1,5 +1,5 @@
 import {
-  BadgePercent,
+  Percent,
   Menu,
   Moon,
   Search,
@@ -11,11 +11,12 @@ import {
   TrendingUp,
   UserCircle,
 } from "lucide-react";
-import { Link, useLocation, useNavigate } from "react-router";
+import { Link, useLocation } from "react-router";
 
 import { useEffect, useRef, useState } from "react";
-import HeaderDropdownButton from "./HeaderDropdownButton";
-import HeaderDropdown from "./HeaderDropdown";
+import HeaderDropdownButton from "./HeaderDropdown/HeaderDropdownButton";
+import HeaderDropdown from "./HeaderDropdown/HeaderDropdown";
+import categories from "@/data/categories";
 
 import { useDispatch, useSelector } from "react-redux";
 import { switchTheme } from "@/state/theme/themeSlice";
@@ -31,14 +32,33 @@ const underlineClass =
   "after:absolute after:left-[0.15em] after:right-auto after:bottom-[0.1em] after:h-[0.1em] after:w-0 after:bg-current after:transition-[width] after:duration-200 hover:after:w-[calc(100%_-_0.3em)] focus-visible:after:w-[calc(100%_-_0.3em)] motion-reduce:after:transition-none";
 
 const NavigationLink = ({ to, label, Icon, className }) => (
-  <Link to={to} className={twMerge(navItemClass, className)}>
+  <Link to={to} className={twMerge(navItemClass, className, "gap-[0.5em]")}>
     <Icon size={"1.5em"} />
     <p className={`relative ${underlineClass}`}>{label}</p>
   </Link>
 );
+
+const dropdownMenus = {
+  categories: {
+    id: "category",
+    label: "CATEGORIES",
+    items: categories,
+    cta: { name: "View all categories", to: "/products/categories" },
+  },
+  more: {
+    id: "more",
+    label: "MORE...",
+    items: [
+      { id: "sales", label: "Sales" },
+      { id: "best-selling", label: "Best selling" },
+      { id: "fullstars", label: "5-star reviews" },
+    ],
+    cta: null,
+  },
+};
+
 const NavigationDropdown = ({
-  id,
-  label,
+  menu,
   handleDropdownKeyDown,
   hoveredMenuId,
   setHoveredMenuId,
@@ -46,6 +66,7 @@ const NavigationDropdown = ({
   setPinnedMenuId,
   className,
 }) => {
+  const id = menu.id;
   const menuRef = useRef(null);
 
   useEffect(() => {
@@ -74,9 +95,9 @@ const NavigationDropdown = ({
           twMerge(
             navItemClass,
             pinnedMenuId === id ? "text-current/40 hover:text-current/40" : "",
-          ) + "relative cursor-pointer"
+          ) + "cursor-pointer"
         }
-        label={label}
+        label={menu.label}
         isArrowRotated={hoveredMenuId === id || pinnedMenuId === id}
         onMouseEnter={() => {
           setHoveredMenuId(id);
@@ -88,7 +109,7 @@ const NavigationDropdown = ({
         }}
       >
         <HeaderDropdown
-          id={id}
+          menu={menu}
           hoveredMenuId={hoveredMenuId}
           pinnedMenuId={pinnedMenuId}
         />
@@ -102,7 +123,6 @@ export default function Header({ ref: scrollContainerRef }) {
   const [hoveredMenuId, setHoveredMenuId] = useState(null);
   const [pinnedMenuId, setPinnedMenuId] = useState(null);
   const location = useLocation();
-  const navigate = useNavigate();
 
   const appDarkMode = useSelector((state) => state.theme.isDark);
   const dispatch = useDispatch();
@@ -134,16 +154,6 @@ export default function Header({ ref: scrollContainerRef }) {
     };
   }, [scrollContainerRef]);
 
-  function scrollToContact() {
-    if (location.pathname === "/") {
-      document
-        .getElementById("contact")
-        ?.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    } else {
-      navigate("/#contact");
-    }
-  }
-
   const headerBackground = darkHeader
     ? "bg-header-foreground"
     : "bg-header-background";
@@ -151,6 +161,10 @@ export default function Header({ ref: scrollContainerRef }) {
   const headerForeground = darkHeader
     ? "text-header-background"
     : "text-header-foreground";
+
+  const headerBorder = darkHeader
+    ? "border-header-background"
+    : "border-header-foreground";
 
   const inverseControlBackground = darkHeader
     ? "bg-header-background"
@@ -169,8 +183,8 @@ export default function Header({ ref: scrollContainerRef }) {
     : "hover:bg-header-foreground transition-color duration-300";
 
   const doubleInverseControlHover = darkHeader
-    ? "hover:text-header-background hover:bg-header-foreground  transition-color duration-300"
-    : "hover:text-header-foreground hover:bg-header-background  transition-color duration-300";
+    ? "hover:text-header-background hover:bg-header-foreground transition-color duration-300"
+    : "hover:text-header-foreground hover:bg-header-background transition-color duration-300";
 
   return (
     <header
@@ -191,10 +205,9 @@ export default function Header({ ref: scrollContainerRef }) {
         </button>
       </div>
 
-      <nav className="px-[0.8em] gap-[0.8em] hidden md:flex flex-row items-center">
+      <nav className="px-[0.8em] gap-[1em] hidden md:flex flex-row items-center">
         <NavigationDropdown
-          id="category"
-          label="CATEGORIES"
+          menu={dropdownMenus.categories}
           handleDropdownKeyDown={handleDropdownKeyDown}
           hoveredMenuId={hoveredMenuId}
           setHoveredMenuId={setHoveredMenuId}
@@ -207,7 +220,7 @@ export default function Header({ ref: scrollContainerRef }) {
         <NavigationLink
           to="/best-selling"
           label="SALES"
-          Icon={BadgePercent}
+          Icon={Percent}
           className="hidden xl:flex"
         />
         <NavigationLink
@@ -223,8 +236,7 @@ export default function Header({ ref: scrollContainerRef }) {
           className="hidden xl:flex"
         />
         <NavigationDropdown
-          id="more"
-          label="MORE..."
+          menu={dropdownMenus.more}
           handleDropdownKeyDown={handleDropdownKeyDown}
           hoveredMenuId={hoveredMenuId}
           setHoveredMenuId={setHoveredMenuId}
@@ -234,7 +246,7 @@ export default function Header({ ref: scrollContainerRef }) {
         />
       </nav>
 
-      <div className="px-[0.4em] py-[0.8em]">
+      <div className="px-[0.4em] py-[1em]">
         <div
           className={`w-full h-full flex flex-row gap-[0.2em] px-[0.2em] rounded-[0.3em] bg-[color-mix(in_srgb,var(--bg)_30%,transparent)]`}
           style={{ "--bg": `var(--${inverseControlBackground.slice(3)})` }}
@@ -247,18 +259,38 @@ export default function Header({ ref: scrollContainerRef }) {
           />
         </div>
       </div>
-      <div className="h-full flex flex-row max-lg:hidden justify-center px-[0.4em] py-[1em] gap-[0.4em] font-medium">
+      <div className="flex flex-col justify-center py-[1.2em] pl-[0.2em]">
+        <div className="flex flex-row h-full gap-[0.1em]">
+          <button className="p-[0.35em] hover:bg-current/20 rounded-full">
+            <ShoppingBag className="h-full w-auto aspect-square cursor-pointer" />
+          </button>
+          <button className="p-[0.35em] hover:bg-current/20 rounded-full">
+            {appDarkMode ? (
+              <Moon
+                className="h-full w-auto aspect-square flex max-sm:hidden cursor-pointer"
+                onClick={() => dispatch(switchTheme())}
+              />
+            ) : (
+              <Sun
+                className="h-full w-auto aspect-square flex max-sm:hidden cursor-pointer"
+                onClick={() => dispatch(switchTheme())}
+              />
+            )}
+          </button>
+          <button className="hidden max-lg:flex p-[0.35em] hover:bg-current/20 rounded-full">
+            <UserCircle
+              className="h-full w-auto aspect-square cursor-pointer"
+              onClick={() => {
+                dispatch(openModal("auth"));
+                dispatch(setAuthType("login"));
+              }}
+            />
+          </button>
+        </div>
+      </div>
+      <div className="h-full flex flex-row max-lg:hidden justify-center px-[0.6em] py-[1.2em] gap-[0.8em] font-medium">
         <button
-          className={`flex flex-col justify-center px-[1em] rounded-[0.5em] ${inverseControlBackgroundHover} ${inverseControlForegroundHover} cursor-pointer`}
-          onClick={() => {
-            dispatch(openModal("auth"));
-            dispatch(setAuthType("signin"));
-          }}
-        >
-          <p className="text-[0.9em]">SIGN IN</p>
-        </button>
-        <button
-          className={`flex flex-col justify-center border-2 px-[1em] rounded-[0.5em] ${inverseControlBackgroundHover} ${inverseControlForegroundHover} cursor-pointer`}
+          className={`flex flex-col justify-center px-[1em] rounded-[0.5em] border-2 ${headerBorder} cursor-pointer ${inverseControlBackground} ${inverseControlForeground} ${doubleInverseControlHover}`}
           onClick={() => {
             dispatch(openModal("auth"));
             dispatch(setAuthType("signup"));
@@ -266,38 +298,14 @@ export default function Header({ ref: scrollContainerRef }) {
         >
           <p className="text-[0.9em]">SIGN UP</p>
         </button>
-      </div>
-      <div className="flex flex-col justify-center">
-        <div className="flex flex-row gap-[0.8em] px-[0.4em]">
-          <ShoppingBag className="size-[1.2em] cursor-pointer" />
-          <button>
-            {appDarkMode ? (
-              <Moon
-                className="size-[1.2em] flex max-sm:hidden cursor-pointer"
-                onClick={() => dispatch(switchTheme())}
-              />
-            ) : (
-              <Sun
-                className="size-[1.2em] flex max-sm:hidden cursor-pointer"
-                onClick={() => dispatch(switchTheme())}
-              />
-            )}
-          </button>
-          <UserCircle
-            className="size-[1.2em] hidden max-lg:flex cursor-pointer"
-            onClick={() => {
-              dispatch(openModal("auth"));
-              dispatch(setAuthType("signin"));
-            }}
-          />
-        </div>
-      </div>
-      <div className="h-full hidden flex-row xl:flex justify-center px-[0.6em] py-[0.8em] gap-[0.6em]">
         <button
-          className={`flex flex-col justify-center px-[4em] rounded-[0.5em] text-[0.7em] font-medium border-2 ${inverseControlBackground} ${inverseControlForeground} ${doubleInverseControlHover} cursor-pointer`}
-          onClick={() => scrollToContact()}
+          className={`flex flex-col justify-center px-[1em] rounded-[0.5em] border-2 ${headerBorder} ${inverseControlBackgroundHover} ${inverseControlForegroundHover} cursor-pointer`}
+          onClick={() => {
+            dispatch(openModal("auth"));
+            dispatch(setAuthType("login"));
+          }}
         >
-          CONTACT US
+          <p className="text-[0.9em]">LOGIN</p>
         </button>
       </div>
     </header>

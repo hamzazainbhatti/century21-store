@@ -118,13 +118,19 @@ body {
   --starlite-yellow: #eeff00;
   --banana-yellow: #ffd335;
 
+  --spaceship-white: #e3e3e3;
+  --spaceship-gray: #191919;
+
+  --deep-cyan: #012f36;
+  --deep-spaceship-white: #d3d3d3;
+
   /*  
       If Primery is Bright, Accent = Secondry
       If Primary is Dark, Accent = Primary
   */
 
-  --primary: var(--banana-yellow);
-  --secondary: var(--charcoal-black);
+  --primary: var(--deep-cyan);
+  --secondary: var(--deep-spaceship-white);
   --accent: var(--charcoal-black);
 
   --background: #ffffff;
@@ -137,8 +143,8 @@ body {
   --header-background: var(--primary);
   --header-foreground: var(--secondary);
 
-  --header-dropdown-background: #e3e3e3;
-  --header-dropdown-foreground: #111111;
+  --header-dropdown-background: var(--deep-spaceship-white);
+  --header-dropdown-foreground: var(--deep-cyan);
 
   --footer-background: #e3e3e3;
   --footer-foreground: #111111;

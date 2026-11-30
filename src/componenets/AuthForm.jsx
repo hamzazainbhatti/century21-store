@@ -9,10 +9,10 @@ export default function AuthForm() {
 
   return (
     <>
-      {authType === "signin" ? (
+      {authType === "login" ? (
         <div className="flex flex-col px-[1em] pb-[2em] gap-[1em] w-[20em]">
           <h1 className="flex flex-row justify-center w-full text-[2em]">
-            Sign In
+            Login
           </h1>
           <form action="" className=" text-[0.6em] flex flex-col gap-[1em]">
             <div className="flex flex-row border-2 border-current">
@@ -49,7 +49,7 @@ export default function AuthForm() {
                 type="submit"
                 className="w-[40%] bg-primary text-secondary text-[1em] p-[0.5em]"
               >
-                SIGN IN
+                LOGIN
               </button>
               <p>
                 Don't have an Account?{" "}
@@ -144,9 +144,9 @@ export default function AuthForm() {
                 <button
                   type="button"
                   className="text-current/70 underline hover:text-current cursor-pointer"
-                  onClick={() => setAuthType("signin")}
+                  onClick={() => setAuthType("login")}
                 >
-                  Sign In
+                  Login
                 </button>
               </p>
             </div>

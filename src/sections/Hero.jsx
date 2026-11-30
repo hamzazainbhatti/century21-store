@@ -6,7 +6,8 @@ export default function Hero() {
     <section
       className="relative flex h-[calc(100dvh-(2vw+80px))] flex-row justify-end bg-cover bg-bottom bg-no-repeat"
       style={{
-        backgroundImage: 'url("/assets/backdrops/pexels-shvetsa-3962292.jpg")',
+        backgroundImage:
+          'url("/assets/backdrops/retail-grocery-shopping-delivery-concept-handsome-courier-black-apron-handing-box-with-g.jpg")',
         backgroundPosition: "bottom",
       }}
     >
