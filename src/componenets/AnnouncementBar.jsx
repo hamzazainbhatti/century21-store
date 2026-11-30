@@ -1,3 +1,4 @@
+import { ChevronDown, PhoneCall } from "lucide-react";
 import { CiFaceSmile } from "react-icons/ci";
 import { Link } from "react-router";
 
@@ -29,6 +30,17 @@ export default function AnnouncementBar({
 }) {
   return (
     <div className="flex flex-row h-14">
+      <div className="h-full border-2 border-header-background/20 bg-black/20">
+        <div className="h-full text-[0.7em] text-header-background/60 flex flex-row justify-between items-center divide-x-2 divide-header-background/20">
+          <Link className="h-full w-170 flex flex-row justify-between items-center hover:text-header-background/90 pr-[0.8em] pl-[0.4em]">
+            <PhoneCall className="h-[80%] w-auto aspect-square" />
+            <p className="flex flex-row items-center gap-[0.4em]">
+              We are available 24/7, Need help?
+            </p>
+            <b className="flex items-center">+965 505 631288</b>
+          </Link>
+        </div>
+      </div>
       <div className="overflow-hidden bg-announcement-background">
         <style>{`
         @keyframes slideLeft {
@@ -45,7 +57,7 @@ export default function AnnouncementBar({
           <Announcement message={message} />
         </div>
       </div>
-      <div className="h-full border-2 border-header-background/20 bg-black/20">
+      <div className="h-full border-2 border-header-background/20 bg-black/20 flex flex-row">
         <div className="h-full text-[0.7em] text-header-background/60 flex flex-row justify-between items-center divide-x-2 divide-header-background/20">
           <Link className="w-50 flex justify-center hover:text-header-background/90">
             <p className="">About Us</p>
@@ -60,6 +72,18 @@ export default function AnnouncementBar({
             <p>My Account</p>
           </Link>
         </div>
+        <button
+          type="button"
+          className="h-full w-48 border-l-2 border-header-background/20 text-[0.9em] cursor-pointer"
+        >
+          <div className="h-full flex flex-row-reverse items-center gap-[0.4em] bg-header-dropdown-foreground px-[0.4em] text-header-dropdown-background">
+            <ChevronDown className="size-[1em]" />
+            <div className="h-full flex flex-row items-center gap-[0.2em]">
+              <p className="text-[0.8em]">PK</p>
+              <p>Urdu</p>
+            </div>
+          </div>
+        </button>
       </div>
     </div>
   );
