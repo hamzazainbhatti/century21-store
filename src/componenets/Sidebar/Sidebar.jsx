@@ -21,14 +21,20 @@ export default function Sidebar({ isOpen }) {
     (sidebarType === "nav" &&
       "justify-self-start translate-x-[0] starting:translate-x-[-100vh] opacity-100 starting:opacity-0 data-[state=closed]:opacity-0 data-[state=closed]:translate-x-[-100vh]") ||
     (sidebarType === "cart" &&
-      "justify-self-end starting:translate-x-[100vh] opacity-100 starting:opacity-0");
+      "justify-self-end w-full md:w-[36em] starting:translate-x-[100vh] opacity-100 starting:opacity-0 data-[state=closed]:opacity-0 data-[state=closed]:translate-x-[100vh]");
+
+  const xPlacementStyles =
+    (sidebarType === "nav" && "justify-end") ||
+    (sidebarType === "cart" && "justify-start");
 
   return (
     <div
       data-state={state}
-      className={`${placementStyles} flex flex-col bg-footer-background text-footer-foreground font-Poppins font-thin border-r border-footer-foreground/20 transition-all duration-300 ease-in-out`}
+      className={`${placementStyles} flex flex-col bg-footer-background text-footer-foreground font-Poppins font-thin border-x border-footer-foreground/20 transition-all duration-300 ease-in-out`}
     >
-      <div className="flex flex-row justify-end border-b border-footer-foreground/20 p-[1em]">
+      <div
+        className={`flex flex-row ${xPlacementStyles} border-b border-footer-foreground/20 p-[1em]`}
+      >
         <button
           className="hover:text-current/20 cursor-pointer"
           onClick={() => dispatch(closeSidebar())}
