@@ -4,7 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 export default function Hero() {
   return (
     <section
-      className="relative flex h-[calc(100dvh-(50rem+4rem))] flex-row justify-end bg-cover bg-bottom bg-no-repeat"
+      className="relative flex h-[calc(100dvh-(36rem+4rem))] lg:h-[calc(100dvh-(50rem+4rem))] flex-row justify-start bg-cover bg-bottom bg-no-repeat"
       style={{
         backgroundImage:
           'url("/assets/backdrops/retail-grocery-shopping-delivery-concept-handsome-courier-black-apron-handing-box-with-g.jpg")',
@@ -12,7 +12,7 @@ export default function Hero() {
       }}
     >
       <RotatorReel />
-      <div className="h-full w-[30vw] shrink-0 p-4 font-Poppins">
+      <div className="relative z-10 h-full w-[30vw] shrink-0 p-4 font-Poppins">
         <div className="flex h-full flex-col justify-between bg-white/80 p-[2vw] text-center text-black backdrop-blur-md">
           <div className="flex flex-col gap-8">
             <div className="flex flex-col items-start gap-8 pt-[3vw] pb-8">

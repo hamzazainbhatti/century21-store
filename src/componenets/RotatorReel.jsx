@@ -23,13 +23,13 @@ const items = [
 // Travel order: 2 → 4 → 3 → 1 → back to 2
 const loop = [2, 4, 3, 1];
 
-// Slot 0 is the visible spot (bottom-left of the screen).
+// Slot 0 is the visible spot (bottom-right of the screen).
 // The other three are off-screen.
 const slots = [
   { x: "0vw", y: "0vh" }, // slot 0: visible
   { x: "0vw", y: "100vh" }, // slot 1: below the screen
-  { x: "-100vw", y: "100vh" }, // slot 2: below-left
-  { x: "-100vw", y: "0vh" }, // slot 3: left of the screen
+  { x: "100vw", y: "100vh" }, // slot 2: below-right
+  { x: "100vw", y: "0vh" }, // slot 3: right of the screen
 ];
 
 const STEP_MS = 7000; // time between moves
@@ -52,7 +52,7 @@ export default function RotatorReel() {
         return (
           <div
             key={item.id}
-            className={`absolute bottom-0 left-0 flex items-center justify-center text-4xl font-bold text-white ${item.color}`}
+            className={`absolute right-0 bottom-0 flex items-center justify-center text-4xl font-bold text-white ${item.color}`}
             style={{
               transform: `translate(${x}, ${y})`,
               transition: `transform ${MOVE_MS}ms ease-in-out`,
