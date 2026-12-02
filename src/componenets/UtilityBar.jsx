@@ -1,4 +1,4 @@
-import { ChevronDown, ChevronRight, PhoneCall } from "lucide-react";
+import { ChevronRight, PhoneCall, User } from "lucide-react";
 import { useState } from "react";
 import { createPortal } from "react-dom";
 import { Link } from "react-router";
@@ -75,6 +75,11 @@ export default function UtilityBar() {
           </Link>
           <Link className="px-[1.8em] flex justify-center hover:text-header-background/90">
             <p>My Account</p>
+          </Link>
+          <Link className="px-[1.8em] flex justify-center hover:text-header-background/90">
+            <p className="flex flex-row items-center gap-[0.2em]">
+              <User className="h-[0.9em] w-auto" /> Login
+            </p>
           </Link>
         </div>
         <div

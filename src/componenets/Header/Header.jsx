@@ -77,13 +77,13 @@ export default function Header({ ref: scrollContainerRef }) {
       <Navigation />
       <Search inverseControlBackground={inverseControlBackground} />
       <div className="flex">
+        <SignupLoginUser controlStyles={controlStyles} />
         <div className="flex flex-col justify-center pl-[0.2em]">
           <div className="flex flex-row h-[2.2em] gap-[0.1em]">
             <Cart />
             {/* <DarkModeSwitch /> */}
           </div>
         </div>
-        <SignupLoginUser controlStyles={controlStyles} />
       </div>
     </header>
   );

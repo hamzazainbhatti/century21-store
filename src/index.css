@@ -125,7 +125,7 @@ body {
   --deep-spaceship-white: #d3d3d3;
 
   /*  
-      If Primery is Bright, Accent = Secondry
+      If Primery is Bright, Accent = Secondary
       If Primary is Dark, Accent = Primary
   */
 
@@ -159,7 +159,7 @@ body {
   --announcement-background: #e3e3e3;
 
   --scrollbar-track: var(--background);
-  --scrollbar-thumb: var(--blood-red);
+  --scrollbar-thumb: var(--primary);
 }
 
 .dark {
@@ -177,7 +177,7 @@ body {
   --stars-empty: #3e3e3e;
 
   --scrollbar-track: var(--background);
-  --scrollbar-thumb: color-mix(in srgb, var(--blood-red), white 20%);
+  --scrollbar-thumb: var(--secondary);
 }
 
 /* --------------- SCROLLBAR CONTROLLER [START] --------------- */
