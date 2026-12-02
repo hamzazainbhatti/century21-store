@@ -1,11 +1,11 @@
 import { Search as SearchIcon } from "lucide-react";
 
-export default function Search({ inverseControlBackground }) {
+export default function Search() {
   return (
     <div className="px-[0.4em] py-[1em]">
       <div
         className="w-full h-full flex flex-row gap-[0.2em] px-[0.2em] rounded-[0.3em] bg-[color-mix(in_srgb,var(--bg)_30%,transparent)]"
-        style={{ "--bg": `var(--${inverseControlBackground.slice(3)})` }}
+        style={{ "--bg": "var(--header-foreground)" }}
       >
         <span className="flex shrink-0 items-center justify-center py-[0.4em] px-[0.6em]">
           <SearchIcon className="size-[1em]" />

@@ -2,7 +2,7 @@ import { useDispatch } from "react-redux";
 import { openModal, setAuthType } from "@/state/modal/modalSlice";
 import { User, UserCircle } from "lucide-react";
 
-export default function SignupLoginUser({ controlStyles }) {
+export default function SignupLoginUser() {
   const dispatch = useDispatch();
   const handleAuth = (authType) => {
     dispatch(openModal("auth"));

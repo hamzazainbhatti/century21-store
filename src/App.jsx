@@ -27,20 +27,12 @@ function updateAnnouncementCollapse(
 
 function App() {
   const scrollbarProps = useScrollbar();
-  const isDark = useSelector((state) => state.theme.isDark);
   const location = useLocation();
   const announcementWrapperRef = useRef(null);
   const announcementRef = useRef(null);
   const scrollCompensationRef = useRef(null);
   const isModalOpen = useSelector((state) => state.modal.isOpened);
   const isSidebarOpen = useSelector((state) => state.sidebar.isSidebarOpen);
-
-  useEffect(() => {
-    document.documentElement.classList.toggle("dark", isDark);
-    document.querySelector('meta[name="theme-color"]').content = isDark
-      ? "#000000"
-      : "#ffffff";
-  }, [isDark]);
 
   useEffect(() => {
     const announcement = announcementRef.current;
@@ -88,7 +80,7 @@ function App() {
         </div>
       </div>
 
-      <Header {...scrollbarProps} />
+      <Header />
       <main
         className="scrollbar [overflow-anchor:none] min-h-0 min-w-0 flex-1 overflow-y-auto"
         {...scrollbarProps}

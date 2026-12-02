@@ -1,8 +1,6 @@
 @import url("https://fonts.googleapis.com/css2?family=Anek+Devanagari:wght@100..800&family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Oswald:wght@200..700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
 @import "tailwindcss";
 
-@custom-variant dark (&:is(.dark *));
-
 @theme inline {
   --spacing: var(--spacings);
 
@@ -160,24 +158,6 @@ body {
 
   --scrollbar-track: var(--background);
   --scrollbar-thumb: var(--primary);
-}
-
-.dark {
-  --background: #000000;
-  --foreground: #ffffff;
-  --foreground-supporting: #e3e3e3;
-
-  --card-background: #111111;
-  --card-foreground: #e3e3e3;
-
-  --footer-background: #111111;
-  --footer-foreground: #e3e3e3;
-
-  --stars-filled: #facc15;
-  --stars-empty: #3e3e3e;
-
-  --scrollbar-track: var(--background);
-  --scrollbar-thumb: var(--secondary);
 }
 
 /* --------------- SCROLLBAR CONTROLLER [START] --------------- */
