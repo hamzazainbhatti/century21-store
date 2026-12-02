@@ -1,3 +1,5 @@
+import { useDispatch } from "react-redux";
+import { openModal, setAuthType } from "@/state/modal/modalSlice";
 import { ChevronRight, PhoneCall, User } from "lucide-react";
 import { useState } from "react";
 import { createPortal } from "react-dom";
@@ -44,10 +46,15 @@ function LocaleDropdown({ setSelectedLocale, setIsDropdownOpen }) {
     </div>
   );
 }
-
 export default function UtilityBar() {
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [selectedLocale, setSelectedLocale] = useState(locales[0]);
+
+  const dispatch = useDispatch();
+  const handleAuth = (authType) => {
+    dispatch(openModal("auth"));
+    dispatch(setAuthType(authType));
+  };
 
   return (
     <div className="flex flex-row justify-between h-14 w-full pl-[0.8em] pr-[1.4em] border-b border-header-background/20 max-sm:px-[0.4em] bg-header-foreground">
@@ -76,11 +83,14 @@ export default function UtilityBar() {
           <Link className="px-[1.8em] flex justify-center hover:text-header-background/90">
             <p>My Account</p>
           </Link>
-          <Link className="px-[1.8em] flex justify-center hover:text-header-background/90">
+          <button
+            className="px-[1.8em] flex justify-center hover:text-header-background/90"
+            onClick={() => handleAuth("login")}
+          >
             <p className="flex flex-row items-center gap-[0.2em]">
               <User className="h-[0.9em] w-auto" /> Login
             </p>
-          </Link>
+          </button>
         </div>
         <div
           className="h-full"
