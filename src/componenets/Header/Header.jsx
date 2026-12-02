@@ -5,6 +5,7 @@ import Navigation from "./componenets/Navigation/Navigation";
 import Search from "./componenets/Search";
 import Cart from "./componenets/Cart";
 import SignupLoginUser from "./componenets/SignupLoginUser";
+import DarkModeSwitch from "./componenets/DarkModeSwitch";
 
 const gridBreakpointClass =
   "grid grid-cols-[auto_1fr_auto] sm:grid-cols-[auto_auto_1fr_auto] lg:grid-cols-[auto_auto_1fr_auto_auto] xl:grid-cols-[auto_auto_1fr_auto_auto_auto]";
@@ -81,7 +82,7 @@ export default function Header({ ref: scrollContainerRef }) {
         <div className="flex flex-col justify-center pl-[0.2em]">
           <div className="flex flex-row h-[2.2em] gap-[0.1em]">
             <Cart />
-            {/* <DarkModeSwitch /> */}
+            <DarkModeSwitch />
           </div>
         </div>
       </div>

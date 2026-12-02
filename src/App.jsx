@@ -9,7 +9,6 @@ import ModalWrapper from "./componenets/ui/ModalWrapper";
 import Modal from "./componenets/ui/Modal";
 import SidebarWrapper from "./componenets/Sidebar/SidebarWrapper";
 import Sidebar from "./componenets/Sidebar/Sidebar";
-import UtilityBar from "./componenets/UtilityBar";
 
 function updateAnnouncementCollapse(
   scrollTop,
@@ -83,8 +82,7 @@ function App() {
       <div ref={announcementWrapperRef} className="shrink-0 overflow-hidden">
         <div ref={announcementRef} className="shrink-0 hidden lg:flex">
           {/* TODO: REWORK ANNOUNCEMENT BAR SIZING FOR HIDE/SHOW */}
-          {/* <AnnouncementBar />    TODO: REWORK, WILL BE ADDED BACK SOON */}
-          <UtilityBar />
+          <AnnouncementBar />
         </div>
       </div>
 
