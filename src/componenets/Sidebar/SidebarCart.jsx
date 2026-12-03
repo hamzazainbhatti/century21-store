@@ -59,7 +59,7 @@ export default function SidebarCart() {
   }, []);
 
   return (
-    <section className="scrollbar min-h-0 h-[calc(100vh-60px)] w-full text-header-dropdown-foreground overflow-y-auto overscroll-contain [--scrollbar-track:transparent] [--scrollbar-thumb:currentColor] [scrollbar-gutter:stable]! flex flex-col items-center">
+    <section className="scroll-smooth min-h-0 h-[calc(100vh-60px)] w-full text-header-dropdown-foreground overflow-y-auto overscroll-contain flex flex-col items-center">
       {cart.map((cartItem, index) => {
         const product = cartItem.product;
         const price = product.discountRate

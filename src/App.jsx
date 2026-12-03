@@ -1,6 +1,4 @@
-import useScrollbar from "@/hooks/useScrollbar";
 import Header from "@/componenets/Header/Header.jsx";
-import AnnouncementBar from "@/componenets/AnnouncementBar";
 import Footer from "@/componenets/Footer";
 import { useEffect, useRef } from "react";
 import { useSelector } from "react-redux";
@@ -26,7 +24,7 @@ function updateAnnouncementCollapse(
 }
 
 function App() {
-  const scrollbarProps = useScrollbar();
+  const scrollContainerRef = useRef(null);
   const location = useLocation();
   const announcementWrapperRef = useRef(null);
   const announcementRef = useRef(null);
@@ -38,7 +36,7 @@ function App() {
     const announcement = announcementRef.current;
     const wrapper = announcementWrapperRef.current;
     const compensation = scrollCompensationRef.current;
-    const scrollContainer = scrollbarProps.ref.current;
+    const scrollContainer = scrollContainerRef.current;
     if (!announcement || !wrapper || !compensation || !scrollContainer) return;
 
     scrollContainer.scrollTo({ top: 0, behavior: "instant" });
@@ -49,7 +47,7 @@ function App() {
         .getElementById("contact")
         ?.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
-  }, [location.pathname, location.search, location.hash, scrollbarProps.ref]);
+  }, [location.pathname, location.search, location.hash, scrollContainerRef]);
 
   function handleMainScroll(event) {
     const announcement = announcementRef.current;
@@ -74,16 +72,14 @@ function App() {
       </ModalWrapper>
       <div ref={announcementWrapperRef} className="shrink-0 overflow-hidden">
         <div ref={announcementRef} className="shrink-0 hidden lg:flex">
-          {/* TODO: REWORK ANNOUNCEMENT BAR SIZING FOR HIDE/SHOW */}
-          {/* <AnnouncementBar />    TODO: REWORK, WILL BE ADDED BACK SOON */}
           <UtilityBar />
         </div>
       </div>
 
       <Header />
       <main
-        className="scrollbar [overflow-anchor:none] min-h-0 min-w-0 flex-1 overflow-y-auto"
-        {...scrollbarProps}
+        ref={scrollContainerRef}
+        className="scroll-smooth [overflow-anchor:none] min-h-0 min-w-0 flex-1 overflow-y-auto"
         onScroll={handleMainScroll}
       >
         <div
@@ -92,7 +88,7 @@ function App() {
           className="shrink-0"
         />
         <Outlet />
-        <Footer scrollbarProps={scrollbarProps} />
+        <Footer scrollContainerRef={scrollContainerRef} />
       </main>
     </div>
   );

@@ -58,12 +58,11 @@ export default function RotatorReel() {
               transition: `transform ${MOVE_MS}ms ease-in-out`,
               // the div entering the visible slot waits for the old one to leave
               transitionDelay: slot === 0 ? `${MOVE_MS}ms` : "0ms",
-
               // TODO ON HOVER PAUSE
             }}
           >
             <ProductCard
-              className="w-[15vw] text-[200px] m-4"
+              className="w-[15vw] text-[200px] m-[30px]"
               productID={item.product}
               category={item.category}
             />

@@ -1,4 +1,4 @@
-import { ShoppingBag } from "lucide-react";
+import { ShoppingBag, ShoppingCart } from "lucide-react";
 import { useDispatch } from "react-redux";
 import { openSidebar } from "@/state/sidebar/sidebarSlice";
 
@@ -9,7 +9,7 @@ export default function Cart() {
       className="p-[0.35em] hover:bg-current/20 rounded-full"
       onClick={() => dispatch(openSidebar("cart"))}
     >
-      <ShoppingBag className="h-full w-auto aspect-square cursor-pointer" />
+      <ShoppingCart className="h-full w-auto aspect-square cursor-pointer" />
     </button>
   );
 }

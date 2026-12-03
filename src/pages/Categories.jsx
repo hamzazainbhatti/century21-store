@@ -4,7 +4,7 @@ import categories from "@/data/categories";
 
 export default function Categories() {
   return (
-    <div className="grid grid-cols-2 gap-1 pb-4">
+    <div className="mx-[8px] grid grid-cols-2 gap-1 pb-4">
       {categories.map(({ id, to, label, backdrop }) => (
         <Link
           key={id}

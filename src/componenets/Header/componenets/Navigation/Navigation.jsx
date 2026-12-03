@@ -1,4 +1,13 @@
-import { Percent, Star, Store, Tickets, TrendingUp } from "lucide-react";
+import {
+  Percent,
+  ShoppingBag,
+  Star,
+  Store,
+  Tag,
+  Tickets,
+  TrendingUp,
+  Zap,
+} from "lucide-react";
 import { Link, useLocation } from "react-router";
 import { useEffect, useRef, useState } from "react";
 import HeaderDropdownButton from "./HeaderDropdown/HeaderDropdownButton";
@@ -11,9 +20,9 @@ const navItemClass =
 const underlineClass =
   "after:absolute after:left-[0.15em] after:right-auto after:bottom-[0.1em] after:h-[0.1em] after:w-0 after:bg-current after:transition-[width] after:duration-200 hover:after:w-[calc(100%_-_0.3em)] focus-visible:after:w-[calc(100%_-_0.3em)] motion-reduce:after:transition-none";
 
-const NavigationLink = ({ to, label, Icon, className }) => (
+const NavigationLink = ({ to, label, Icon, IconClassName, className }) => (
   <Link to={to} className={twMerge(navItemClass, className, "gap-[0.5em]")}>
-    <Icon size={"1.5em"} />
+    <Icon size={"1.5em"} className={IconClassName} />
     <p className={`relative ${underlineClass}`}>{label}</p>
   </Link>
 );
@@ -25,13 +34,14 @@ const dropdownMenus = {
     items: categories,
     cta: { name: "View all categories", to: "/products/categories" },
   },
+
   more: {
     id: "more",
     label: "MORE...",
     items: [
-      { id: "sales", label: "Sales" },
-      { id: "best-selling", label: "Best selling" },
       { id: "fullstars", label: "5-star reviews" },
+      { id: "offers", label: "Offers" },
+      { id: "sales", label: "Sales" },
     ],
     cta: null,
   },
@@ -126,24 +136,30 @@ export default function Navigation() {
         setPinnedMenuId={setPinnedMenuId}
         className=""
       />
-      <NavigationLink to="/products" label="STORE" Icon={Store} />
-      <NavigationLink to="/offers" label="OFFERS" Icon={Tickets} />
-      <NavigationLink
-        to="/best-selling"
-        label="SALES"
-        Icon={Percent}
-        className="hidden xl:flex"
-      />
+      <NavigationLink to="/products" label="STORE" Icon={ShoppingBag} />
       <NavigationLink
         to="/best-selling"
         label="BEST SELLING"
         Icon={TrendingUp}
-        className="hidden xl:flex"
       />
       <NavigationLink
         to="/fullstars"
         label="5-STAR REVIEWS"
         Icon={Star}
+        IconClassName="fill-current"
+        className="hidden xl:flex"
+      />
+      <NavigationLink
+        to="/offers"
+        label="OFFERS"
+        Icon={Tag}
+        className="hidden xl:flex"
+      />
+      <NavigationLink
+        to="/sales"
+        label="SALES"
+        Icon={Zap}
+        IconClassName="text-[#ffff00]"
         className="hidden xl:flex"
       />
       <NavigationDropdown

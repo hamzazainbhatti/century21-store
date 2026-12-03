@@ -69,13 +69,13 @@ function LinkSection({ title, links, twoColumns = false }) {
   );
 }
 
-export default function Footer({ scrollbarProps }) {
+export default function Footer({ scrollContainerRef }) {
   function handleNewsletterSubmit(event) {
     event.preventDefault();
   }
 
   return (
-    <footer className="min-w-0 border-[0.5rem_0.5rem_0_0.5rem] border-footer-foreground bg-footer-background text-footer-foreground">
+    <footer className="mx-[8px] min-w-0 border-[0.5rem_0.5rem_0_0.5rem] border-footer-foreground bg-footer-background text-footer-foreground">
       <div className="relative flex flex-row justify-center min-w-0 border-b border-footer-foreground p-[2vw]">
         <h2 className="max-w-full wrap-break-word text-[min(10vw,128px)] font-light leading-none">
           <Link
@@ -91,7 +91,7 @@ export default function Footer({ scrollbarProps }) {
         <button
           className="group/goUpBtn flex justify-center items-center absolute right-[2vw] h-[calc(100%-4vw)] w-auto aspect-square rounded-[9999px] bg-foreground text-background transition-colors hover:bg-background hover:text-foreground"
           onClick={() =>
-            scrollbarProps.ref.current.scrollTo({ top: 0, behavior: "smooth" })
+            scrollContainerRef.current.scrollTo({ top: 0, behavior: "smooth" })
           }
         >
           <ArrowUp className="size-[8vw] stroke-[0.08vw] transition-all duration-300 group-hover/goUpBtn:-translate-y-4" />

@@ -13,7 +13,7 @@ export default function HeaderDropdownRight({
 
   return (
     <div
-      className={`${scrollListClass} [scrollbar-gutter:stable]! col-span-7 min-h-0 p-[0.5em]`}
+      className={`${scrollListClass} col-span-7 min-h-0 p-[0.5em]`}
     >
       <div className="flex flex-col gap-[0.5em] items-center">
         <div

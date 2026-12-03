@@ -3,7 +3,7 @@ import HeaderDropdownLeft from "./HeaderDropdownLeft/HeaderDropdownLeft";
 import HeaderDropdownRight from "./HeaderDropdownRight/HeaderDropdownRight";
 
 const scrollListClass =
-  "scrollbar min-h-0 overflow-y-auto overscroll-contain [--scrollbar-track:transparent] [--scrollbar-thumb:currentColor]";
+  "scroll-smooth min-h-0 overflow-y-auto overscroll-contain";
 
 export default function HeaderDropdown({ menu, hoveredMenuId, pinnedMenuId }) {
   const [activeItemKey, setActiveItemKey] = useState(null);

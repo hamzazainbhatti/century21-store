@@ -67,7 +67,7 @@ export default function Product() {
   }
 
   return (
-    <section className="my-4 min-w-0 bg-background text-foreground">
+    <section className="mx-[8px] my-4 min-w-0 bg-background text-foreground">
       <div className="grid min-w-0 grid-cols-1 lg:grid-cols-[minmax(0,1.15fr)_minmax(22rem,0.85fr)]">
         <div className="relative min-h-[80vw] overflow-hidden border border-foreground/20 bg-footer-background text-card-foreground sm:min-h-[min(68vw,760px)] lg:min-h-[min(68vw,860px)]">
           <img
@@ -134,7 +134,6 @@ export default function Product() {
               HOME
             </Link>
             <span className="text-foreground-supporting">/</span>
-            {/* TODO: Make catagories page. */}
             <Link
               to={categoryDetails.to}
               className="underline underline-offset-4 hover:text-foreground-supporting"

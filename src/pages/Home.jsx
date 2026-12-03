@@ -10,7 +10,7 @@ export default function Home() {
       <Hero />
       <Categories />
       <HeadphonesSection />
-      <section className="flex items-center justify-center">
+      <section className="mx-[8px] flex items-center justify-center">
         <h1 className="w-[80vw] text-[6vw] font-light text-center">
           More content coming soon!
         </h1>

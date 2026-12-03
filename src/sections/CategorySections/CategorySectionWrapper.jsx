@@ -16,7 +16,7 @@ export default function CategorySectionWrapper({
      * 38.33vw / 2 columns = 19.16vw per Card Width.
      * PUT 115VW IN THE HEIGHT OF THE SECTION.
      */
-    <div className="grid grid-rows-[10vw_5vw_auto] text-[7vw] font-Poppins">
+    <div className="mx-[8px] grid grid-rows-[10vw_5vw_auto] text-[7vw] font-Poppins">
       <div className="flex flex-row justify-between">
         <div className="h-full font-extralight">
           {category.label.toUpperCase()}

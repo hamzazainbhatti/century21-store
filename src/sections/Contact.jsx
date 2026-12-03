@@ -2,7 +2,7 @@ export default function Contact() {
   return (
     <div
       id="contact"
-      className="w-full bg-footer-background text-footer-foreground text-[2vw] font-extralight font-Poppins border-current border-[0.5rem_0.5rem_0_0.5rem]"
+      className="mx-[8px] bg-footer-background text-footer-foreground text-[2vw] font-extralight font-Poppins border-current border-[0.5rem_0.5rem_0_0.5rem]"
     >
       <div className="grid grid-cols-[0.25fr_0.75fr] divide-current divide-x">
         <div className="p-[1em]">Hello</div>

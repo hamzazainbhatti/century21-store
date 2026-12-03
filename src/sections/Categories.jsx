@@ -50,7 +50,7 @@ export default function Categories() {
   }, [transitionEnabled]);
 
   return (
-    <div className="h-full w-full grid grid-rows-[auto_1fr]">
+    <div className="mx-[8px] h-full grid grid-rows-[auto_1fr]">
       <div className="w-full flex flex-row justify-between items-start font-Poppins font-extralight text-[6vw]">
         <h1>CATEGORIES</h1>
         <div className="flex flex-col h-full justify-center">

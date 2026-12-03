@@ -10,7 +10,7 @@ export default function Category() {
   const productsInCategory = products[category] || null;
 
   return productsInCategory ? (
-    <div className="py-4">
+    <div className="mx-[8px] py-4">
       <div className="m-[0_0_1vw_1vw] font-light">
         <h1 className="text-[4vw]">
           {(categoryDetails?.label ?? category).toUpperCase()}
@@ -30,7 +30,7 @@ export default function Category() {
       </div>
     </div>
   ) : (
-    <div className="flex flex-col items-center justify-center h-full">
+    <div className="mx-[8px] flex flex-col items-center justify-center h-full">
       <h1 className="text-[4vw] font-[370]">
         CATEGORY "{category.toUpperCase()}" NOT FOUND
       </h1>

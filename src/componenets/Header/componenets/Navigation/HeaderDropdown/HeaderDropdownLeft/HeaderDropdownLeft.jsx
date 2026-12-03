@@ -10,7 +10,7 @@ export default function HeaderDropdownLeft({
   return (
     <div className="col-span-3 flex min-h-0 flex-col border-r border-current/20 pl-[0.5em]">
       <ul
-        className={`${scrollListClass} flex w-full flex-1 flex-col gap-[0.5em] pr-[0.32em] pt-[0.5em] [scrollbar-gutter:stable]!`}
+        className={`${scrollListClass} flex w-full flex-1 flex-col gap-[0.5em] pr-[0.32em] pt-[0.5em]`}
       >
         {menu.items.map((item) => {
           const itemKey = item.id;
