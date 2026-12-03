@@ -11,7 +11,7 @@ const gridBreakpointClass =
 export default function Header() {
   return (
     <header
-      className={`relative z-30 @container-size bg-header-background text-header-foreground h-36 w-full px-[0.8em] max-sm:px-[0.4em] ${gridBreakpointClass} font-Poppins text-[1em]`}
+      className={`relative z-30 @container-size bg-header-background text-header-foreground h-36 w-full px-[0.8em] max-sm:pl-[0.4em] pr-[2.4vw] ${gridBreakpointClass} font-Poppins text-[1em]`}
     >
       <SidebarNavMenuBtn />
       <Logo />
@@ -19,8 +19,8 @@ export default function Header() {
       <Search />
       <div className="flex">
         <SignupLoginUser />
-        <div className="flex flex-col justify-center pl-[0.2em]">
-          <div className="flex flex-row h-[2.2em] gap-[0.1em]">
+        <div className="flex flex-col justify-center">
+          <div className="flex flex-row h-[2.75em] gap-[0.1em]">
             <Cart />
           </div>
         </div>

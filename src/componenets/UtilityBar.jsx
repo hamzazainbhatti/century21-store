@@ -1,7 +1,7 @@
 import { useDispatch } from "react-redux";
 import { openModal, setAuthType } from "@/state/modal/modalSlice";
 import { ChevronRight, PhoneCall, User } from "lucide-react";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
 import { Link } from "react-router";
 
@@ -23,7 +23,7 @@ const locales = [
 function LocaleDropdown({ setSelectedLocale, setIsDropdownOpen }) {
   return (
     <div>
-      <div className="fixed w-68 z-[1000] top-14 p-[0.2em] right-[1.4em] bg-header-dropdown-background text-header-dropdown-foreground border-[0_1px_1px_1px] border-header-background/20 rounded-[0.2em]">
+      <div className="fixed w-68 z-1000 top-13 p-[0.2em] right-[2.65em] bg-header-dropdown-background text-header-dropdown-foreground border-[0_1px_1px_1px] border-header-background/20 rounded-[0.2em]">
         <ul className="flex flex-col gap-[0.2em]">
           {locales.map((locale) => (
             <button
@@ -56,17 +56,42 @@ export default function UtilityBar() {
     dispatch(setAuthType(authType));
   };
 
+  const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    if (!copied) return;
+    const timer = setTimeout(() => setCopied(false), 1000);
+    return () => clearTimeout(timer);
+  }, [copied]);
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText("+965505631288");
+      setCopied(true);
+    } catch {
+      // TODO: HANDLE CATCH. clipboard can be blocked (e.g. non-HTTPS or permissions)
+    }
+  };
+
   return (
-    <div className="flex flex-row justify-between h-14 w-full pl-[0.8em] pr-[1.4em] border-b border-header-background/20 max-sm:px-[0.4em] bg-header-foreground">
+    <div className="flex flex-row justify-between h-14 w-full pl-[2.5vw] pr-[2.75vw] border-b border-header-background/20 bg-header-foreground">
       <div className="h-full">
         <div className="h-full text-[0.7em] text-header-background/60 flex flex-row justify-between items-center divide-x-2 divide-header-background/20">
-          <Link className="h-full flex flex-row gap-[0.8em] justify-between items-center hover:text-header-background/90 pr-[0.8em] pl-[0.4em]">
+          <button
+            className="h-full flex flex-row gap-[0.8em] justify-between items-center hover:text-header-background/90 cursor-pointer"
+            onClick={handleCopy}
+          >
             <PhoneCall className="h-[50%] w-auto aspect-square" />
             <p className="flex flex-row items-center gap-[0.4em]">
               We are available 24/7, Need help?
             </p>
             <b className="flex items-center">+965 505 631288</b>
-          </Link>
+            <p
+              className={`font-bold ${copied ? "text-primary" : "text-transparent"} transition-all duration-170 ease-in-out`}
+            >
+              COPIED!
+            </p>
+          </button>
         </div>
       </div>
       <div className="h-full flex flex-row">
@@ -84,7 +109,7 @@ export default function UtilityBar() {
             <p>My Account</p>
           </Link>
           <button
-            className="px-[1.8em] flex justify-center hover:text-header-background/90"
+            className="px-[1.8em] flex justify-center hover:text-header-background/90 cursor-pointer"
             onClick={() => handleAuth("login")}
           >
             <p className="flex flex-row items-center gap-[0.2em]">

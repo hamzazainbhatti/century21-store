@@ -2,20 +2,20 @@ import { Search as SearchIcon } from "lucide-react";
 
 export default function Search() {
   return (
-    <div className=" flex flex-row justify-center w-full h-full px-[0.4em] py-[1em]">
-      <div className="w-[min(100%,450px)] h-full">
+    <div className=" flex flex-row justify-center w-full h-full py-[0.75em]">
+      <div className="w-[min(100%,350px)] h-[3em]">
         <div
-          className="w-[full] h-full flex flex-row gap-[0.2em] px-[0.2em] rounded-full bg-[color-mix(in_srgb,var(--bg)_30%,transparent)]"
+          className="w-full h-full flex flex-row gap-[0.2em] rounded-full bg-header-foreground text-header-background"
           style={{ "--bg": "var(--header-foreground)" }}
         >
-          <span className="flex shrink-0 items-center justify-center py-[0.4em] px-[0.6em]">
-            <SearchIcon className="size-[1em]" />
-          </span>
           <input
             type="text"
-            placeholder="Search.."
-            className="w-full h-full text-[0.7em] outline-none"
+            placeholder="Search for Products, Brands and more.."
+            className="pl-[2em] w-full h-full leading-[3em] text-[1em] placeholder:text-[0.8em] outline-none"
           />
+          <button className="flex h-full shrink-0 aspect-square items-center justify-center p-[0.3em]  cursor-pointer">
+            <SearchIcon className="h-full w-auto aspect-square p-[0.5em] rounded-full bg-primary text-secondary" />
+          </button>
         </div>
       </div>
     </div>

@@ -1,13 +1,4 @@
-import {
-  Percent,
-  ShoppingBag,
-  Star,
-  Store,
-  Tag,
-  Tickets,
-  TrendingUp,
-  Zap,
-} from "lucide-react";
+import { ShoppingBag, Star, Tag, TrendingUp, Zap } from "lucide-react";
 import { Link, useLocation } from "react-router";
 import { useEffect, useRef, useState } from "react";
 import HeaderDropdownButton from "./HeaderDropdown/HeaderDropdownButton";
@@ -16,14 +7,12 @@ import categories from "@/data/categories";
 import { twMerge } from "cn";
 
 const navItemClass =
-  "inline-flex items-center gap-[0.2em] text-[0.7em] font-medium tracking-[0.08em] transition-colors duration-200 hover:text-current/70";
-const underlineClass =
-  "after:absolute after:left-[0.15em] after:right-auto after:bottom-[0.1em] after:h-[0.1em] after:w-0 after:bg-current after:transition-[width] after:duration-200 hover:after:w-[calc(100%_-_0.3em)] focus-visible:after:w-[calc(100%_-_0.3em)] motion-reduce:after:transition-none";
+  "inline-flex items-center gap-[0.2em] text-[0.7em] font-medium tracking-[0.08em] py-[0.8em] px-[1em] rounded-full transition-colors duration-200 hover:bg-current/20";
 
 const NavigationLink = ({ to, label, Icon, IconClassName, className }) => (
   <Link to={to} className={twMerge(navItemClass, className, "gap-[0.5em]")}>
     <Icon size={"1.5em"} className={IconClassName} />
-    <p className={`relative ${underlineClass}`}>{label}</p>
+    <p className="relative">{label}</p>
   </Link>
 );
 
@@ -39,9 +28,10 @@ const dropdownMenus = {
     id: "more",
     label: "MORE...",
     items: [
+      { id: "sales", label: "Sales" },
+      { id: "best-selling", label: "Best Selling", className: "lg:hidden" },
       { id: "fullstars", label: "5-star reviews" },
       { id: "offers", label: "Offers" },
-      { id: "sales", label: "Sales" },
     ],
     cta: null,
   },
@@ -57,6 +47,7 @@ const NavigationDropdown = ({
   className,
 }) => {
   const id = menu.id;
+  const isOpen = hoveredMenuId === id || pinnedMenuId === id;
   const menuRef = useRef(null);
 
   useEffect(() => {
@@ -81,14 +72,14 @@ const NavigationDropdown = ({
     >
       <HeaderDropdownButton
         key={id}
-        className={
-          twMerge(
-            navItemClass,
-            pinnedMenuId === id ? "text-current/40 hover:text-current/40" : "",
-          ) + "cursor-pointer"
-        }
+        className={twMerge(
+          pinnedMenuId === id ? "text-current/40 hover:text-current/40" : "",
+          navItemClass,
+          isOpen && "bg-current/20",
+          "cursor-pointer",
+        )}
         label={menu.label}
-        isArrowRotated={hoveredMenuId === id || pinnedMenuId === id}
+        isArrowRotated={isOpen}
         onMouseEnter={() => {
           setHoveredMenuId(id);
           if (pinnedMenuId !== id) setPinnedMenuId(null);
@@ -126,7 +117,7 @@ export default function Navigation() {
   }, [location.key]);
 
   return (
-    <nav className="px-[0.8em] gap-[1em] hidden md:flex flex-row items-center">
+    <nav className="px-[0.8em] gap-[0.2em] hidden md:flex flex-row items-center">
       <NavigationDropdown
         menu={dropdownMenus.categories}
         handleDropdownKeyDown={handleDropdownKeyDown}
@@ -141,6 +132,7 @@ export default function Navigation() {
         to="/best-selling"
         label="BEST SELLING"
         Icon={TrendingUp}
+        className="hidden lg:flex"
       />
       <NavigationLink
         to="/fullstars"
