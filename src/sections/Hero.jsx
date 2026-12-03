@@ -3,29 +3,20 @@ import { ArrowUpRight } from "lucide-react";
 
 export default function Hero() {
   return (
-    // <section
-    //   className="relative flex h-[calc(100dvh-(36rem+4rem))] lg:h-[calc(100dvh-(50rem+4rem))] flex-row justify-start bg-cover bg-bottom bg-no-repeat"
-    //   style={{
-    //     backgroundImage:
-    //       'url("/assets/backdrops/retail-grocery-shopping-delivery-concept-handsome-courier-black-apron-handing-box-with-g.jpg")',
-    //     backgroundPosition: "bottom",
-    //   }}
-    // >      LAGECY STYLES
-
-    <section className="relative flex h-[calc(100dvh-(36rem+4rem))] lg:h-[calc(100dvh-(50rem+4rem))] flex-row justify-start bg-gradient-to-b from-primary to-primary/20 to-[300px] bg-cover bg-bottom bg-no-repeat">
-      {/* <section className="relative flex h-[calc(100dvh-(36rem+4rem))] lg:h-[calc(100dvh-(50rem+4rem))] flex-row justify-start bg-gradient-to-t from-primary/40 to-primary/20 bg-cover bg-bottom bg-no-repeat"> */}
-      <img
-        src="/assets/floaties/hero-shopping-img.png"
-        alt="Guy carrying shopping bags"
-        className="absolute left-1/2 top-0 -translate-x-1/2 z-10 h-full w-[65vw] object-contain"
-      />
+    <section
+      className="relative flex h-[calc(100dvh-(36rem+4rem))] lg:h-[calc(100dvh-(50rem+4rem))] flex-row justify-start bg-cover bg-bottom bg-no-repeat"
+      style={{
+        backgroundImage:
+          'url("/assets/backdrops/retail-grocery-shopping-delivery-concept-handsome-courier-black-apron-handing-box-with-g.jpg")',
+        backgroundPosition: "bottom",
+      }}
+    >
       <RotatorReel />
-
       <div className="relative z-10 h-full w-[35vw] shrink-0 p-[2em] font-Poppins">
         <div className="flex h-full flex-col justify-end gap-[1.5vw]">
           <p className="text-black/70 pl-[1em]">
-            Get up to{" "}
-            <span className="font-bold bg-alert-background text-alert-foreground px-[1em]">
+            Get up to
+            <span className="font-bold bg-alert-background text-alert-foreground ml-[0.4em] px-[0.6em] rounded-full">
               35% off
             </span>
           </p>
