@@ -6,11 +6,13 @@ export default function SidebarNavMenuBtn() {
   const dispatch = useDispatch();
 
   return (
-    <div
-      className="flex flex-col justify-center px-[0.4em] md:hidden"
+    <button
+      type="button"
+      aria-label="Open navigation menu"
+      className="flex h-[2.75em] w-[2.75em] self-center items-center justify-center p-[0.6em] hover:bg-current/20 rounded-full md:hidden"
       onClick={() => dispatch(openSidebar("nav"))}
     >
-      <Menu className=" size-[1em]" />
-    </div>
+      <Menu className="h-full w-auto aspect-square" />
+    </button>
   );
 }

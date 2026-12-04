@@ -12,7 +12,7 @@ export default function HeaderDropdown({ menu, hoveredMenuId, pinnedMenuId }) {
 
   return (
     <div
-      className={`absolute left-1/2 top-[100%] -translate-x-1/2 text-header-dropdown-foreground rounded-[0.5em] w-[calc(100vw-15em)] max-lg:w-[100vw] p-[0.2em] transition-[opacity,translate,display] transition-discrete duration-200 ease-out starting:-translate-y-2 starting:opacity-0 ${
+      className={`absolute left-1/2 top-full -translate-x-1/2 text-header-dropdown-foreground rounded-[0.5em] w-[calc(100vw-15em)] max-lg:w-screen p-[0.2em] transition-[opacity,translate,display] transition-discrete duration-200 ease-out starting:-translate-y-2 starting:opacity-0 ${
         isOpen
           ? "translate-y-0 opacity-100"
           : "pointer-events-none hidden -translate-y-2 opacity-0"

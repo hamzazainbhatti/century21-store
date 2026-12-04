@@ -71,7 +71,7 @@ export default function Header({ ref: scrollContainerRef }) {
 
   return (
     <header
-      className={`relative z-30 @container-size ${headerBackground} ${headerForeground} h-36 w-full px-[0.8em] max-sm:px-[0.4em] ${gridBreakpointClass} font-Poppins text-[1em] transition-colors duration-300`}
+      className={`relative z-30 @container-size ${headerBackground} ${headerForeground} h-36 w-full ${gridBreakpointClass} font-Poppins text-[1em] md:pr-[0.4em] transition-colors duration-300`}
     >
       <SidebarNavMenuBtn />
       <Logo />
@@ -79,8 +79,8 @@ export default function Header({ ref: scrollContainerRef }) {
       <Search inverseControlBackground={inverseControlBackground} />
       <div className="flex">
         <SignupLoginUser controlStyles={controlStyles} />
-        <div className="flex flex-col justify-center pl-[0.2em]">
-          <div className="flex flex-row h-[2.2em] gap-[0.1em]">
+        <div className="flex flex-col justify-center">
+          <div className="flex flex-row h-[2.75em]">
             <Cart />
             <DarkModeSwitch />
           </div>

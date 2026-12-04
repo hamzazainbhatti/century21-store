@@ -1,46 +1,61 @@
 # Feature Ownership: `legacy-dev` and `dev`
 
-`dev` was created from `legacy-dev`, but the branches are maintained
-separately. Do not merge or automatically synchronize them; adapt requested
-changes manually while preserving each branch's intended direction.
+`dev` was created from `legacy-dev`. They are maintained as separate
+directions; changes should be adapted manually rather than automatically
+merged or synchronized.
 
-## Legacy behavior and direction
+## `legacy-dev`
 
-- **Visible scrollbar system:** Legacy styles scrollbars, reserves stable
-  space on both sides, and shows the main scrollbar during activity before
-  fading it after three idle seconds. Keep this as legacy behavior.
-- **Theme and header behavior:** Legacy retains dark/light theme support and
-  the header's scroll-responsive color changes, including the coordinated
-  search tint.
-- **Account controls:** Legacy uses separate desktop Login and Sign Up
-  buttons, with a login icon at smaller sizes.
-- **Announcement and utility bars:** Legacy renders the animated
-  `AnnouncementBar`. Keep the `UtilityBar` component source in legacy for
-  possible future locale needs, but it is not the active bar there.
-- **Hero art direction:** Legacy uses its photo-background treatment and
-  legacy CTA design. Preserve this direction rather than replacing it with
-  `dev`'s centered shopping illustration and redesigned CTA.
+- **Scrollbar and spacing:** Keeps the styled scrollbar, stable side gutters,
+  and the scrollbar that fades after three seconds of inactivity.
+- **Announcement bar:** Shows the animated `AnnouncementBar` across screen
+  sizes. The `UtilityBar` source remains available in the branch but is not
+  rendered.
+- **Theme and header:** Keeps dark/light mode and scroll-responsive header
+  colors, including the search tint. Desktop has separate Login and Sign Up
+  controls; smaller screens use a login icon.
+- **Search and navigation:** Search has a non-button icon on the left. The
+  responsive navigation preserves legacy underlines and dims an open dropdown
+  without adopting `dev`'s open-state background.
+- **Product cards and reel:** Product cards support image selection, color
+  swatches, pricing and descriptions, with configurable corner rounding. The
+  rotating product reel pauses while hovered. The cards display an Add to Cart
+  control, but it is not connected to cart behavior yet.
+- **Hero:** Uses a photo background, a translucent content panel, and the
+  legacy text and CTA direction rather than `dev`'s centered shopping
+  illustration.
 
-## `dev` behavior and direction
+## `dev`
 
-- **Scrollbar-free presentation:** `dev` hides scrollbar visuals while
-  retaining scrolling and removes the legacy idle-scrollbar behavior and
-  reserved scrollbar gutters.
-- **Compensating section insets:** `dev` adds 8px horizontal margins to
-  several page/section containers; the Hero itself does not receive this
-  margin. These insets restore side spacing previously provided by the
-  scrollbar gutters. Legacy already reserves that space, so do not copy
-  these margins into legacy without checking for doubled insets.
-- **Utility bar:** `dev` renders `UtilityBar` as its active top bar and removes
-  the `AnnouncementBar` component.
-- **Account controls:** `dev` uses a combined “Signin / Register” account
-  button instead of legacy's separate desktop Login and Sign Up buttons.
-- **Header and Hero styling:** `dev` has its own search, cart, and navigation
-  styling, and a distinct Hero treatment. These are not instructions to
-  change legacy's art direction or controls.
+- **Scrollbar and spacing:** Hides scrollbar visuals while retaining scroll
+  behavior, and removes the legacy idle-scrollbar behavior and stable gutters.
+  Several page sections and the footer add 8px side margins to replace that
+  spacing; the Hero itself does not. Do not copy these margins into legacy
+  without checking for doubled insets.
+- **Utility bar:** Renders `UtilityBar` at the `lg` breakpoint and above,
+  including locale selection and phone-number copy feedback. The
+  `AnnouncementBar` component is removed from this branch.
+- **Theme and account controls:** Removes the dark/light theme system and uses
+  one combined Signin / Register account control instead of legacy's separate
+  desktop buttons.
+- **Search and navigation:** Search uses a trailing search button. Navigation
+  uses open-state backgrounds and different responsive link placement: Best
+  Selling moves from MORE to a direct link at `lg`, while other links appear
+  directly at wider breakpoints.
+- **Hero:** Uses a centered shopping illustration, decorative wordmark,
+  gradient treatment, and `dev`'s own CTA styling.
 
 ## Navigation route status
 
-The current `dev` navigation includes links to `/sales`, `/offers`,
-`/best-selling`, and `/fullstars`, but `src/router.jsx` does not define
-matching routes; those paths currently fall through to the not-found page.
+The router in both branches defines the home page and product routes, then
+falls through to the not-found page for other paths. In `dev`, navigation
+links to `/sales`, `/offers`, `/best-selling`, and `/fullstars` do not have
+matching routes. In `legacy-dev`, `/offers`, `/best-selling`, and `/fullstars`
+also have no matching routes; its Sales link points to `/best-selling`.
+
+## Shared behavior
+
+Both branches retain the product reel and category navigation. Their product
+card implementations, header presentation, top bar, scrollbar behavior, and
+Hero art direction differ; preserve those branch-specific choices when
+adapting a feature.

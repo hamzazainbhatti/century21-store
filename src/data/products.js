@@ -35,6 +35,11 @@ const products = {
           color: "black",
           files: [
             {
+              full: "/assets/products/images/headphones-marshall-on-ear-black-02.jpg",
+              thumbnail:
+                "/assets/products/thumbnails/headphones-marshall-on-ear-black-02.webp",
+            },
+            {
               full: "/assets/products/images/headphones-marshall-on-ear-black-00.jpg",
               thumbnail:
                 "/assets/products/thumbnails/headphones-marshall-on-ear-black-00.webp",
@@ -43,11 +48,6 @@ const products = {
               full: "/assets/products/images/headphones-marshall-on-ear-black-01.png",
               thumbnail:
                 "/assets/products/thumbnails/headphones-marshall-on-ear-black-01.webp",
-            },
-            {
-              full: "/assets/products/images/headphones-marshall-on-ear-black-02.jpg",
-              thumbnail:
-                "/assets/products/thumbnails/headphones-marshall-on-ear-black-02.webp",
             },
             {
               full: "/assets/products/images/headphones-marshall-on-ear-black-03.jpg",
@@ -59,6 +59,11 @@ const products = {
         {
           color: "blackbrown",
           files: [
+            {
+              full: "/assets/products/images/headphones-marshall-on-ear-black-brown-03.jpg",
+              thumbnail:
+                "/assets/products/thumbnails/headphones-marshall-on-ear-black-brown-03.webp",
+            },
             {
               full: "/assets/products/images/headphones-marshall-on-ear-black-brown-00.jpg",
               thumbnail:
@@ -73,11 +78,6 @@ const products = {
               full: "/assets/products/images/headphones-marshall-on-ear-black-brown-02.jpg",
               thumbnail:
                 "/assets/products/thumbnails/headphones-marshall-on-ear-black-brown-02.webp",
-            },
-            {
-              full: "/assets/products/images/headphones-marshall-on-ear-black-brown-03.jpg",
-              thumbnail:
-                "/assets/products/thumbnails/headphones-marshall-on-ear-black-brown-03.webp",
             },
             {
               full: "/assets/products/images/headphones-marshall-on-ear-black-brown-04.jpg",
@@ -5216,6 +5216,10 @@ const products = {
           color: null,
           files: [
             {
+              full: "/assets/products/images/dairy-eggs-03.jpg",
+              thumbnail: "/assets/products/thumbnails/dairy-eggs-03.webp",
+            },
+            {
               full: "/assets/products/images/dairy-eggs-00.jpg",
               thumbnail: "/assets/products/thumbnails/dairy-eggs-00.webp",
             },
@@ -5226,10 +5230,6 @@ const products = {
             {
               full: "/assets/products/images/dairy-eggs-02.jpg",
               thumbnail: "/assets/products/thumbnails/dairy-eggs-02.webp",
-            },
-            {
-              full: "/assets/products/images/dairy-eggs-03.jpg",
-              thumbnail: "/assets/products/thumbnails/dairy-eggs-03.webp",
             },
           ],
         },

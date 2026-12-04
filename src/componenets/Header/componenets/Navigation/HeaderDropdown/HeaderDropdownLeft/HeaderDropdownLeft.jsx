@@ -15,7 +15,7 @@ export default function HeaderDropdownLeft({
         {menu.items.map((item) => {
           const itemKey = item.id;
           return (
-            <li key={itemKey}>
+            <li key={itemKey} className={item.className}>
               <button
                 type="button"
                 onMouseEnter={() => setActiveItemKey(itemKey)}

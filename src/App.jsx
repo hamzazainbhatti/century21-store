@@ -80,8 +80,8 @@ function App() {
         <Modal isOpen={isModalOpen} />
       </ModalWrapper>
       <div ref={announcementWrapperRef} className="shrink-0 overflow-hidden">
-        <div ref={announcementRef} className="shrink-0 hidden lg:flex">
-          {/* TODO: REWORK ANNOUNCEMENT BAR SIZING FOR HIDE/SHOW */}
+        <div ref={announcementRef} className="shrink-0">
+          {/* TODO: IMPLEMENT ANNOUNCEMENT BAR HIDE/SHOW */}
           <AnnouncementBar />
         </div>
       </div>

@@ -37,11 +37,14 @@ const MOVE_MS = 700; // how long each slide takes
 
 export default function RotatorReel() {
   const [step, setStep] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
 
   useEffect(() => {
+    if (isPaused) return;
+
     const timer = setInterval(() => setStep((s) => s + 1), STEP_MS);
     return () => clearInterval(timer);
-  }, []);
+  }, [isPaused]);
 
   return (
     <div className="absolute inset-0 overflow-hidden">
@@ -53,19 +56,20 @@ export default function RotatorReel() {
           <div
             key={item.id}
             className={`absolute right-0 bottom-0 flex items-center justify-center text-4xl font-bold text-white ${item.color}`}
+            onMouseEnter={() => setIsPaused(true)}
+            onMouseLeave={() => setIsPaused(false)}
             style={{
               transform: `translate(${x}, ${y})`,
               transition: `transform ${MOVE_MS}ms ease-in-out`,
               // the div entering the visible slot waits for the old one to leave
               transitionDelay: slot === 0 ? `${MOVE_MS}ms` : "0ms",
-
-              // TODO ON HOVER PAUSE
             }}
           >
             <ProductCard
-              className="w-[15vw] text-[200px] m-4"
+              className="m-4 w-[clamp(120px,18vw,260px)]"
               productID={item.product}
               category={item.category}
+              roundness="24px"
             />
           </div>
         );

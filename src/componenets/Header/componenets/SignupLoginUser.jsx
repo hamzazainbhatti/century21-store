@@ -11,8 +11,8 @@ export default function SignupLoginUser({ controlStyles }) {
 
   return (
     <div className="flex items-center">
-      <div className="flex h-[2.2em] lg:hidden">
-        <button className="ml-[0.1em] p-[0.35em] hover:bg-current/20 rounded-full">
+      <div className="flex h-[2.75em] lg:hidden">
+        <button className="ml-[0.1em] p-[0.6em] hover:bg-current/20 rounded-full">
           <UserCircle
             className="h-full w-auto aspect-square cursor-pointer"
             onClick={() => handleAuth("login")}
