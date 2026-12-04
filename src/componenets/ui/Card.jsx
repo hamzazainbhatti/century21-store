@@ -7,7 +7,7 @@ export default function Card({ children, className, ...props }) {
       className={twMerge(
         "font-[350]",
         className,
-        "shrink-0 border-[1rem] border-card-background/20 bg-card-background text-card-foreground",
+        "shrink-0 border border-[#d2d2d2] bg-white text-card-foreground",
       )}
     >
       {children}

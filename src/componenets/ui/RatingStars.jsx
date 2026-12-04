@@ -6,7 +6,7 @@ export default function RatingStars({ rating = 0, className }) {
       {[1, 2, 3, 4, 5].map((n) => (
         <span
           key={n}
-          className={n <= rating ? "text-stars-filled" : "text-stars-empty"}
+          className={`leading-[0.9em] ${n <= rating ? "text-stars-filled" : "text-stars-empty"}`}
         >
           ★
         </span>

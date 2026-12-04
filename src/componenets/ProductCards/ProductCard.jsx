@@ -73,10 +73,15 @@ export default function ProductCard({ className, category, productID }) {
   return (
     <Card
       className={twMerge(
-        "@container relative group flex flex-col h-auto cursor-pointer",
+        "@container relative group flex flex-col h-auto cursor-pointer rounded-[20px] overflow-hidden",
         className,
       )}
     >
+      {hasDiscount ? (
+        <div className="absolute z-1 m-[0.5em] px-[0.4em] py-[0.1em] top-0 right-0 bg-alert-background/40 text-alert-background text-[0.8em] font-medium border border-alert-background rounded-full">
+          {Math.round(product.discountRate * 100)}% OFF
+        </div>
+      ) : null}
       <Link className="block" to={`${categoryPaths[category]}/${product.id}`}>
         <div
           className="relative w-full aspect-square bg-contain bg-center bg-no-repeat"
@@ -84,44 +89,54 @@ export default function ProductCard({ className, category, productID }) {
             backgroundImage: `url("${selectedImage.thumbnailAddress}")`,
           }}
         ></div>
-        <div className="flex flex-col p-3">
-          <h1 className="text-[2cqh] font-[550]">
-            {product.name.toUpperCase()}
-          </h1>
-          <RatingStars
-            rating={4}
-            className="text-[clamp(0.75rem,9cqw,12rem)]"
-          />
+        <div className="flex flex-col px-[0.8em] py-[0.6em] gap-[0.18em]">
+          <h1 className="text-[2.2cqh] font-[550]">{product.name}</h1>
+
+          <span className="flex flex-row gap-1">
+            <RatingStars
+              rating={4}
+              className="text-[clamp(0.75rem,7.2cqw,12rem)]"
+            />
+            <p className="text-[0.8em] text-foreground-supporting">
+              4.5 (128 reviews)
+            </p>
+          </span>
 
           <div className="pl-1 text-left">
-            {/* 
-                Temporary fallback until price data is added.
-                TODO: ADD PRICES
-             */}
             {hasPrice ? (
-              <div className="flex flex-wrap items-baseline justify-start gap-x-[3cqw]">
-                <span className="font-light tracking-tight text-[15cqw]">
-                  {discountedPrice.toFixed(2)}
-                  <span className="text-[7.5cqw]">$</span>
+              <div className="flex w-full flex-row items-baseline gap-x-[0.5em]">
+                <span className="text-[6.5cqw] font-medium text-foreground-supporting">
+                  {discountedPrice.toFixed(2)}$
                 </span>
                 {hasDiscount && (
-                  <>
-                    <del className="text-[7.5cqw] text-foreground-supporting">
-                      {product.price.toFixed(2) + "$"}
-                    </del>
-                    <span className="text-[7.5cqw] font-medium tracking-wide text-foreground-supporting">
-                      {Math.round(product.discountRate * 100)}%OFF
-                    </span>
-                  </>
+                  <del className="text-[5.5cqw] text-foreground-supporting">
+                    {product.price.toFixed(2)}$
+                  </del>
                 )}
               </div>
             ) : (
-              <p className="text-[9cqw]">Price Unavailable</p>
+              <p className="text-[6.5cqw]">Price Unavailable</p>
             )}
           </div>
         </div>
       </Link>
+
       <div className="pointer-events-none absolute inset-x-0 top-0 z-10 aspect-square">
+        <button
+          type="button"
+          className="pointer-events-auto absolute right-0 bottom-0 m-[0.6em] size-[3em] cursor-pointer rounded-full bg-primary fill-secondary p-[0.7em] transition-colors duration-300 hover:bg-primary/75"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            width="full"
+            height="full"
+            aria-hidden="true"
+          >
+            <path d="M21,6H18A6,6,0,0,0,6,6H3A3,3,0,0,0,0,9V19a5.006,5.006,0,0,0,5,5H16.686A6,6,0,1,1,24,14.537V9A3,3,0,0,0,21,6ZM8,6a4,4,0,0,1,8,0Z" />
+            <path d="M23,18H21V16a1,1,0,0,0-2,0v2H17a1,1,0,0,0,0,2h2v2a1,1,0,0,0,2,0V20h2a1,1,0,0,0,0-2Z" />
+          </svg>
+        </button>
         <div className="absolute inset-0 flex flex-row items-center justify-between p-[0.5em] opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100">
           <button
             disabled={selectedImage.index === 0}
@@ -142,11 +157,11 @@ export default function ProductCard({ className, category, productID }) {
         </div>
 
         <div className="absolute top-0 left-0">
-          <div className="flex flex-col w-auto aspect-1/3 h-[clamp(50rem,30cqw,90rem)] gap-2 p-4">
+          <div className="flex w-max flex-row items-center gap-2 p-4">
             {product.colors.map((color) => (
               <button
                 key={color}
-                className="pointer-events-auto w-full h-auto aspect-square rounded-full border-2 border-foreground/30 cursor-pointer"
+                className="pointer-events-auto size-[clamp(14px,12cqw,24px)] shrink-0 rounded-full border-2 border-foreground/30 cursor-pointer"
                 style={{ backgroundColor: colors[color] }}
                 onClick={() => {
                   const nextColorGroup = getSelectedColorGroup(color);

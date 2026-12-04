@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import ProductCard from "./ProductCards/ProductCard";
+import ProductCard from "./ProductCards/ProductCardDiscount";
 
 const items = [
   {
@@ -52,7 +52,7 @@ export default function RotatorReel() {
         return (
           <div
             key={item.id}
-            className={`absolute right-0 bottom-0 flex items-center justify-center text-4xl font-bold text-white ${item.color}`}
+            className={`absolute right-0 bottom-0 flex items-center justify-center ${item.color}`}
             style={{
               transform: `translate(${x}, ${y})`,
               transition: `transform ${MOVE_MS}ms ease-in-out`,
@@ -62,7 +62,7 @@ export default function RotatorReel() {
             }}
           >
             <ProductCard
-              className="w-[15vw] text-[200px] m-[30px]"
+              className="w-[15vw] m-[30px]"
               productID={item.product}
               category={item.category}
             />
